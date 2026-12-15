@@ -1,0 +1,756 @@
+<style>
+/* =========================================================
+   TRANSMISSION DE CONTRAT — OREPA OUEST — SEPTEMBRE 2024
+   ========================================================= */
+#model-holder-assist_adm_transmission_de_contrat {
+--body-bg: #eef1f5;
+  --page-bg: #ffffff;
+  --border:  #c9c9c9;
+  --footer-blue: #1a4fa0;
+}
+#model-holder-assist_adm_transmission_de_contrat * {
+box-sizing: border-box;
+}
+#model-holder-assist_adm_transmission_de_contrat, #model-holder-assist_adm_transmission_de_contrat {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: "Times New Roman", Times, serif;
+  color: #111;
+}
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+#model-holder-assist_adm_transmission_de_contrat .toolbar {
+position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+}
+#model-holder-assist_adm_transmission_de_contrat .tb-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#model-holder-assist_adm_transmission_de_contrat .tb-row-2 {
+margin-top: 8px;
+}
+#model-holder-assist_adm_transmission_de_contrat .tb-title {
+font-weight: 700; color: #1a3a6e; font-size: 14px;
+}
+#model-holder-assist_adm_transmission_de_contrat .tb-label {
+font-size: 12.5px; font-weight: 600; color: #333;
+}
+#model-holder-assist_adm_transmission_de_contrat .tb-sep {
+display: inline-block; width: 1px; height: 22px;
+  background: var(--border); margin: 0 6px;
+}
+#model-holder-assist_adm_transmission_de_contrat .toolbar button, #model-holder-assist_adm_transmission_de_contrat .toolbar .btn-file {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+}
+#model-holder-assist_adm_transmission_de_contrat .toolbar button:hover, #model-holder-assist_adm_transmission_de_contrat .toolbar .btn-file:hover {
+background: #eaf1fb; border-color: #9bb4d6;
+}
+#model-holder-assist_adm_transmission_de_contrat .toolbar .tb-print {
+background: #1a3a6e; color: #fff; border-color: #1a3a6e;
+}
+#model-holder-assist_adm_transmission_de_contrat .toolbar .tb-print:hover {
+background: #102a52;
+}
+#model-holder-assist_adm_transmission_de_contrat .toolbar .tb-secondary {
+background: #eef3fa; border-color: #9bb4d6; color: #1a3a6e;
+}
+#model-holder-assist_adm_transmission_de_contrat .toolbar .tb-danger {
+background: #fdecec; border-color: #e8b5b5; color: #a01c1c;
+}
+#model-holder-assist_adm_transmission_de_contrat .toolbar .tb-danger:hover {
+background: #f9d9d9;
+}
+#model-holder-assist_adm_transmission_de_contrat .tb-inline {
+display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px;
+}
+#model-holder-assist_adm_transmission_de_contrat .tb-inline select, #model-holder-assist_adm_transmission_de_contrat .tb-inline input[type="number"] {
+padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 4px; background: #fff;
+}
+#model-holder-assist_adm_transmission_de_contrat .tb-inline input[type="number"] {
+width: 50px;
+}
+#model-holder-assist_adm_transmission_de_contrat .btn-file {
+position: relative; overflow: hidden; display: inline-block;
+}
+#model-holder-assist_adm_transmission_de_contrat .btn-file input[type="file"] {
+position: absolute; inset: 0; opacity: 0; cursor: pointer;
+}
+#model-holder-assist_adm_transmission_de_contrat .tb-hint {
+margin-top: 8px; font-size: 12px; color: #666;
+}
+/* =========================================================
+   DOCUMENT — feuille A4 avec pied de page collé en bas
+   ========================================================= */
+#model-holder-assist_adm_transmission_de_contrat #doc {
+background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 18mm 20mm 15mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  outline: none;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.5;
+  color: #111;
+
+  display: flex;
+  flex-direction: column;
+}
+/* =========================================================
+   EN-TÊTE DU DOCUMENT : logos + bandeau + ligne
+   ========================================================= */
+#model-holder-assist_adm_transmission_de_contrat .doc-header {
+margin: 0 0 20px;
+  flex-shrink: 0;
+}
+#model-holder-assist_adm_transmission_de_contrat .hdr-logos {
+display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+#model-holder-assist_adm_transmission_de_contrat .hdr-logos .logo {
+height: 65px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+#model-holder-assist_adm_transmission_de_contrat .hdr-logos .logo-orepa {
+height: 60px;
+}
+#model-holder-assist_adm_transmission_de_contrat .hdr-logos .logo-haiti {
+height: 75px;
+}
+#model-holder-assist_adm_transmission_de_contrat .hdr-logos .logo-dinepa {
+height: 55px;
+}
+#model-holder-assist_adm_transmission_de_contrat #doc p.org-line {
+text-align: center;
+  margin: 10px 0 0;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.35;
+  text-transform: uppercase;
+  width: 100%;
+}
+#model-holder-assist_adm_transmission_de_contrat #doc p.org-line-2 {
+margin-top: 2px;
+  font-size: 14pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+#model-holder-assist_adm_transmission_de_contrat .header-rule {
+border: none;
+  border-top: 1.5px solid #000;
+  margin: 12px 0 22px;
+}
+/* =========================================================
+   DATE — alignée à droite
+   ========================================================= */
+#model-holder-assist_adm_transmission_de_contrat #doc p.date-line {
+text-align: right;
+  margin: 0 0 30px;
+  font-size: 11.5pt;
+  hyphens: none;
+}
+/* =========================================================
+   DESTINATAIRE
+   ========================================================= */
+#model-holder-assist_adm_transmission_de_contrat #doc p.dest {
+text-align: left;
+  margin: 0 0 22px;
+  line-height: 1.45;
+  hyphens: none;
+}
+/* =========================================================
+   OBJET
+   ========================================================= */
+#model-holder-assist_adm_transmission_de_contrat #doc p.objet {
+text-align: left;
+  margin: 0 0 22px;
+}
+/* =========================================================
+   PARAGRAPHES PAR DÉFAUT — justifiés
+   ========================================================= */
+#model-holder-assist_adm_transmission_de_contrat #doc p {
+margin: 0 0 14px;
+  text-align: justify;
+  hyphens: auto;
+}
+/* =========================================================
+   BLOC SIGNATURE
+   ========================================================= */
+#model-holder-assist_adm_transmission_de_contrat .sign-block {
+margin-top: 40px;
+  text-align: right;
+  page-break-inside: avoid;
+  flex-shrink: 0;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-zone {
+position: relative;
+  display: inline-block;
+  width: 200px;
+  height: 60px;
+  border: 1px dashed #bbb;
+  border-radius: 4px;
+  background: #fafbfd;
+  margin-bottom: 4px;
+  overflow: hidden;
+  vertical-align: middle;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-zone.filled {
+border-color: transparent; background: transparent;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-canvas {
+position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-canvas[hidden] {
+display: none;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-img {
+position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-img[hidden] {
+display: none;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-placeholder {
+position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 8pt;
+  color: #aaa;
+  font-style: italic;
+  padding: 4px;
+  pointer-events: none;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-zone.filled .sign-placeholder {
+display: none;
+}
+#model-holder-assist_adm_transmission_de_contrat #doc .sign-name {
+margin: 0;
+  text-align: right;
+  line-height: 1.45;
+  hyphens: none;
+}
+/* =========================================================
+   PIED DE PAGE — collé en bas de la feuille A4
+   ========================================================= */
+#model-holder-assist_adm_transmission_de_contrat .doc-footer {
+margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #000;
+
+  text-align: center;
+  color: var(--footer-blue);
+  font-size: 12pt;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  font-family: "Times New Roman", Times, serif;
+  flex-shrink: 0;
+}
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page {
+size: A4 portrait; margin: 12mm 18mm 12mm;
+}
+@media print {
+#model-holder-assist_adm_transmission_de_contrat {
+background: #fff;
+}
+#model-holder-assist_adm_transmission_de_contrat .no-print, #model-holder-assist_adm_transmission_de_contrat .toolbar {
+display: none !important;
+}
+#model-holder-assist_adm_transmission_de_contrat #doc {
+width: auto;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 12pt;
+}
+#model-holder-assist_adm_transmission_de_contrat .doc-footer {
+color: var(--footer-blue) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-zone {
+border: none !important; background: transparent !important;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-placeholder {
+display: none !important;
+}
+
+}
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+#model-holder-assist_adm_transmission_de_contrat #doc {
+width: 100%; padding: 15px; margin: 12px 0; font-size: 11pt;
+}
+#model-holder-assist_adm_transmission_de_contrat .hdr-logos .logo-orepa {
+height: 45px;
+}
+#model-holder-assist_adm_transmission_de_contrat .hdr-logos .logo-haiti {
+height: 55px;
+}
+#model-holder-assist_adm_transmission_de_contrat .hdr-logos .logo-dinepa {
+height: 40px;
+}
+#model-holder-assist_adm_transmission_de_contrat #doc p.org-line {
+font-size: 9pt;
+}
+#model-holder-assist_adm_transmission_de_contrat #doc p.org-line-2 {
+font-size: 11pt;
+}
+#model-holder-assist_adm_transmission_de_contrat .sign-zone {
+width: 180px; height: 54px;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-assist_adm_transmission_de_contrat">
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Transmission de contrat</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="12">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+    <button type="button" data-cmd="justifyFull">Justifier</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Signature :</span>
+    <label class="btn-file">
+      Importer une image de signature
+      <input type="file" accept="image/*" id="signInput">
+    </label>
+    <button type="button" id="btnSignPad" class="tb-secondary">✍ Signer à la souris</button>
+    <button type="button" id="btnClearSign" class="tb-danger">✕ Effacer la signature</button>
+  </div>
+
+  <div class="tb-hint">
+    Cliquez dans le texte pour modifier. Pour signer : importez une image ou signez à la souris.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===== En-tête : logos + bandeau OREPA + ligne ===== -->
+  <header class="doc-header">
+
+    <div class="hdr-logos">
+      <img src="/static/images/logo OREPA.png" alt="OREPA Ouest" class="logo logo-orepa">
+      <img src="/static/images/logo-haiti.jpg" alt="Armoiries d'Haïti" class="logo logo-haiti">
+      <img src="/static/images/logo DINEPA.jpg" alt="DINEPA" class="logo logo-dinepa">
+    </div>
+
+    <p class="org-line">OFFICE REGIONAL D'EAU POTABLE ET D'ASSAINISSEMENT DE L'OUEST</p>
+    <p class="org-line org-line-2">OREPA OUEST</p>
+
+    <hr class="header-rule">
+  </header>
+
+  <!-- ===== Date ===== -->
+  <p class="date-line">Delmas, le 12 Septembre 2024</p>
+
+  <!-- ===== Destinataire ===== -->
+  <p class="dest">
+    <strong>Monsieur Guito EDOUARD</strong><br>
+    Directeur Général de la DINEPA<br>
+    En ses bureaux.-
+  </p>
+
+  <p class="objet">
+    <strong>Objet :</strong> Transmission de contrat
+  </p>
+
+  <p><strong>Monsieur le Directeur Général,</strong></p>
+
+  <p>
+    Par la présente, la Direction de l'Office Régional d'Eau Potable et d'Assainissement de l'Ouest
+    (OREPA Ouest) vous transmet le contrat entre le <strong>CTE/RMPP</strong> et l'entreprise
+    <strong>Universal Motors S.A</strong> pour les suites nécessaires.
+  </p>
+
+  <p>
+    Veuillez recevoir, <strong>Monsieur le Directeur</strong>, les salutations les plus distinguées.
+  </p>
+
+  <!-- ===== Bloc signature ===== -->
+  <div class="sign-block" contenteditable="false">
+    <div class="sign-zone" id="signZone">
+      <canvas class="sign-canvas" width="200" height="60" hidden></canvas>
+      <img class="sign-img" alt="Signature" hidden>
+      <span class="sign-placeholder no-print">(Signature)</span>
+    </div>
+    <p class="sign-name">
+      <strong>Karl Eddy THELUSMA</strong><br>
+      Directeur OREPA-OUEST
+    </p>
+  </div>
+
+  <!-- ===== Pied de page (collé en bas de la feuille A4) ===== -->
+  <footer class="doc-footer">
+    #9, Delmas 65, Haïti.
+  </footer>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition et de signature.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-assist_adm_transmission_de_contrat');
+    if (!container) return;
+    
+    /* =========================================================
+   TRANSMISSION DE CONTRAT — OREPA OUEST — SEPTEMBRE 2024
+   Édition + signature (image / souris) + impression
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  /* --- Sélection --- */
+  let savedRange = null;
+
+  function saveSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (doc.contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  ['keyup', 'mouseup', 'input', 'focus'].forEach(evt => {
+    doc.addEventListener(evt, saveSelection);
+  });
+
+  function restoreSelection() {
+    if (!savedRange) return false;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    return true;
+  }
+
+  /* --- Alignement robuste --- */
+  const BLOCK_TAGS = ['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+                      'LI', 'BLOCKQUOTE', 'TD', 'TH'];
+
+  function getClosestBlock(node) {
+    while (node && node !== doc) {
+      if (BLOCK_TAGS.includes(node.tagName)) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function applyAlign(align) {
+    restoreSelection();
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+
+    const range = sel.getRangeAt(0);
+    let startNode = range.startContainer;
+    let endNode   = range.endContainer;
+    if (startNode.nodeType === Node.TEXT_NODE) startNode = startNode.parentNode;
+    if (endNode.nodeType   === Node.TEXT_NODE) endNode   = endNode.parentNode;
+
+    const startBlock = getClosestBlock(startNode);
+    const endBlock   = getClosestBlock(endNode);
+    if (!startBlock) return;
+
+    if (!endBlock || startBlock === endBlock) {
+      startBlock.style.textAlign = align;
+    } else {
+      let common = range.commonAncestorContainer;
+      if (common.nodeType === Node.TEXT_NODE) common = common.parentNode;
+      const candidates = common.querySelectorAll
+        ? common.querySelectorAll(BLOCK_TAGS.join(',')) : [];
+      candidates.forEach(b => {
+        try { if (range.intersectsNode(b)) b.style.textAlign = align; } catch (_) {}
+      });
+      startBlock.style.textAlign = align;
+      endBlock.style.textAlign   = align;
+    }
+    sel.removeAllRanges();
+    sel.addRange(range);
+    saveSelection();
+  }
+
+  /* --- Boutons --- */
+  const alignMap = {
+    justifyLeft:   'left',
+    justifyCenter: 'center',
+    justifyRight:  'right',
+    justifyFull:   'justify'
+  };
+
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const cmd = btn.dataset.cmd;
+      if (alignMap[cmd]) { applyAlign(alignMap[cmd]); return; }
+      restoreSelection();
+      document.execCommand(cmd, false, null);
+      saveSelection();
+      doc.focus();
+    });
+  });
+
+  /* --- Police --- */
+  const fontFamilySelect = container.querySelector('#fontFamily');
+  if (fontFamilySelect) {
+    fontFamilySelect.addEventListener('mousedown', e => {
+      e.stopPropagation(); saveSelection();
+    });
+    fontFamilySelect.addEventListener('change', () => {
+      const family = fontFamilySelect.value;
+      if (!family) return;
+      restoreSelection();
+      document.execCommand('fontName', false, family);
+      saveSelection();
+      fontFamilySelect.value = '';
+      doc.focus();
+    });
+  }
+
+  /* --- Taille --- */
+  const fontSizeInput = container.querySelector('#fontSize');
+  if (fontSizeInput) {
+    fontSizeInput.addEventListener('mousedown', e => {
+      e.stopPropagation(); saveSelection();
+    });
+    fontSizeInput.addEventListener('change', () => {
+      const size = parseInt(fontSizeInput.value, 10);
+      if (!size) return;
+      restoreSelection();
+      document.execCommand('fontSize', false, '7');
+      doc.querySelectorAll('font[size="7"]').forEach(f => {
+        f.removeAttribute('size');
+        f.style.fontSize = size + 'pt';
+      });
+      saveSelection();
+      doc.focus();
+    });
+  }
+
+  /* --- Signature --- */
+  const signZone    = container.querySelector('#signZone');
+  const signCanvas  = signZone ? signZone.querySelector('.sign-canvas') : null;
+  const signImg     = signZone ? signZone.querySelector('.sign-img')    : null;
+  const signInput   = container.querySelector('#signInput');
+  const btnSignPad  = container.querySelector('#btnSignPad');
+  const btnClearSign= container.querySelector('#btnClearSign');
+
+  if (signInput) {
+    signInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        signImg.src = ev.target.result;
+        signImg.hidden = false;
+        signCanvas.hidden = true;
+        clearCanvas();
+        signZone.classList.add('filled');
+      };
+      reader.readAsDataURL(file);
+      signInput.value = '';
+    });
+  }
+
+  let drawing = false;
+  let ctx = null;
+  let last = null;
+
+  function initCanvas() {
+    if (!signCanvas) return;
+    ctx = signCanvas.getContext('2d');
+    ctx.strokeStyle = '#0b1a8a';
+    ctx.lineWidth = 1.6;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+  }
+
+  function clearCanvas() {
+    if (!ctx || !signCanvas) return;
+    ctx.clearRect(0, 0, signCanvas.width, signCanvas.height);
+  }
+
+  function getPos(e) {
+    const rect = signCanvas.getBoundingClientRect();
+    const scaleX = signCanvas.width  / rect.width;
+    const scaleY = signCanvas.height / rect.height;
+    const clientX = (e.touches ? e.touches[0].clientX : e.clientX);
+    const clientY = (e.touches ? e.touches[0].clientY : e.clientY);
+    return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+  }
+
+  function startDraw(e) { e.preventDefault(); drawing = true; last = getPos(e); }
+  function moveDraw(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const p = getPos(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p;
+    signZone.classList.add('filled');
+  }
+  function endDraw() { drawing = false; }
+
+  if (btnSignPad) {
+    btnSignPad.addEventListener('click', () => {
+      signCanvas.hidden = false;
+      signImg.hidden = true;
+      signZone.classList.add('filled');
+      if (!ctx) initCanvas();
+      if (!signCanvas.dataset.bound) {
+        signCanvas.addEventListener('mousedown', startDraw);
+        signCanvas.addEventListener('mousemove', moveDraw);
+        signCanvas.addEventListener('mouseup', endDraw);
+        signCanvas.addEventListener('mouseleave', endDraw);
+        signCanvas.addEventListener('touchstart', startDraw, { passive: false });
+        signCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+        signCanvas.addEventListener('touchend', endDraw);
+        signCanvas.dataset.bound = '1';
+      }
+    });
+  }
+
+  if (btnClearSign) {
+    btnClearSign.addEventListener('click', () => {
+      if (!confirm('Effacer la signature ?')) return;
+      clearCanvas();
+      if (signImg) { signImg.src = ''; signImg.hidden = true; }
+      if (signCanvas) signCanvas.hidden = true;
+      signZone.classList.remove('filled');
+    });
+  }
+
+  /* --- Impression / Réinitialisation --- */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser le document ? Les modifications seront perdues.')) return;
+        doc.innerHTML = initialState;
+        savedRange = null;
+      }
+    });
+  });
+
+  /* --- Raccourcis --- */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 'j') { e.preventDefault(); applyAlign('justify'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-assist_adm_transmission_de_contrat:', err);
+  }
+})();
+
+</script>

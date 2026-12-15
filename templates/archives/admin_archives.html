@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block title %}Administration Générale des Archives - Super-Admin{% endblock %}
+{% block breadcrumb %}Super-Administration / Archives{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- Header Title Banner -->
+    <div class="bg-gradient-to-r from-navy-900 to-slate-800 text-white p-6 rounded-xl shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <div class="flex items-center gap-2 mb-1">
+                <span class="bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider border border-amber-400/30">Accès Réseau Super-Admin</span>
+                <span class="text-xs text-slate-300">• DINEPA / OREPA-Ouest</span>
+            </div>
+            <h2 class="text-2xl font-serif-title font-bold text-white">Administration Générale des Archives</h2>
+            <p class="text-xs text-slate-300 mt-1">Validez les demandes d'inscription, diffusez les modèles officiels et contrôlez les accès globaux.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="bg-slate-800/80 text-xs text-slate-200 px-3.5 py-2 rounded-lg border border-slate-700 font-medium">
+                20 Bureaux Connectés
+            </span>
+        </div>
+    </div>
+
+    <!-- MESSAGES SYSTEME -->
+    {% if messages %}
+    <div class="space-y-2">
+        {% for message in messages %}
+        <div class="p-4 rounded-lg text-xs font-semibold shadow-sm {% if message.tags == 'success' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% elif message.tags == 'warning' %}bg-amber-50 text-amber-800 border border-amber-200{% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- SECTION 1 : APPROBATION DES INSCRIPTIONS ET PDF -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden space-y-4">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
+            <div>
+                <h3 class="text-base font-bold font-serif-title text-slate-900">Demandes d'inscription à valider</h3>
+                <p class="text-xs text-slate-500">Examinez les fiches PDF générées automatiquement avant d'activer le compte utilisateur.</p>
+            </div>
+            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">
+                {{ demandes_en_attente.count|default:2 }} en attente
+            </span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider border-b border-slate-200">
+                    <tr>
+                        <th class="px-6 py-3.5">DEMANDEUR</th>
+                        <th class="px-6 py-3.5">BUREAU D'AFFECTATION</th>
+                        <th class="px-6 py-3.5">DATE DE DEMANDE</th>
+                        <th class="px-6 py-3.5">FICHE PDF OFFICIELLE</th>
+                        <th class="px-6 py-3.5 text-right">DECISION ADMIN</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% if demandes_en_attente %}
+                        {% for req in demandes_en_attente %}
+                        <tr class="hover:bg-slate-50/60 transition-colors">
+                            <td class="px-6 py-4">
+                                <p class="font-semibold text-slate-900">{{ req.get_full_name|default:req.username }}</p>
+                                <p class="text-[11px] text-slate-400">{{ req.email }} • {{ req.telephone|default:"Non renseigné" }}</p>
+                            </td>
+                            <td class="px-6 py-4 text-slate-500">
+                                {{ req.date_joined|date:"d/m/Y H:i" }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {% if req.fiche_pdf %}
+                                <a href="{% url 'apercu_fiche_inscription' req.id %}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md font-medium text-xs transition-colors border border-slate-300">
+                                    <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span>Télécharger PDF</span>
+                                </a>
+                                {% else %}
+                                <span class="inline-flex items-center gap-1 text-slate-400 italic">
+                                    Fiche PDF générée
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <form method="POST" class="inline-flex items-center gap-2">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_id" value="{{ req.id }}">
+                                    <button type="submit" name="action" value="approuver" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-medium text-xs transition-all shadow-sm">
+                                        Approuver
+                                    </button>
+                                    <button type="submit" name="action" value="refuser" class="bg-slate-200 hover:bg-red-600 hover:text-white text-slate-700 px-3 py-1.5 rounded-lg font-medium text-xs transition-all">
+                                        Refuser
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Démo conforme aux spécifications -->
+                        {% for req in demo_demandes %}
+                        <tr class="hover:bg-slate-50/60 transition-colors">
+                            <td class="px-6 py-4">
+                                <p class="font-semibold text-slate-900">{{ req.nom_prenom }}</p>
+                                <p class="text-[11px] text-slate-400">{{ req.email }} • {{ req.telephone }}</p>
+                            </td>
+                            <td class="px-6 py-4 font-medium text-slate-700">
+                                {{ req.bureau }}
+                            </td>
+                            <td class="px-6 py-4 text-slate-500">
+                                {{ req.date }}
+                            </td>
+                            <td class="px-6 py-4">
+                                <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md font-medium text-xs transition-colors border border-slate-300">
+                                    <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Fiche_Inscription_{{ req.nom_prenom|slugify }}.pdf</span>
+                                </a>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <div class="inline-flex items-center gap-2">
+                                    <button class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg font-medium text-xs transition-all shadow-sm">
+                                        Approuver
+                                    </button>
+                                    <button class="bg-slate-200 hover:bg-red-600 hover:text-white text-slate-700 px-3.5 py-1.5 rounded-lg font-medium text-xs transition-all">
+                                        Refuser
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SECTION 2 & 3 : GRID GESTION DE MODÈLES GLOBALS & MISES À JOUR -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Diffusion de Modèles Globaux -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-sm font-bold font-serif-title text-slate-900">Diffusion de modèles officiels</h3>
+                <span class="text-[11px] bg-blue-50 text-royal-700 font-semibold px-2.5 py-0.5 rounded-full">Tous les 20 bureaux</span>
+            </div>
+            <p class="text-xs text-slate-500">Publiez des formulaires type ou des modèles de lettres d'archivage directement accessibles dans le module "Verser" de tous les bureaux.</p>
+            
+            <form class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Titre du modèle général</label>
+                    <input type="text" placeholder="Ex: Modèle Fiche de Transmission 2026" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-royal-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Fichier Modèle (DOCX, PDF, XLSX, PNG, ...)</label>
+                    <input type="file" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-royal-50 file:text-royal-700 hover:file:bg-royal-100 cursor-pointer">
+                </div>
+                <button type="button" class="w-full bg-royal-600 hover:bg-royal-700 text-white font-medium text-xs py-2.5 rounded-lg shadow-sm transition-all">
+                    Diffuser le modèle à tous les bureaux
+                </button>
+            </form>
+        </div>
+
+        <!-- Mises à jour Système & Politiques d'Accès Globaux -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-sm font-bold font-serif-title text-slate-900">Maintenance Et Mises à jour Système</h3>
+                <span class="text-[11px] bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-0.5 rounded-full">Système Optimal</span>
+            </div>
+            
+            <div class="space-y-3 text-xs">
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <p class="font-semibold text-slate-900">Version du Noyau OREPA-Archives</p>
+                        <p class="text-slate-500 text-[11px]">Dernier patch de sécurité appliqué : v1.0.0</p>
+                    </div>
+                    <button class="bg-slate-900 text-white px-3 py-1.5 rounded-md text-[11px] font-medium hover:bg-slate-800 transition-all">
+                        Rechercher mise à jour
+                    </button>
+                </div>
+
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <p class="font-semibold text-slate-900">Politique d'isolation inter-bureaux</p>
+                        <p class="text-slate-500 text-[11px]">20 Bureaux cloisonnés • Matrice de diffusion active</p>
+                    </div>
+                    <span class="text-emerald-600 font-bold">Actif</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,526 @@
+:root {
+    --guide-navy: #0f172a;
+    --guide-blue: #38bdf8;
+    --guide-sky: #e0f2fe;
+    --guide-sky-banner: #38bdf8;
+    --guide-page: #f0f9ff;
+    --guide-sky-dark: #0369a1;
+    --guide-paper: #f8fafc;
+    --guide-border: #e2e8f0;
+}
+
+#orepaAppShell > a.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+}
+
+#orepaAppShell > a.sr-only:focus {
+    position: absolute !important;
+    left: 16px !important;
+    top: 16px !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    white-space: normal !important;
+}
+
+#orepaAppShell {
+    background: var(--guide-page) !important;
+}
+
+#orepaAppShell > div > header {
+    background: #ffffff !important;
+}
+
+#orepaAppShell main {
+    background: var(--guide-page) !important;
+}
+
+#orepaAppShell main > div {
+    background: transparent !important;
+}
+
+#orepaAppShell main .bg-white,
+#orepaAppShell main .bg-slate-50,
+#orepaAppShell main .bg-slate-100,
+#orepaAppShell main .dark\:bg-slate-800 {
+    background-color: #ffffff !important;
+}
+
+#orepaAppShell main [style*="background-color: #111184"],
+#orepaAppShell main [style*="background-color:rgb(17,17,132)"] {
+    background-color: #111184 !important;
+}
+
+#orepaAppShell main .border-slate-200,
+#orepaAppShell main .border-slate-100 {
+    border-color: #e2e8f0 !important;
+}
+
+#orepaAppShell main button[type="submit"],
+#orepaAppShell main a[href][class*="text-white"] {
+    letter-spacing: 0 !important;
+}
+
+#orepaAppShell > aside {
+    width: 208px !important;
+    min-width: 208px !important;
+    background: var(--guide-navy) !important;
+}
+
+#orepaAppShell > aside nav a[class*="sky-100"] {
+    background: var(--guide-sky) !important;
+    color: #0c4a6e !important;
+}
+
+#orepaAppShell > aside nav a:not([class*="sky-100"]):not([class*="amber-"]) {
+    color: #cbd5e1 !important;
+}
+
+#orepaAppShell > div > header {
+    height: 64px !important;
+    min-height: 64px !important;
+}
+
+#orepaAppShell main {
+    padding: 24px 32px !important;
+    background: var(--guide-page) !important;
+}
+
+#orepaAppShell .rounded-2xl {
+    border-radius: 8px !important;
+}
+
+#orepaAppShell .rounded-xl {
+    border-radius: 6px !important;
+}
+
+#orepaAppShell table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+#orepaAppShell thead th {
+    height: 44px !important;
+    border-bottom: 1px solid var(--guide-border) !important;
+}
+
+#orepaAppShell tbody td {
+    height: 58px !important;
+}
+
+#orepaAppShell .shadow-xl,
+#orepaAppShell .shadow-lg {
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+@media (max-width: 900px) {
+    #orepaAppShell main {
+        padding: 16px !important;
+    }
+}
+
+/* Guide palette: pale-blue navigation and ink text on blue or white controls. */
+#orepaAppShell > aside {
+    background: #e0f2fe !important;
+    color: #0f172a !important;
+    box-shadow: 2px 0 12px rgba(15, 23, 42, .06) !important;
+}
+
+#orepaAppShell > aside .text-white,
+#orepaAppShell > aside .text-slate-300,
+#orepaAppShell > aside .text-slate-400,
+#orepaAppShell > aside .text-amber-300,
+#orepaAppShell > aside .text-amber-400 {
+    color: #0f172a !important;
+}
+
+#orepaAppShell > aside .bg-slate-950\/40,
+#orepaAppShell > aside .bg-slate-900 {
+    background: #d7effc !important;
+}
+
+#orepaAppShell > aside nav a[class*="sky-100"] {
+    background: #bae6fd !important;
+    color: #0f172a !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .08) !important;
+}
+
+#orepaAppShell main button[style*="#111184"],
+#orepaAppShell main a[style*="#111184"],
+#orepaAppShell main button[class*="bg-royal-600"],
+#orepaAppShell main a[class*="bg-royal-600"],
+#orepaAppShell main button[class*="bg-blue-800"],
+#orepaAppShell main a[class*="bg-blue-800"],
+#orepaAppShell main button[class*="bg-blue-900"],
+#orepaAppShell main a[class*="bg-blue-900"] {
+    background-color: #bae6fd !important;
+    border-color: #7dd3fc !important;
+    color: #0f172a !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .08) !important;
+}
+
+#orepaAppShell main button[style*="#111184"] *,
+#orepaAppShell main a[style*="#111184"] *,
+#orepaAppShell main button[class*="bg-royal-600"] *,
+#orepaAppShell main a[class*="bg-royal-600"] *,
+#orepaAppShell main button[class*="bg-blue-800"] *,
+#orepaAppShell main a[class*="bg-blue-800"] * {
+    color: #0f172a !important;
+}
+
+#orepaAppShell main .bg-white,
+#orepaAppShell main .bg-slate-50,
+#orepaAppShell main .bg-slate-100 {
+    color: #0f172a;
+}
+
+#orepaAppShell .mobile-nav-backdrop,
+#orepaAppShell .mobile-nav-toggle {
+    display: none;
+}
+
+/* Comfortable dark theme: charcoal surfaces, soft borders and controlled blue accents. */
+html.dark #orepaAppShell {
+    background: #17212b !important;
+    color: #e5edf3 !important;
+}
+
+html.dark #orepaAppShell > div > header {
+    background: #202c37 !important;
+    border-color: #344452 !important;
+}
+
+html.dark #orepaAppShell main {
+    background: #17212b !important;
+}
+
+html.dark #orepaAppShell main .bg-white,
+html.dark #orepaAppShell main .bg-slate-50,
+html.dark #orepaAppShell main .bg-slate-100,
+html.dark #orepaAppShell main .dark\:bg-slate-800,
+html.dark #orepaAppShell main .dark\:bg-slate-900 {
+    background-color: #24313d !important;
+    color: #e8eef3;
+}
+
+html.dark #orepaAppShell main .border-slate-100,
+html.dark #orepaAppShell main .border-slate-200,
+html.dark #orepaAppShell main .dark\:border-slate-700 {
+    border-color: #3a4b59 !important;
+}
+
+html.dark #orepaAppShell > aside {
+    background: #202c37 !important;
+    color: #e8eef3 !important;
+    border-right: 1px solid #344452;
+}
+
+html.dark #orepaAppShell > aside .text-white,
+html.dark #orepaAppShell > aside .text-slate-300,
+html.dark #orepaAppShell > aside .text-slate-400 {
+    color: #d4dee6 !important;
+}
+
+html.dark #orepaAppShell > aside nav a[class*="sky-100"] {
+    background: #bae6fd !important;
+    color: #0f172a !important;
+}
+
+html.dark #orepaAppShell main button[style*="#111184"],
+html.dark #orepaAppShell main a[style*="#111184"],
+html.dark #orepaAppShell main button[class*="bg-royal-600"],
+html.dark #orepaAppShell main a[class*="bg-royal-600"],
+html.dark #orepaAppShell main button[class*="bg-blue-800"],
+html.dark #orepaAppShell main a[class*="bg-blue-800"],
+html.dark #orepaAppShell main button[class*="bg-blue-900"],
+html.dark #orepaAppShell main a[class*="bg-blue-900"] {
+    background-color: #bae6fd !important;
+    border-color: #7dd3fc !important;
+    color: #0f172a !important;
+}
+
+html.dark #orepaAppShell main button[style*="#111184"] *,
+html.dark #orepaAppShell main a[style*="#111184"] *,
+html.dark #orepaAppShell main button[class*="bg-royal-600"] *,
+html.dark #orepaAppShell main a[class*="bg-royal-600"] *,
+html.dark #orepaAppShell main button[class*="bg-blue-800"] *,
+html.dark #orepaAppShell main a[class*="bg-blue-800"] * {
+    color: #0f172a !important;
+}
+
+html.dark #orepaAppShell main .bg-blue-50,
+html.dark #orepaAppShell main .bg-blue-100,
+html.dark #orepaAppShell main .bg-sky-50,
+html.dark #orepaAppShell main .bg-sky-100,
+html.dark #orepaAppShell main .bg-sky-200,
+html.dark #orepaAppShell main .bg-royal-50,
+html.dark #orepaAppShell main .bg-royal-100 {
+    background: #bae6fd !important;
+    color: #0f172a !important;
+}
+
+html.dark #orepaAppShell main .bg-blue-50 *,
+html.dark #orepaAppShell main .bg-blue-100 *,
+html.dark #orepaAppShell main .bg-sky-50 *,
+html.dark #orepaAppShell main .bg-sky-100 *,
+html.dark #orepaAppShell main .bg-sky-200 *,
+html.dark #orepaAppShell main .bg-royal-50 *,
+html.dark #orepaAppShell main .bg-royal-100 * {
+    color: #0f172a !important;
+}
+
+/* Phones and tablets use an off-canvas drawer rather than a cramped icon rail. */
+@media (max-width: 900px) {
+    #orepaAppShell > aside {
+        position: fixed !important;
+        inset: 0 auto 0 0;
+        z-index: 50 !important;
+        width: min(82vw, 300px) !important;
+        min-width: 0 !important;
+        transform: translateX(-105%);
+        transition: transform .22s ease;
+        box-shadow: 10px 0 32px rgba(15, 23, 42, .2) !important;
+    }
+
+    html.mobile-nav-open #orepaAppShell > aside {
+        transform: translateX(0);
+    }
+
+    #orepaAppShell .mobile-nav-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: block;
+        border: 0;
+        background: rgba(15, 23, 42, .42);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease;
+    }
+
+    html.mobile-nav-open #orepaAppShell .mobile-nav-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #orepaAppShell .mobile-nav-toggle {
+        display: inline-flex;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #fff;
+        color: #0f172a;
+    }
+
+    #orepaAppShell .mobile-nav-toggle svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #orepaAppShell > div {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    #orepaAppShell > div > header {
+        gap: 8px;
+        padding: 0 12px !important;
+    }
+
+    #orepaAppShell > div > header > div:first-of-type {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    #orepaAppShell > div > header > div:first-of-type span:first-child,
+    #orepaAppShell > div > header > div:first-of-type svg {
+        display: none;
+    }
+
+    #orepaAppShell > div > header form {
+        display: none;
+    }
+
+    #orepaAppShell #globalFontSizeSelect {
+        max-width: 112px;
+    }
+
+    #orepaAppShell main {
+        padding: 14px 12px !important;
+    }
+
+    #orepaAppShell main table {
+        min-width: 720px;
+    }
+
+    #orepaAppShell main .overflow-x-auto {
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #orepaAppShell main input,
+    #orepaAppShell main select,
+    #orepaAppShell main textarea,
+    #orepaAppShell main button {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #orepaAppShell *,
+    #orepaAppShell *::before,
+    #orepaAppShell *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* Final contrast contract: text on white or pale-blue surfaces is always ink. */
+#orepaAppShell main .bg-white,
+#orepaAppShell main .bg-white *,
+#orepaAppShell main .bg-sky-50,
+#orepaAppShell main .bg-sky-50 *,
+#orepaAppShell main .bg-sky-100,
+#orepaAppShell main .bg-sky-100 *,
+#orepaAppShell main .bg-sky-200,
+#orepaAppShell main .bg-sky-200 *,
+#orepaAppShell main .bg-blue-50,
+#orepaAppShell main .bg-blue-50 *,
+#orepaAppShell main .bg-blue-100,
+#orepaAppShell main .bg-blue-100 *,
+#orepaAppShell main .bg-royal-50,
+#orepaAppShell main .bg-royal-50 *,
+#orepaAppShell main .bg-royal-100,
+#orepaAppShell main .bg-royal-100 * {
+    color: #0f172a !important;
+}
+
+#orepaAppShell main button[class*="bg-blue-"],
+#orepaAppShell main a[class*="bg-blue-"],
+#orepaAppShell main button[class*="bg-sky-"],
+#orepaAppShell main a[class*="bg-sky-"],
+#orepaAppShell main button[class*="bg-royal-"],
+#orepaAppShell main a[class*="bg-royal-"],
+#orepaAppShell main button[style*="#111184"],
+#orepaAppShell main a[style*="#111184"] {
+    background-color: #bae6fd !important;
+    color: #0f172a !important;
+    border-color: #7dd3fc !important;
+}
+
+#orepaAppShell main button[class*="bg-blue-"] *,
+#orepaAppShell main a[class*="bg-blue-"] *,
+#orepaAppShell main button[class*="bg-sky-"] *,
+#orepaAppShell main a[class*="bg-sky-"] *,
+#orepaAppShell main button[class*="bg-royal-"] *,
+#orepaAppShell main a[class*="bg-royal-"] *,
+#orepaAppShell main button[style*="#111184"] *,
+#orepaAppShell main a[style*="#111184"] * {
+    color: #0f172a !important;
+}
+
+html.dark #orepaAppShell,
+html.dark #orepaAppShell main {
+    background-color: #17212b !important;
+}
+
+html.dark #orepaAppShell > div > header {
+    background-color: #202c37 !important;
+    color: #e8eef3 !important;
+}
+
+html.dark #orepaAppShell main .bg-white,
+html.dark #orepaAppShell main .dark\:bg-slate-800,
+html.dark #orepaAppShell main .dark\:bg-slate-900,
+html.dark #orepaAppShell main .dark\:bg-slate-950 {
+    background-color: #24313d !important;
+    border-color: #3a4b59 !important;
+}
+
+html.dark #orepaAppShell main .bg-white:not([class*="bg-blue-"]):not([class*="bg-sky-"]) *,
+html.dark #orepaAppShell main .dark\:bg-slate-800 *,
+html.dark #orepaAppShell main .dark\:bg-slate-900 *,
+html.dark #orepaAppShell main .dark\:bg-slate-950 * {
+    color: #e8eef3 !important;
+}
+
+html.dark #orepaAppShell main a.bg-white,
+html.dark #orepaAppShell main button.bg-white,
+html.dark #orepaAppShell main a.bg-white *,
+html.dark #orepaAppShell main button.bg-white * {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+html.dark #orepaAppShell main [style*="background: #bae6fd"],
+html.dark #orepaAppShell main [style*="background: #bae6fd"] * {
+    color: #0f172a !important;
+}
+
+html.dark #orepaAppShell main button[class*="bg-blue-"],
+html.dark #orepaAppShell main a[class*="bg-blue-"],
+html.dark #orepaAppShell main button[class*="bg-sky-"],
+html.dark #orepaAppShell main a[class*="bg-sky-"],
+html.dark #orepaAppShell main button[class*="bg-royal-"],
+html.dark #orepaAppShell main a[class*="bg-royal-"],
+html.dark #orepaAppShell main button[style*="#111184"],
+html.dark #orepaAppShell main a[style*="#111184"] {
+    background-color: #bae6fd !important;
+    color: #0f172a !important;
+    border-color: #7dd3fc !important;
+}
+
+html.dark #orepaAppShell main button[class*="bg-blue-"] *,
+html.dark #orepaAppShell main a[class*="bg-blue-"] *,
+html.dark #orepaAppShell main button[class*="bg-sky-"] *,
+html.dark #orepaAppShell main a[class*="bg-sky-"] *,
+html.dark #orepaAppShell main button[class*="bg-royal-"] *,
+html.dark #orepaAppShell main a[class*="bg-royal-"] *,
+html.dark #orepaAppShell main button[style*="#111184"] *,
+html.dark #orepaAppShell main a[style*="#111184"] * {
+    color: #0f172a !important;
+}
+
+@media (max-width: 640px) {
+    #orepaAppShell > div > header {
+        justify-content: flex-start !important;
+    }
+
+    #orepaAppShell > div > header > div:last-child {
+        margin-left: auto;
+    }
+
+    #orepaAppShell > div > header select {
+        min-width: 96px;
+    }
+
+    #orepaAppShell main [class*="grid-cols-4"] {
+        grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    }
+
+    #orepaAppShell main [class*="grid-cols-3"] {
+        grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    }
+
+    #orepaAppShell main h1,
+    #orepaAppShell main h2 {
+        overflow-wrap: anywhere;
+    }
+}

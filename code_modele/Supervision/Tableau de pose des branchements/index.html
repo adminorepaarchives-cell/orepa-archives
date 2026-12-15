@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de pose des branchements — Marché L</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Tableau de pose des branchements — Marché L</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold"><b>B</b></button>
+    <button type="button" data-cmd="italic"><i>I</i></button>
+    <button type="button" data-cmd="underline"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-color">Couleur texte
+      <input type="color" id="textColor" value="#000000">
+    </label>
+
+    <label class="tb-color">Fond cellule
+      <input type="color" id="cellColor" value="#FFFF00">
+    </label>
+
+    <label class="tb-color">Fond ligne
+      <input type="color" id="rowColor" value="#BDD7EE">
+    </label>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <button type="button" id="btnCellBg"   class="tb-secondary">Appliquer à la cellule</button>
+    <button type="button" id="btnRowBg"    class="tb-secondary">Appliquer à la ligne</button>
+    <button type="button" id="btnClearBg"  class="tb-danger">Effacer la couleur</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddRow" class="tb-secondary">+ Ligne en dessous</button>
+    <button type="button" id="btnAddCol" class="tb-secondary">+ Colonne à droite</button>
+    <button type="button" id="btnDelRow" class="tb-danger">− Ligne</button>
+    <button type="button" id="btnDelCol" class="tb-danger">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Sélectionnez du texte puis <b>B</b>/<b>I</b>/<b>U</b> ou choisissez une couleur dans
+    <b>Couleur texte</b>. Cliquez dans une cellule pour colorer la cellule, la ligne ou ajouter des lignes/colonnes.
+  </div>
+</div>
+
+<!-- ============ TABLEAU ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <table id="mainTable">
+    <colgroup>
+      <col style="width:55%">
+      <col style="width:12%">
+      <col style="width:15%">
+      <col style="width:18%">
+    </colgroup>
+    <tbody>
+
+      <!-- ===== Bandeaux rouges ===== -->
+      <tr class="bandeau">
+        <td colspan="4">Chantier : MARCHE L (DINEPA)</td>
+      </tr>
+      <tr class="bandeau">
+        <td colspan="4">Branchement 14 Juin au 18 Juillet</td>
+      </tr>
+      <tr class="bandeau">
+        <td colspan="4">Branchement general</td>
+      </tr>
+
+      <!-- ===== En-tête colonnes ===== -->
+      <tr class="col-head">
+        <td>Description</td>
+        <td>Prevus</td>
+        <td>Unites</td>
+        <td>Realiser</td>
+      </tr>
+
+      <!-- ===== Récapitulatif rouge ===== -->
+      <tr class="red-row">
+        <td>Nombre de branchement 2'' X 1/2''</td>
+        <td>384</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr class="red-row">
+        <td>Nombre de branchement 4'' X 1/2''</td>
+        <td>123</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr class="red-row">
+        <td>Nombre de branchement 6'' X 1''</td>
+        <td>29</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr class="red-row">
+        <td>Nombre de branchement 8'' X 1''</td>
+        <td>83</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+
+      <!-- ===== Total jaune ===== -->
+      <tr class="yellow-row">
+        <td>Total</td>
+        <td>637</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+
+      <!-- ===== Zone Bellevue 02 (A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 02 (A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>9</td><td>unites</td><td>9</td></tr>
+      <tr><td>Nombre de branchement 4'' X 1/2''  (1/2'')</td><td>13</td><td>unites</td><td>13</td></tr>
+
+      <!-- ===== Zone Bellevue 05 (A ET M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 05 (A ET M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>3</td><td>unites</td><td>1+2</td></tr>
+
+      <!-- ===== Zone Bellevue 04 (M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 04 (M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>&nbsp;</td><td>unites</td><td>7</td></tr>
+
+      <!-- ===== Zone Bellevue 06 (A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 06 (A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>7+1</td><td>&nbsp;</td><td>7</td></tr>
+
+      <!-- ===== Zone Bellevue 07 impasse 7A (A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 07 impasse 7A (A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>10</td><td>unites</td><td>10</td></tr>
+
+      <!-- ===== Zone Bellevue 07 (A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 07 (A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>40+2</td><td>unites</td><td>40</td></tr>
+
+      <!-- ===== Zone Bellevue 08 (A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 08 (A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>6</td><td>unites</td><td>6</td></tr>
+
+      <!-- ===== Zone Bellevue 09 (M ET A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 09 (M ET A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>5</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Zone Bellevue 10 (M ET A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 10 (M ET A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>32+12</td><td>unites</td><td>32</td></tr>
+
+      <!-- ===== Zone Bellevue 11 (M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 11 (M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>4</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Zone Bellevue 12 (M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 12 (M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>3</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Zone Bellevue 13 (M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 13 (M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>8+5</td><td>unites</td><td>8</td></tr>
+
+      <!-- ===== Zone Bellevue 14 (M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 14 (M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>5</td><td>unites</td><td>5</td></tr>
+
+      <!-- ===== Zone Bellevue 15 ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 15</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>5</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Zone Bellevue 16 ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 16</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>7</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Ave des Marguerites ===== -->
+      <tr class="zone-row"><td colspan="4">Ave des Marguerites (A)</td></tr>
+      <tr><td>Nombre de branchement 6'' X 1''  (1/2'')</td><td>29</td><td>unites</td><td>21+5+3</td></tr>
+
+      <!-- ===== Rue Vacomi ===== -->
+      <tr class="zone-row"><td colspan="4">Rue vacomi (A ET M)</td></tr>
+      <tr><td>Nombre de branchement 4'' X 1/2''  (1/2'')</td><td>31+20</td><td>unites</td><td>15+25+2+7+2</td></tr>
+
+      <!-- ===== Impasse st Juste ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse st Juste</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>24</td><td>unites</td><td>24</td></tr>
+
+      <!-- ===== Impasse dimanche ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse dimanche</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>15</td><td>unites</td><td>15</td></tr>
+
+      <!-- ===== Boulevard des entrepreneurs village ===== -->
+      <tr class="zone-row"><td colspan="4">Boulvard des entreprenneur village</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>10</td><td>unites</td><td>10</td></tr>
+
+      <!-- ===== Boulevard des entrepreneurs ===== -->
+      <tr class="zone-row"><td colspan="4">Boulvard des entreprenneur</td></tr>
+      <tr><td>Nombre de branchement 8'' X 1''  (1/2'')</td><td>13</td><td>unites</td><td>13</td></tr>
+
+      <!-- ===== Rue Vacomi BMPAD ===== -->
+      <tr class="zone-row"><td colspan="4">Rue vacomi BMPAD</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>6</td><td>unites</td><td>6</td></tr>
+
+      <!-- ===== Rue Major ===== -->
+      <tr class="zone-row"><td colspan="4">Rue Major</td></tr>
+      <tr><td>Nombre de branchement 8'' X 1''  (1/2'')</td><td>6</td><td>unites</td><td>6</td></tr>
+
+      <!-- ===== Impasse Kok ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse kok</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>11</td><td>unites</td><td>11</td></tr>
+
+      <!-- ===== Impasse Rikan ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse Rikan</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>15</td><td>unites</td><td>15</td></tr>
+
+      <!-- ===== Impasse Hugues ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse Hugues</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>18</td><td>unites</td><td>18</td></tr>
+
+      <!-- ===== Impasse Velly ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse Velly</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>30</td><td>unites</td><td>30</td></tr>
+
+      <!-- ===== B. Duval ===== -->
+      <tr class="zone-row"><td colspan="4">B. Duval</td></tr>
+      <tr><td>Nombre de branchement 8'' X 1''  (1/2'')</td><td>27+18+19</td><td>unites</td><td>4+4+3+10+4+5+9+7+11+7</td></tr>
+
+      <!-- ===== Vivy 9 ===== -->
+      <tr class="zone-row"><td colspan="4">Vivy 9</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>33</td><td>unites</td><td>33</td></tr>
+
+      <!-- ===== Rue Major Nouveau reseau 4'' ===== -->
+      <tr class="zone-row"><td colspan="4">Rue Major Nouveau reseau 4''</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>39</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Rue B duval (Imp.vivy 52) ===== -->
+      <tr class="zone-row"><td colspan="4">Rue B duval (Imp.vivy 52)</td></tr>
+      <tr><td>Nombre de branchement 1'' X 3/4''</td><td>11</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Rue B duval (en face l'ecole ADV) ===== -->
+      <tr class="zone-row"><td colspan="4">Rue B duval (en face l'ecole ADV)</td></tr>
+      <tr><td>Nombre de branchement 1'' X 3/4''</td><td>9</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Rue B duval (Imp.vivy 42) ===== -->
+      <tr class="zone-row"><td colspan="4">Rue B duval (Imp.vivy 42)</td></tr>
+      <tr><td>Nombre de branchement 1'' X 3/4''</td><td>12</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Impasse Rampi ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse Rampi</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>33</td><td>unites</td><td>21</td></tr>
+
+      <!-- ===== Vivy 5 ===== -->
+      <tr class="zone-row"><td colspan="4">Vivy 5</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>30</td><td>unites</td><td>19+11</td></tr>
+
+      <!-- ===== Vivy 6 ===== -->
+      <tr class="zone-row"><td colspan="4">Vivy 6</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>10</td><td>unites</td><td>4+5</td></tr>
+
+      <!-- ===== Village Arvigama ===== -->
+      <tr class="zone-row"><td colspan="4">Village Arvigama</td></tr>
+      <tr><td>Nombre de branchement 4'' X 1/2'' (1/2'')</td><td>59</td><td>unites</td><td>15+16+14+14</td></tr>
+
+      <!-- ===== Vivy 2 ===== -->
+      <tr class="zone-row"><td colspan="4">Vivy 2</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>21</td><td>unites</td><td>11+9+1</td></tr>
+
+      <!-- ===== Vivy 8 ===== -->
+      <tr class="zone-row"><td colspan="4">Vivy 8</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>7</td><td>unites</td><td>7</td></tr>
+
+      <!-- ===== Impasse Haspil ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse Haspil</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>7</td><td>unites</td><td>7</td></tr>
+
+    </tbody>
+  </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

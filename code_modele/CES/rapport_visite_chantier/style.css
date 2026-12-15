@@ -1,0 +1,361 @@
+/* ================================================================
+   Rapport de visite de chantier
+   Portrait — noir & blanc — un seul tableau
+   ================================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #e9e9e9;
+  color: #000;
+  font-family: Calibri, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  line-height: 1.4;
+}
+
+/* Couleurs conservées à l'impression (aucune couleur d'arrière-plan utilisée) */
+* {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ================================================================
+   BARRE D'OUTILS — visible à l'écran uniquement
+   ================================================================ */
+.toolbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-bottom: 1px solid #bbb;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  padding: 8px 12px;
+  font-size: 10.5pt;
+}
+.tb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.tb-title {
+  font-weight: 700;
+  font-size: 11.5pt;
+  margin-right: 6px;
+}
+.tb-sep {
+  width: 1px;
+  height: 20px;
+  background: #ccc;
+  margin: 0 6px;
+}
+.toolbar button {
+  background: #f4f4f4;
+  color: #000;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 10pt;
+  cursor: pointer;
+}
+.toolbar button:hover { background: #e2e2e2; }
+.toolbar button:active { background: #d2d2d2; }
+.toolbar .tb-print { font-weight: 700; border-color: #333; }
+.toolbar .tb-danger { border-color: #999; }
+
+.tb-hint {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #ccc;
+  font-size: 9.5pt;
+  color: #444;
+}
+
+/* Espace réservé sous la barre fixe */
+body::before {
+  content: "";
+  display: block;
+  height: 96px;
+}
+/* ================================================================
+     LOGOS - DINEPA, BID, OREPA                   
+    ================================================================ */
+.hdr-logos {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--bleu-nuit);
+}
+.logo-bid     { height: 60px;  }
+.logo-orepa   { height: 70px; }
+.logo-dinepa  { height: 70px; }
+/* ================================================================
+   LA PAGE — format portrait 8,5 × 11 po
+   ================================================================ */
+.page {
+  background: #fff;
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0 auto 24px auto;
+  padding: 0.9in 0.95in 0.8in 0.95in;
+  box-shadow: 0 0 8px rgba(0,0,0,.2);
+  outline: none;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.page:focus { box-shadow: 0 0 8px rgba(0,0,0,.35); }
+
+/* ================================================================
+   TYPOGRAPHIE — noir sur blanc, aucune couleur
+   ================================================================ */
+.org {
+  margin: 0 0 14pt 0;
+  font-weight: 700;
+  font-size: 11pt;
+}
+
+.doc-title {
+  margin: 0 0 22pt 0;
+  text-align: center;
+  font-size: 17pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: none;
+}
+
+.meta { margin: 0 0 18pt 0; }
+.meta p {
+  margin: 0 0 4pt 0;
+  font-size: 11pt;
+}
+.meta-label { font-weight: 700; }
+
+h2 {
+  margin: 16pt 0 6pt 0;
+  font-size: 12pt;
+  font-weight: 700;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 8pt 0;
+  text-align: justify;
+  orphans: 2;
+  widows: 2;
+}
+
+ul {
+  margin: 0 0 10pt 0;
+  padding-left: 22pt;
+}
+li { margin: 0 0 4pt 0; }
+
+/* ================================================================
+   LE SEUL TABLEAU DU DOCUMENT — trait simple, sans couleur
+   ================================================================ */
+table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4pt 0 6pt 0;
+  font-size: 10pt;
+  table-layout: fixed;
+}
+table.tbl th,
+table.tbl td {
+  border: 1px solid #000;
+  padding: 4px 6px;
+  vertical-align: top;
+  text-align: left;
+  background: transparent;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+table.tbl th {
+  font-weight: 700;
+  text-align: left;
+}
+table.tbl tr { page-break-inside: avoid; }
+table.tbl thead { display: table-header-group; }
+
+/* ================================================================
+   BOUTONS DE GESTION DES LIGNES (non imprimés)
+   ================================================================ */
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14pt 0;
+}
+.row-actions button {
+  background: #f4f4f4;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 9.5pt;
+  cursor: pointer;
+}
+.row-actions button:hover { background: #e2e2e2; }
+
+/* ================================================================
+   SIGNATURE — très simple
+   ================================================================ */
+.sign-block { margin: 4pt 0 18pt 0; }
+
+.sign-label {
+  margin: 0 0 4pt 0;
+  font-weight: 700;
+  text-align: left;
+}
+
+.sign-zone {
+  position: relative;
+  width: 420px;
+  max-width: 100%;
+  height: 110px;
+  border-bottom: 1px solid #000;
+  cursor: crosshair;
+}
+.sign-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.sign-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+  pointer-events: none;
+}
+
+.sign-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6pt 0 8pt 0;
+}
+.btn-file {
+  display: inline-block;
+  background: #f4f4f4;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-size: 9.5pt;
+  cursor: pointer;
+}
+.btn-file input { display: none; }
+.btn-file:hover { background: #e2e2e2; }
+.sign-actions button {
+  background: #f4f4f4;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 9.5pt;
+  cursor: pointer;
+}
+.sign-actions button:hover { background: #e2e2e2; }
+
+.sign-name, .sign-date {
+  margin: 0 0 3pt 0;
+  text-align: left;
+}
+
+/* ================================================================
+   ANNEXE PHOTOS — sans cadre coloré
+   ================================================================ */
+.annexe-title { margin-top: 22pt; }
+
+.photo-list { margin: 4pt 0 8pt 0; }
+
+.photo-slot { margin: 0 0 14pt 0; page-break-inside: avoid; }
+
+.photo-box {
+  position: relative;
+  width: 100%;
+  min-height: 2.2in;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.photo-pick {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10pt;
+  cursor: pointer;
+}
+.photo-pick input { display: none; }
+.photo-pick:hover { background: #f7f7f7; }
+
+.photo-caption {
+  margin: 3pt 0 0 0;
+  font-size: 10pt;
+  font-style: italic;
+  text-align: left;
+}
+
+/* ================================================================
+   PIED DU DOCUMENT
+   ================================================================ */
+.doc-footer {
+  margin: 26pt 0 0 0;
+  padding-top: 6pt;
+  border-top: 1px solid #000;
+  text-align: center;
+  font-size: 10pt;
+  font-style: italic;
+}
+
+/* ================================================================
+   IMPRESSION / PDF — portrait, sans barre d'outils
+   ================================================================ */
+@page {
+  size: 8.5in 11in;
+  margin: 0.9in 0.95in 0.8in 0.95in;
+}
+
+@media print {
+  html, body {
+    background: #fff;
+    font-size: 11pt;
+  }
+  body::before { display: none; }
+
+  .no-print,
+  .toolbar,
+  .row-actions,
+  .sign-actions { display: none !important; }
+
+  .page {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    outline: none;
+  }
+
+  p, li, table.tbl, .sign-block, .photo-slot {
+    page-break-inside: avoid;
+  }
+
+  .sign-zone { border-bottom: 1px solid #000; }
+  .sign-canvas { display: block; }
+}

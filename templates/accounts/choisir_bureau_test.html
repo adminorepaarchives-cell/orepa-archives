@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Choisir le bureau de test - OREPA-Archives{% endblock %}
+{% block breadcrumb %}Compte de test / Choisir un bureau{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto space-y-6">
+    <div>
+        <span class="inline-flex rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-800">Mode test isolé</span>
+        <h2 class="mt-3 text-2xl font-serif-title font-bold text-slate-900 dark:text-white">Choisir le bureau à tester</h2>
+        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Les documents créés avec ce compte pourront être supprimés automatiquement avec le compte.</p>
+    </div>
+
+    <form method="post" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 space-y-5">
+        {% csrf_token %}
+        <label for="bureau_id" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">Bureau actif</label>
+        <select id="bureau_id" name="bureau_id" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+            <option value="">Sélectionner un bureau</option>
+            {% for bureau in bureaux %}
+            <option value="{{ bureau.id }}" {% if bureau.id == bureau_actif.id %}selected{% endif %}>{{ bureau.code }} — {{ bureau.nom }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="w-full rounded-xl bg-royal-600 px-4 py-3 text-sm font-bold text-white hover:bg-royal-700">Commencer le test</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} - OREPA-Archives</title>
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+    {% if recaptcha_enabled %}<script src="https://www.google.com/recaptcha/api.js" async defer></script>{% endif %}
+</head>
+<body class="min-h-screen bg-slate-100 px-4 py-12 text-slate-900">
+    <main class="mx-auto max-w-lg rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+        <img src="{% static 'images/logo_orepa.png' %}" alt="OREPA-Ouest" class="mb-6 h-12 w-auto">
+        <h1 class="text-2xl font-bold">{{ page_title }}</h1>
+        <p class="mt-3 text-sm text-slate-600">Saisissez l’adresse utilisée lors de votre inscription. Si une demande non confirmée correspond à cette adresse, un nouveau lien sera envoyé.</p>
+        {% for message in messages %}<p class="mt-4 rounded-lg bg-sky-50 p-3 text-sm text-sky-900" role="status">{{ message }}</p>{% endfor %}
+        <form method="post" class="mt-6 space-y-4">
+            {% csrf_token %}
+            <div>
+                <label class="mb-1 block text-sm font-semibold" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                {{ form.email }}
+                {% for error in form.email.errors %}<p class="mt-1 text-sm text-red-700" role="alert">{{ error }}</p>{% endfor %}
+            </div>
+            {% for error in form.non_field_errors %}<p class="text-sm text-red-700" role="alert">{{ error }}</p>{% endfor %}
+            {% if recaptcha_enabled %}<div class="g-recaptcha" data-sitekey="{{ recaptcha_site_key }}"></div>{% endif %}
+            <button type="submit" class="w-full rounded-lg px-5 py-3 text-sm font-semibold" style="background-color:#38bdf8;border-color:#0ea5e9;color:#0c4a6e">Renvoyer le courriel</button>
+        </form>
+        <a class="mt-5 inline-block text-sm font-semibold text-sky-700 underline" href="{% url 'login' %}">Retour à la connexion</a>
+    </main>
+</body>
+</html>

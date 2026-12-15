@@ -1,0 +1,1090 @@
+<style>
+/* =========================================================
+   TABLEAU DE SUIVI DES FRANCHISES — H2O-B (mode paysage)
+   ========================================================= */
+#model-holder-superv_tableausuivifranchises {
+--title-color: #1a3a6e;
+  --accent:       #1a3a6e;
+  --muted:        #555;
+  --border:       #c9c9c9;
+  --page-bg:      #ffffff;
+  --body-bg:      #e9eef3;
+  --font-sans:    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-serif:   "Cambria", "Georgia", "Times New Roman", serif;
+}
+#model-holder-superv_tableausuivifranchises * {
+box-sizing: border-box;
+}
+#model-holder-superv_tableausuivifranchises, #model-holder-superv_tableausuivifranchises {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: var(--font-sans);
+  color: #111;
+}
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+#model-holder-superv_tableausuivifranchises .toolbar {
+position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+  font-family: var(--font-sans);
+}
+#model-holder-superv_tableausuivifranchises .tb-row {
+display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+#model-holder-superv_tableausuivifranchises .tb-row-2 {
+margin-top: 8px;
+}
+#model-holder-superv_tableausuivifranchises .tb-title {
+font-weight: 700;
+  color: var(--accent);
+  margin-right: 6px;
+  font-size: 14px;
+}
+#model-holder-superv_tableausuivifranchises .tb-label {
+font-size: 12.5px;
+  color: #333;
+  font-weight: 600;
+}
+#model-holder-superv_tableausuivifranchises .tb-sep {
+display: inline-block;
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin: 0 6px;
+}
+#model-holder-superv_tableausuivifranchises .toolbar button {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+  transition: background 0.15s, border-color 0.15s;
+}
+#model-holder-superv_tableausuivifranchises .toolbar button:hover {
+background: #eaf1fb;
+  border-color: #9bb4d6;
+}
+#model-holder-superv_tableausuivifranchises .toolbar .tb-print {
+background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+#model-holder-superv_tableausuivifranchises .toolbar .tb-print:hover {
+background: #102a52;
+}
+#model-holder-superv_tableausuivifranchises .toolbar .tb-primary {
+background: #1a3a6e;
+  color: #fff;
+  border-color: #1a3a6e;
+}
+#model-holder-superv_tableausuivifranchises .toolbar .tb-primary:hover {
+background: #102a52;
+}
+#model-holder-superv_tableausuivifranchises .toolbar .tb-secondary {
+background: #eef3fa;
+  border-color: #9bb4d6;
+  color: #1a3a6e;
+}
+#model-holder-superv_tableausuivifranchises .toolbar .tb-merge {
+background: #e9f5ec;
+  border-color: #7fb98a;
+  color: #1f5c2c;
+}
+#model-holder-superv_tableausuivifranchises .toolbar .tb-merge:hover {
+background: #d8ecdd;
+}
+#model-holder-superv_tableausuivifranchises .toolbar .tb-danger {
+background: #fdecec;
+  border-color: #e8b5b5;
+  color: #a01c1c;
+}
+#model-holder-superv_tableausuivifranchises .toolbar .tb-danger:hover {
+background: #f9d9d9;
+}
+#model-holder-superv_tableausuivifranchises .tb-color {
+display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #333;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+#model-holder-superv_tableausuivifranchises .tb-color input[type="color"] {
+width: 26px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+#model-holder-superv_tableausuivifranchises .tb-inline {
+display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: #333;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+#model-holder-superv_tableausuivifranchises .tb-inline select, #model-holder-superv_tableausuivifranchises .tb-inline input[type="number"] {
+padding: 3px 5px;
+  font-size: 12.5px;
+  font-family: inherit;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+}
+#model-holder-superv_tableausuivifranchises .tb-inline input[type="number"] {
+width: 50px;
+}
+#model-holder-superv_tableausuivifranchises .tb-hint {
+margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+#model-holder-superv_tableausuivifranchises .tb-hint-inline {
+font-size: 11.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+/* =========================================================
+   DOCUMENT EN MODE PAYSAGE (A4 landscape)
+   ========================================================= */
+#model-holder-superv_tableausuivifranchises #doc {
+--title-color: #1a3a6e;
+  background: var(--page-bg);
+  width: 297mm;                 /* largeur paysage */
+  min-height: 210mm;            /* hauteur paysage */
+  margin: 24px auto 60px;
+  padding: 12mm 12mm 12mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  font-size: 9pt;
+  line-height: 1.35;
+  outline: none;
+  color: #111;
+}
+#model-holder-superv_tableausuivifranchises #doc h1, #model-holder-superv_tableausuivifranchises #doc h2, #model-holder-superv_tableausuivifranchises #doc h3 {
+color: var(--title-color);
+}
+#model-holder-superv_tableausuivifranchises .doc-title {
+font-size: 12pt;
+  text-align: center;
+  margin: 0 0 12px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+#model-holder-superv_tableausuivifranchises .doc-line {
+margin: 2px 0;
+  font-size: 10pt;
+}
+#model-holder-superv_tableausuivifranchises .meta-label {
+font-weight: 700; color: #111;
+}
+/* =========================================================
+   TABLEAU SUIVI
+   ========================================================= */
+#model-holder-superv_tableausuivifranchises #doc table.suivi {
+width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 8pt;
+  font-family: var(--font-sans);
+}
+#model-holder-superv_tableausuivifranchises #doc table.suivi th, #model-holder-superv_tableausuivifranchises #doc table.suivi td {
+border: 1px solid #333;
+  padding: 3px 5px;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+#model-holder-superv_tableausuivifranchises #doc table.suivi thead th {
+background: #1a3a6e;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  font-size: 8pt;
+}
+#model-holder-superv_tableausuivifranchises #doc table.suivi tbody td {
+text-align: left;
+}
+#model-holder-superv_tableausuivifranchises #doc table.suivi tbody td:nth-child(2), #model-holder-superv_tableausuivifranchises #doc table.suivi tbody td:nth-child(3) {
+text-align: center;
+}
+#model-holder-superv_tableausuivifranchises #doc table.suivi tbody td:nth-child(4), #model-holder-superv_tableausuivifranchises #doc table.suivi tbody td:nth-child(5), #model-holder-superv_tableausuivifranchises #doc table.suivi tbody td:nth-child(6), #model-holder-superv_tableausuivifranchises #doc table.suivi tbody td:nth-child(7) {
+text-align: right;
+}
+/* Ligne de section (Conduites PEHD, etc.) */
+#model-holder-superv_tableausuivifranchises #doc table.suivi tbody tr.section td {
+background: #d9e1f2;
+  color: #1a3a6e;
+  font-weight: 700;
+  text-align: left;
+  font-size: 8.5pt;
+  padding: 4px 6px;
+}
+/* Petites cellules vides */
+#model-holder-superv_tableausuivifranchises #doc table.suivi tbody td:empty::after {
+content: "—";
+  color: #bbb;
+}
+/* =========================================================
+   SÉLECTION & CURSEUR
+   ========================================================= */
+#model-holder-superv_tableausuivifranchises #doc table.suivi td.cell-selected, #model-holder-superv_tableausuivifranchises #doc table.suivi th.cell-selected {
+outline: 2px solid #1a7ee0;
+  outline-offset: -2px;
+  background-image:
+    linear-gradient(rgba(26,126,224,0.12), rgba(26,126,224,0.12));
+}
+/* =========================================================
+   IMPRESSION — PAYSAGE
+   ========================================================= */
+@page {
+size: A4 landscape;
+  margin: 10mm;
+}
+@media print {
+#model-holder-superv_tableausuivifranchises {
+background: #fff;
+}
+#model-holder-superv_tableausuivifranchises .no-print, #model-holder-superv_tableausuivifranchises .toolbar {
+display: none !important;
+}
+#model-holder-superv_tableausuivifranchises #doc {
+width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 7.5pt;
+}
+#model-holder-superv_tableausuivifranchises #doc table.suivi {
+font-size: 7.5pt;
+    page-break-inside: auto;
+}
+#model-holder-superv_tableausuivifranchises #doc table.suivi tr {
+page-break-inside: avoid;
+}
+#model-holder-superv_tableausuivifranchises #doc table.suivi thead {
+display: table-header-group;
+}
+/* Forcer l'impression des couleurs de fond */
+#model-holder-superv_tableausuivifranchises #doc table.suivi, #model-holder-superv_tableausuivifranchises #doc table.suivi th, #model-holder-superv_tableausuivifranchises #doc table.suivi td, #model-holder-superv_tableausuivifranchises #doc table.suivi tr.section td {
+-webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+#model-holder-superv_tableausuivifranchises #doc table.suivi td.cell-selected, #model-holder-superv_tableausuivifranchises #doc table.suivi th.cell-selected {
+outline: none;
+    background-image: none;
+}
+
+}
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1100px) {
+#model-holder-superv_tableausuivifranchises #doc {
+width: 100%;
+    padding: 10px;
+    margin: 12px 0 40px;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-superv_tableausuivifranchises">
+<!-- ================= BARRE D'OUTILS (non imprimée) ================= -->
+<div class="toolbar no-print">
+
+  <!-- Ligne 1 : mise en forme du texte -->
+  <div class="tb-row">
+    <span class="tb-title">Suivi des franchises — H2O-B</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline" title="Police">
+      Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+        <option value="'Courier New', monospace">Courier New</option>
+      </select>
+    </label>
+
+    <label class="tb-inline" title="Taille de police">
+      Taille
+      <input type="number" id="fontSize" min="6" max="48" step="1" value="9">
+    </label>
+
+    <label class="tb-color" title="Couleur de l'écriture">
+      Écriture
+      <input type="color" id="textColor" value="#000000">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+  </div>
+
+  <!-- Ligne 2 : couleurs de cases / lignes / colonnes -->
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Couleur de fond :</span>
+
+    <label class="tb-color" title="Couleur de remplissage">
+      Couleur
+      <input type="color" id="fillColor" value="#FFF2CC">
+    </label>
+
+    <button type="button" id="btnColorCell" class="tb-primary">Appliquer à la cellule</button>
+    <button type="button" id="btnColorRow" class="tb-secondary">Appliquer à la ligne</button>
+    <button type="button" id="btnColorCol" class="tb-secondary">Appliquer à la colonne</button>
+    <button type="button" id="btnColorClear" class="tb-danger">Effacer la couleur</button>
+  </div>
+
+  <!-- Ligne 3 : opérations sur le tableau -->
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+    <button type="button" id="btnAddRowAbove" class="tb-secondary">+ Ligne au-dessus</button>
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne en dessous</button>
+    <button type="button" id="btnDelRow" class="tb-danger">− Ligne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddColLeft" class="tb-secondary">+ Colonne à gauche</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne à droite</button>
+    <button type="button" id="btnDelCol" class="tb-danger">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeSelection" class="tb-merge">▣ Fusionner</button>
+    <button type="button" id="btnSplitCell" class="tb-merge">▢ Fractionner</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+    <button type="button" id="btnNewTable" class="tb-primary">+ Nouveau tableau</button>
+  </div>
+
+  <!-- Ligne 4 : divers -->
+  <div class="tb-row tb-row-2">
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF (paysage)</button>
+
+    <span class="tb-sep"></span>
+    <span class="tb-hint-inline">
+      Cliquez dans une cellule pour la sélectionner. Utilisez les boutons ci-dessus pour
+      colorer, fusionner, ajouter/supprimer des lignes/colonnes.
+    </span>
+  </div>
+
+  <div class="tb-hint">
+    <b>Sélection multiple :</b> cliquez dans une cellule puis faites glisser la souris pour sélectionner plusieurs cellules,
+    puis cliquez <b>▣ Fusionner</b>.
+  </div>
+</div>
+
+<!-- ================= DOCUMENT (tout est éditable) ================= -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <h1 class="doc-title">
+    B-AOI-No. 01-01/21 : ACQUISITION ET LIVRAISON DE MATERIELS ET D'ACCESSOIRES HYDRAULIQUES POUR 26 000 BRANCHEMENTS
+  </h1>
+
+  <p class="doc-line"><span class="meta-label">FOURNISSEUR :</span> GROUPEMENT H2O - B METERS</p>
+  <p class="doc-line"><span class="meta-label">Mise à jour :</span> Franchise #12 - 28/06/2023</p>
+
+  <table class="suivi tbl-editable" id="mainTable">
+    <thead>
+      <tr>
+        <th rowspan="2">FOURNITURES / MATERIELS<br>(prévus dans le contrat)</th>
+        <th rowspan="2">Quantité<br>(pc)</th>
+        <th rowspan="2">LOT / Code</th>
+        <th colspan="3">FRANCHISES / LIVRAISONS</th>
+        <th rowspan="2">BALANCE</th>
+      </tr>
+      <tr>
+        <th>#1 à #11</th>
+        <th>#12</th>
+        <th>TOTAL</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="section"><td colspan="7">Conduites PEHD</td></tr>
+      <tr><td>Tuyau Polyéthylène PE100 PN16 20 mm - 1/2"</td><td>199000 ml</td><td>LOT 1 1.20</td><td>199000</td><td></td><td>199000</td><td>0</td></tr>
+      <tr><td>Tuyau Polyéthylène PE100 PN16 25 mm - 3/4"</td><td>18560 ml</td><td>LOT 1 1.52</td><td>18600</td><td></td><td>18600</td><td>0</td></tr>
+      <tr><td>Tuyau Polyéthylène PE100 PN16 50 mm - 1.1/2"</td><td>3360 ml</td><td>LOT 1 1.72</td><td>3400</td><td></td><td>3400</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Colliers de prise et Accessoires plastiques</td></tr>
+      <tr><td>Collier de prise PP 1.1/2" 50 mm x 1/2" PN16</td><td>5438 u</td><td>LOT 1 1.07</td><td>5438</td><td></td><td>5438</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 2" 63 mm x 1/2" PN16</td><td>4307 u</td><td>LOT 1 1.08</td><td>4307</td><td></td><td>4307</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 4" 110 mm x 1/2" PN16</td><td>4543 u</td><td>LOT 1 1.09</td><td>4543</td><td></td><td>4543</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 6" 160 mm x 1" PN10</td><td>1783 u</td><td>LOT 1 1.10</td><td>1783</td><td></td><td>1783</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 200 mm x 1" PN6</td><td>287 u</td><td>LOT 1 1.11</td><td>287</td><td></td><td>287</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 8" 225 mm x 1" PN6</td><td>325 u</td><td>LOT 1 1.12</td><td>325</td><td></td><td>325</td><td>0</td></tr>
+      <tr><td>Réducteur fileté (bushing) M 1" x F 1/2" pour colliers 1.10 à 1.12</td><td>2395 u</td><td>LOT 1 1.13</td><td>2395</td><td></td><td>2395</td><td>0</td></tr>
+      <tr><td>Adaptateur compression 20 mm x 1/2" mâle PN16</td><td>41146 u</td><td>LOT 1 1.134</td><td>41146</td><td></td><td>41146</td><td>0</td></tr>
+      <tr><td>Coude 90° compression 20x20 mm PN16</td><td>82292 u</td><td>LOT 1 1.14</td><td>82292</td><td></td><td>82292</td><td>0</td></tr>
+      <tr><td>Adaptateur compression 20 mm x 1/2" femelle PN16</td><td>41146 u</td><td>LOT 1 1.15</td><td>41146</td><td></td><td>41146</td><td>0</td></tr>
+      <tr><td>Rouleau Tefon 1/2" x 12 x 0.076</td><td>5800 roul.</td><td>LOT 1 1.18</td><td>5800</td><td></td><td>5800</td><td>0</td></tr>
+      <tr><td>Adaptateur compression 20 mm x 1/2" mâle PN16</td><td>41146 u</td><td>LOT 1 1.19</td><td>41146</td><td></td><td>41146</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 1.1/2" 50 mm x 3/4" PN16</td><td>257 u</td><td>LOT 1 1.37</td><td>257</td><td></td><td>257</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 2" 63 mm x 3/4" PN16</td><td>755 u</td><td>LOT 1 1.38</td><td>755</td><td></td><td>755</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 3" 90 mm x 3/4" PN16</td><td>40 u</td><td>LOT 1 1.39</td><td>40</td><td></td><td>40</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 4" 110 mm x 3/4" PN16</td><td>794 u</td><td>LOT 1 1.40</td><td>794</td><td></td><td>794</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 125 mm x 3/4" PN10</td><td>50 u</td><td>LOT 1 1.41</td><td>50</td><td></td><td>50</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 6" 160 mm x 1" PN10</td><td>333 u</td><td>LOT 1 1.42</td><td>333</td><td></td><td>333</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 200 mm x 1" PN6</td><td>83 u</td><td>LOT 1 1.43</td><td>83</td><td></td><td>83</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 8" 225 mm x 1" PN6</td><td>80 u</td><td>LOT 1 1.44</td><td>80</td><td></td><td>80</td><td>0</td></tr>
+      <tr><td>Réducteur fileté (bushing) M 1" x F 3/4" pour colliers 1.42 à 1.44</td><td>496 u</td><td>LOT 1 1.45</td><td>496</td><td></td><td>496</td><td>0</td></tr>
+      <tr><td>Adaptateur compression 25 mm x 3/4" mâle PN16</td><td>11960 u</td><td>LOT 1 1.45</td><td>11960</td><td></td><td>11960</td><td>0</td></tr>
+      <tr><td>Coude 90° compression 25x25 mm PN16</td><td>11690 u</td><td>LOT 1 1.46</td><td>11690</td><td></td><td>11690</td><td>0</td></tr>
+      <tr><td>Adaptateur compression 25 mm x 3/4" femelle PN16</td><td>6460 u</td><td>LOT 1 1.47</td><td>6460</td><td></td><td>6460</td><td>0</td></tr>
+      <tr><td>Manchon compression 25 mm PN16</td><td>2640 u</td><td>LOT 1 1.50</td><td>2640</td><td></td><td>2640</td><td>0</td></tr>
+      <tr><td>Réducteur compression 25 x 20 mm PN16</td><td>1500 u</td><td>LOT 1 1.51</td><td>1500</td><td></td><td>1500</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 4" 110 mm x 1.1/2" PN10</td><td>63 u</td><td>LOT 1 1.60</td><td>63</td><td></td><td>63</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 6" 160 mm x 1.1/2" PN10</td><td>23 u</td><td>LOT 1 1.61</td><td>23</td><td></td><td>23</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 200 mm x 1"1/2 PN6</td><td>5 u</td><td>LOT 1 1.62</td><td>5</td><td></td><td>5</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 8" 225 mm x 1"1/2 PN6</td><td>6 u</td><td>LOT 1 1.63</td><td>0</td><td>0</td><td>6</td><td>6</td></tr>
+      <tr><td>Adaptateur compression 50 mm x 1.1/2" femelle PN16</td><td>147 u</td><td>LOT 1 1.65</td><td>55</td><td>5</td><td>59</td><td>88</td></tr>
+      <tr><td>Coude 90° compression 50 mm x F 1.1/2" PN16</td><td>441 u</td><td>LOT 1 1.66</td><td>441</td><td></td><td>441</td><td>0</td></tr>
+      <tr><td>Réducteur fileté (bushing) M 1"1/2 x F 3/4"</td><td>147 u</td><td>LOT 1 1.67</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+      <tr><td>Manchon compression 50 mm PN16</td><td>294 u</td><td>LOT 1 1.71</td><td>294</td><td></td><td>294</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Colliers de prise fonte</td></tr>
+      <tr><td>Collier de prise fonte DN50 x PB M40 tol. 63-74 mm</td><td>180 u</td><td>LOT 1 1.01</td><td>180</td><td></td><td>180</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x PB M40 tol. 110-135 mm</td><td>51 u</td><td>LOT 1 1.02</td><td>51</td><td></td><td>51</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN60 x PB M40 tol. 75-89 mm</td><td>8 u</td><td>LOT 1 1.03</td><td>8</td><td></td><td>8</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x PB M40 tol. 110-135 mm</td><td>83 u</td><td>LOT 1 1.04</td><td>83</td><td></td><td>83</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN150 x PB M40 tol. 160-175 mm</td><td>180 u</td><td>LOT 1 1.05</td><td>180</td><td></td><td>180</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN200 x PB M40 tol. 212-233 mm</td><td>165 u</td><td>LOT 1 1.06</td><td>165</td><td></td><td>165</td><td>0</td></tr>
+      <tr><td>Réducteur laiton M40 x 1/2" pour colliers 1.01 à 1.06</td><td>667 u</td><td>LOT 1 1.07</td><td>667</td><td></td><td>667</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN50 x PB M40 tol. 63-74 mm</td><td>23 u</td><td>LOT 1 1.24</td><td>23</td><td></td><td>23</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x PB M40 tol. 110-135 mm</td><td>6 u</td><td>LOT 1 1.25</td><td>6</td><td></td><td>6</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN60 x PB M40 tol. 75-89 mm</td><td>1 u</td><td>LOT 1 1.26</td><td>1</td><td></td><td>1</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x PB M40 tol. 110-135 mm</td><td>10 u</td><td>LOT 1 1.27</td><td>10</td><td></td><td>10</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN150 x PB M40 tol. 160-175 mm</td><td>22 u</td><td>LOT 1 1.28</td><td>22</td><td></td><td>22</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN200 x PB M40 tol. 212-233 mm</td><td>21 u</td><td>LOT 1 1.29</td><td>21</td><td></td><td>21</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 50 mm ISO x PB M40</td><td>2878 u</td><td>LOT 1 1.30</td><td>2878</td><td></td><td>2878</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 200 mm ISO x PB M40</td><td>99 u</td><td>LOT 1 1.31</td><td>99</td><td></td><td>99</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 63 mm ISO x PB M40</td><td>883 u</td><td>LOT 1 1.32</td><td>883</td><td></td><td>883</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 110 mm ISO x PB M40</td><td>1490 u</td><td>LOT 1 1.33</td><td>1490</td><td></td><td>1490</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 125 mm ISO x PB M40</td><td>40 u</td><td>LOT 1 1.34</td><td>40</td><td></td><td>40</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 160 mm ISO x PB M40</td><td>520 u</td><td>LOT 1 1.35</td><td>520</td><td></td><td>520</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN200 x PB M40 tol. 212-233 mm</td><td>40 u</td><td>LOT 1 1.36</td><td>40</td><td></td><td>40</td><td>0</td></tr>
+      <tr><td>Réducteur laiton M40 x 1/2" pour colliers 1.24 à 1.36</td><td>6033 u</td><td>LOT 1 1.60</td><td>33</td><td>6003</td><td>6033</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x GB M55 tol. 110-135 mm</td><td>1 u</td><td>LOT 1 1.53</td><td>1</td><td></td><td>1</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x GB M55 tol. 110-135 mm</td><td>2 u</td><td>LOT 1 1.54</td><td>2</td><td></td><td>2</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN150 x GB M55 tol. 160-175 mm</td><td>4 u</td><td>LOT 1 1.55</td><td>4</td><td></td><td>4</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN200 x GB M55 tol. 212-233 mm</td><td>3 u</td><td>LOT 1 1.56</td><td>3</td><td></td><td>3</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 110 mm ISO x GB M55</td><td>6 u</td><td>LOT 1 1.57</td><td>6</td><td></td><td>6</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 160 mm ISO x GB M55</td><td>6 u</td><td>LOT 1 1.58</td><td>6</td><td></td><td>6</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 200 mm ISO x GB M55</td><td>106 u</td><td>LOT 1 1.59</td><td>106</td><td></td><td>106</td><td>0</td></tr>
+      <tr><td>Réducteur laiton M55 x 1"/1/2 pour colliers 1.53 à 1.59</td><td>128 u</td><td>LOT 1 1.60</td><td>128</td><td></td><td>128</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Bagues antifraude</td></tr>
+      <tr><td>Bague plastique antifraude p/ compteur DN15 1/2"</td><td>24573 u</td><td>LOT 2 1.01</td><td>24573</td><td></td><td>24573</td><td>0</td></tr>
+      <tr><td>Bague plastique antifraude p/ compteur DN20 3/4"</td><td>1280 u</td><td>LOT 2 1.08</td><td>1280</td><td></td><td>1280</td><td>0</td></tr>
+      <tr><td>Bague plastique antifraude p/ compteur DN40 1"/1/2</td><td>147 u</td><td>LOT 2 1.15</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Boîtiers compteurs</td></tr>
+      <tr><td>Boîte compteur plastique pour DN15 et DN 20</td><td>24350 u</td><td>LOT 2 1.06</td><td>24350</td><td></td><td>24350</td><td>0</td></tr>
+      <tr><td>Boîte compteur plastique pour DN15 et DN 20</td><td>1200 u</td><td>LOT 2 1.13</td><td>1200</td><td></td><td>1200</td><td>0</td></tr>
+      <tr><td>Clé en té pour boîte compteur plastique pour DN15 et DN 20</td><td>270 u</td><td>LOT 3 1.13</td><td>270</td><td></td><td>270</td><td>0</td></tr>
+      <tr><td>Boîte compteur plastique pour DN40</td><td>100 u</td><td>LOT 2 1.20</td><td>100</td><td></td><td>100</td><td>0</td></tr>
+      <tr><td>Boîtier compteur fonte 17.5/8" x 11.1/2" x 9.1/2"</td><td>23 u</td><td>LOT 2 1.05</td><td>0</td><td>23</td><td>23</td><td>0</td></tr>
+      <tr><td>Boîtier compteur fonte 17.5/8" x 11.1/2" x 9.1/2"</td><td>30 u</td><td>LOT 2 1.12</td><td>0</td><td>30</td><td>30</td><td>0</td></tr>
+      <tr><td>Boîtier compteur fonte 20.1/8" x 10.1/2" x 12"</td><td>20 u</td><td>LOT 2 1.19</td><td>0</td><td>20</td><td>20</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Compteurs, joints, raccords</td></tr>
+      <tr><td>Joint caoutchouc EPDM pour compteur DN15</td><td>24573 u</td><td>LOT 2 1.02</td><td>24574</td><td></td><td>24574</td><td>0</td></tr>
+      <tr><td>Compteur vit. multijets dry BM GMDM-I 1/2" DN15 MID R100H</td><td>24573 u</td><td>LOT 2 1.03</td><td>24573</td><td></td><td>24573</td><td>0</td></tr>
+      <tr><td>Raccord p/ compteur DN15 - 3/4" x 1/2"</td><td>24573 u</td><td>LOT 2 1.04</td><td>24574</td><td></td><td>24574</td><td>0</td></tr>
+      <tr><td>Joint caoutchouc EPDM pour compteur DN20</td><td>1280 u</td><td>LOT 2 1.09</td><td>1280</td><td></td><td>1280</td><td>0</td></tr>
+      <tr><td>Compteur vit. multijets dry BM GMDM-I 3/4" DN20 MID R100H</td><td>1280 u</td><td>LOT 2 1.10</td><td>1280</td><td></td><td>1280</td><td>0</td></tr>
+      <tr><td>Raccord p/ compteur DN20 - 1" x 3/4"</td><td>1280 u</td><td>LOT 2 1.11</td><td>1280</td><td></td><td>1280</td><td>0</td></tr>
+      <tr><td>Compteur vit. multijets dry BM GMDM-I 1"1/2 DN40 MID R100H</td><td>147 u</td><td>LOT 2 1.16</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+      <tr><td>Joint caoutchouc EPDM pour compteur DN40</td><td>147 u</td><td>LOT 2 1.18</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Robinetterie et accessoires compteurs</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN15 1/2" M x 3/4" PN40</td><td>24573 u</td><td>LOT 1 1.16</td><td>24573</td><td></td><td>24573</td><td>0</td></tr>
+      <tr><td>Robinet de puisage à boule 1/2" NPT</td><td>20573 u</td><td>LOT 1 1.17</td><td>20573</td><td></td><td>20573</td><td>0</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN20 3/4" M x 1" PN40</td><td>1230 u</td><td>LOT 1 1.48</td><td>1230</td><td></td><td>1230</td><td>0</td></tr>
+      <tr><td>Robinet de puisage à boule 3/4" NPT</td><td>1230 u</td><td>LOT 1 1.49</td><td>1230</td><td></td><td>1230</td><td>0</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN40 M 1"/1/2</td><td>147 u</td><td>LOT 1 1.64</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+      <tr><td>Rail inox p/compteur DN15</td><td>200 u</td><td>LOT 2 1.07</td><td>200</td><td></td><td>200</td><td>0</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN15 pour item 1.07</td><td>200 u</td><td>LOT 2</td><td>0</td><td>200</td><td>200</td><td>0</td></tr>
+      <tr><td>Coupling télescopique 35mm p/compteur DN15 pour item 1.07</td><td>200 u</td><td>LOT 2</td><td>0</td><td>200</td><td>200</td><td>0</td></tr>
+      <tr><td>Rail inox p/compteur DN20</td><td>50 u</td><td>LOT 2 1.14</td><td>0</td><td>50</td><td>50</td><td>0</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN20 pour item 1.14</td><td>50 u</td><td>LOT 2</td><td>0</td><td>50</td><td>50</td><td>0</td></tr>
+      <tr><td>Coupling télescopique 35mm p/compteur DN20 pour item 1.14</td><td>50 u</td><td>LOT 2</td><td>0</td><td>50</td><td>50</td><td>0</td></tr>
+      <tr><td>Clapet antipollution p/compteur DN40 M 1"/1/2</td><td>147 u</td><td>LOT 2 1.17</td><td>0</td><td>147</td><td>147</td><td>0</td></tr>
+      <tr><td>Rail inox p/compteur DN40</td><td>27 u</td><td>LOT 2 1.21</td><td>0</td><td>27</td><td>27</td><td>0</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN40 pour item 1.21</td><td>27 u</td><td>LOT 2</td><td>0</td><td>27</td><td>27</td><td>0</td></tr>
+      <tr><td>Clapet antipollution p/compteur DN40 pour item 1.21</td><td>27 u</td><td>LOT 2</td><td>0</td><td>27</td><td>27</td><td>0</td></tr>
+      <tr><td>Clé de manœuvre pour robinet sécurisé antifraude</td><td>127 u</td><td>LOT 3 1.12</td><td>0</td><td>127</td><td>127</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Vannes plastiques</td></tr>
+      <tr><td>Vanne à boule PE x PE 20 mm tête carrée</td><td>14000 u</td><td>LOT 1 1.21</td><td>14000</td><td></td><td>14000</td><td>0</td></tr>
+      <tr><td>Vanne à boule PE 50 mm x M 1.1/2" tête carrée</td><td>147 u</td><td>LOT 1 1.68</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Bouches à clé et tubes allonges</td></tr>
+      <tr><td>Tête bouche à clé fonte p/branchement tampon polyamide DI95mm</td><td>14000 u</td><td>LOT 1 1.22</td><td>14000</td><td></td><td>14000</td><td>0</td></tr>
+      <tr><td>Tête bouche à clé fonte p/branchement tampon polyamide DI95mm</td><td>147 u</td><td>LOT 1 1.69</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+      <tr><td>Tube allonge PVC DE 90 mm L 800 mm pour bouche à clé</td><td>14000 u</td><td>LOT 1 1.23</td><td>14000</td><td></td><td>14000</td><td>0</td></tr>
+      <tr><td>Tube allonge PVC DE 90 mm L 800 mm pour bouche à clé</td><td>147 u</td><td>LOT 1 1.70</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Outillage</td></tr>
+      <tr><td>Machine à percer en charge</td><td>57 u</td><td>LOT 3 1.01</td><td>57</td><td></td><td>57</td><td>0</td></tr>
+      <tr><td>Clé pour raccords Connecto® 16 à 75 mm</td><td>90 u</td><td>LOT 3 1.02</td><td>90</td><td></td><td>90</td><td>0</td></tr>
+      <tr><td>Clé pour raccords Connecto® 16 à 75 mm</td><td>10 u</td><td>LOT 3 1.03</td><td>10</td><td></td><td>10</td><td>0</td></tr>
+      <tr><td>Grattoir manuel p/tuyaux PEHD</td><td>90 u</td><td>LOT 3 1.04</td><td>90</td><td></td><td>90</td><td>0</td></tr>
+      <tr><td>Ciseau coupe-tuyaux max 42 mm</td><td>90 u</td><td>LOT 3 1.05</td><td>90</td><td></td><td>90</td><td>0</td></tr>
+      <tr><td>Ciseau coupe-tuyaux max 63 mm</td><td>24 u</td><td>LOT 3 1.06</td><td>24</td><td></td><td>24</td><td>0</td></tr>
+      <tr><td>Chamfrein p/ tuyaux 20 mm</td><td>72 u</td><td>LOT 3 1.07</td><td>72</td><td></td><td>72</td><td>0</td></tr>
+      <tr><td>Chamfrein p/ tuyaux 25 mm</td><td>28 u</td><td>LOT 3 1.08</td><td>28</td><td></td><td>28</td><td>0</td></tr>
+      <tr><td>Chamfrein p/ tuyaux 20-63 mm</td><td>18 u</td><td>LOT 3 1.09</td><td>18</td><td></td><td>18</td><td>0</td></tr>
+      <tr><td>Clé de fontainier en T carre 30 x 30 L=1,5 m</td><td>127 u</td><td>LOT 3 1.10</td><td>127</td><td></td><td>127</td><td>0</td></tr>
+      <tr><td>Clé de fontainier en T carre 30 x 30 L=1,5 m</td><td>15 u</td><td>LOT 3 1.11</td><td>15</td><td></td><td>15</td><td>0</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-superv_tableausuivifranchises');
+    if (!container) return;
+    
+    /* =========================================================
+   TABLEAU DE SUIVI DES FRANCHISES — H2O-B
+   Édition : mise en forme, couleurs ciblées, tableaux
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  /* ---------------------------------------------------------
+     HELPERS TABLEAU / SÉLECTION
+     --------------------------------------------------------- */
+  function getSelectionNode() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return null;
+    let node = sel.getRangeAt(0).startContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    return node;
+  }
+
+  function getClosestCell() {
+    let node = getSelectionNode();
+    while (node && node !== doc) {
+      if (node.tagName === 'TD' || node.tagName === 'TH') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function getClosestTable() {
+    let node = getSelectionNode();
+    while (node && node !== doc) {
+      if (node.tagName === 'TABLE') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function getClosestRow() {
+    const cell = getClosestCell();
+    return cell ? cell.parentNode : null;
+  }
+
+  function getCellIndex(cell) {
+    return Array.prototype.indexOf.call(cell.parentNode.children, cell);
+  }
+
+  /* ---------------------------------------------------------
+     1. MISE EN FORME (gras, italique, souligné, alignement)
+     --------------------------------------------------------- */
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      document.execCommand(btn.dataset.cmd, false, null);
+      doc.focus();
+    });
+  });
+
+  /* ---------------------------------------------------------
+     2. POLICE / TAILLE / COULEUR D'ÉCRITURE
+     --------------------------------------------------------- */
+  const fontFamilySelect = container.querySelector('#fontFamily');
+  if (fontFamilySelect) {
+    fontFamilySelect.addEventListener('mousedown', e => e.stopPropagation());
+    fontFamilySelect.addEventListener('change', () => {
+      const family = fontFamilySelect.value;
+      if (!family) return;
+      document.execCommand('fontName', false, family);
+      fontFamilySelect.value = '';
+      doc.focus();
+    });
+  }
+
+  const fontSizeInput = container.querySelector('#fontSize');
+  if (fontSizeInput) {
+    fontSizeInput.addEventListener('mousedown', e => e.stopPropagation());
+    fontSizeInput.addEventListener('change', () => {
+      const size = parseInt(fontSizeInput.value, 10);
+      if (!size) return;
+      applyFontSize(size);
+      doc.focus();
+    });
+  }
+
+  /** Applique une taille de police à la sélection via <span style="font-size">.
+      Fallback universel qui marche même si execCommand fontSize est capricieux. */
+  function applyFontSize(px) {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+
+    // Cas 1 : sélection non vide → on enveloppe
+    if (!sel.isCollapsed) {
+      const range = sel.getRangeAt(0);
+      const span = document.createElement('span');
+      span.style.fontSize = px + 'pt';
+      try {
+        range.surroundContents(span);
+      } catch (e) {
+        // Si surroundContents échoue (sélection multi-noeuds), on utilise execCommand
+        document.execCommand('fontSize', false, '7');
+        doc.querySelectorAll('font[size="7"]').forEach(f => {
+          f.removeAttribute('size');
+          f.style.fontSize = px + 'pt';
+        });
+      }
+      return;
+    }
+
+    // Cas 2 : curseur seul → on mémorise la taille pour la prochaine saisie
+    // (via execCommand fontSize=7 puis on convertit)
+    document.execCommand('fontSize', false, '7');
+    const fonts = doc.querySelectorAll('font[size="7"]');
+    fonts.forEach(f => {
+      f.removeAttribute('size');
+      f.style.fontSize = px + 'pt';
+    });
+  }
+
+  const textColorInput = container.querySelector('#textColor');
+  if (textColorInput) {
+    textColorInput.addEventListener('mousedown', e => e.stopPropagation());
+    textColorInput.addEventListener('input', e => {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount && !sel.isCollapsed) {
+        document.execCommand('foreColor', false, e.target.value);
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
+     3. COULEUR DE FOND : CELLULE / LIGNE / COLONNE
+     --------------------------------------------------------- */
+  const fillColorInput = container.querySelector('#fillColor');
+
+  function applyFill(targets) {
+    const color = fillColorInput.value;
+    targets.forEach(el => {
+      // Si on efface : on retire le style
+      if (color.toLowerCase() === '#ffffff') {
+        el.style.backgroundColor = '';
+      } else {
+        el.style.backgroundColor = color;
+      }
+    });
+  }
+
+  container.querySelector('#btnColorCell')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    if (!cell) return alert('Placez le curseur dans une cellule.');
+    applyFill([cell]);
+  });
+
+  container.querySelector('#btnColorRow')?.addEventListener('click', () => {
+    const row = getClosestRow();
+    if (!row) return alert('Placez le curseur dans une cellule.');
+    applyFill(Array.from(row.children));
+  });
+
+  container.querySelector('#btnColorCol')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const idx = getCellIndex(cell);
+    const cells = [];
+    table.querySelectorAll('tr').forEach(tr => {
+      const c = tr.children[idx];
+      if (c) cells.push(c);
+    });
+    applyFill(cells);
+  });
+
+  container.querySelector('#btnColorClear')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    if (!cell) return alert('Placez le curseur dans une cellule.');
+    cell.style.backgroundColor = '';
+  });
+
+  /* ---------------------------------------------------------
+     4. OPÉRATIONS SUR LE TABLEAU
+     --------------------------------------------------------- */
+  // Crée une cellule vide du bon type (th ou td)
+  function makeCellLike(cell) {
+    const tag = cell.tagName === 'TH' ? 'th' : 'td';
+    const c = document.createElement(tag);
+    c.innerHTML = '&nbsp;';
+    return c;
+  }
+
+  // Crée une ligne vide avec le nombre de colonnes de la ligne de référence
+  function makeRowLike(row) {
+    const tr = document.createElement('tr');
+    for (let i = 0; i < row.children.length; i++) {
+      tr.appendChild(makeCellLike(row.children[i]));
+    }
+    return tr;
+  }
+
+  container.querySelector('#btnAddRowAbove')?.addEventListener('click', () => {
+    const row = getClosestRow();
+    if (!row) return alert('Placez le curseur dans une cellule.');
+    row.parentNode.insertBefore(makeRowLike(row), row);
+  });
+
+  container.querySelector('#btnAddRowBelow')?.addEventListener('click', () => {
+    const row = getClosestRow();
+    if (!row) return alert('Placez le curseur dans une cellule.');
+    row.parentNode.insertBefore(makeRowLike(row), row.nextSibling);
+  });
+
+  container.querySelector('#btnDelRow')?.addEventListener('click', () => {
+    const row = getClosestRow();
+    if (!row) return alert('Placez le curseur dans une cellule.');
+    if (row.parentNode.tagName === 'TBODY') {
+      const rows = row.parentNode.querySelectorAll('tr');
+      if (rows.length <= 1) return alert('Impossible de supprimer la dernière ligne.');
+    }
+    row.remove();
+  });
+
+  container.querySelector('#btnAddColLeft')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const idx = getCellIndex(cell);
+
+    table.querySelectorAll('tr').forEach(tr => {
+      // Ignore les lignes de section (cellules avec colspan)
+      const ref = tr.children[idx];
+      if (!ref) return;
+      const tag = ref.tagName === 'TH' ? 'th' : 'td';
+      const newCell = document.createElement(tag);
+      newCell.innerHTML = '&nbsp;';
+      ref.insertAdjacentElement('beforebegin', newCell);
+    });
+  });
+
+  container.querySelector('#btnAddColRight')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const idx = getCellIndex(cell);
+
+    table.querySelectorAll('tr').forEach(tr => {
+      const ref = tr.children[idx];
+      if (!ref) return;
+      const tag = ref.tagName === 'TH' ? 'th' : 'td';
+      const newCell = document.createElement(tag);
+      newCell.innerHTML = '&nbsp;';
+      ref.insertAdjacentElement('afterend', newCell);
+    });
+  });
+
+  container.querySelector('#btnDelCol')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const idx = getCellIndex(cell);
+
+    table.querySelectorAll('tr').forEach(tr => {
+      if (tr.children[idx]) tr.children[idx].remove();
+    });
+  });
+
+  container.querySelector('#btnDeleteTable')?.addEventListener('click', () => {
+    const table = getClosestTable();
+    if (!table) return alert('Placez le curseur dans le tableau à supprimer.');
+    if (!confirm('Supprimer ce tableau ?')) return;
+    table.remove();
+  });
+
+  container.querySelector('#btnNewTable')?.addEventListener('click', () => {
+    const rows = 3, cols = 4;
+    const table = document.createElement('table');
+    table.className = 'suivi tbl-editable';
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    for (let c = 0; c < cols; c++) {
+      const th = document.createElement('th');
+      th.textContent = 'Colonne ' + (c + 1);
+      headRow.appendChild(th);
+    }
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    for (let r = 0; r < rows - 1; r++) {
+      const tr = document.createElement('tr');
+      for (let c = 0; c < cols; c++) {
+        const td = document.createElement('td');
+        td.innerHTML = '&nbsp;';
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+
+    // Insère après le dernier tableau, ou à la fin du document
+    const tables = doc.querySelectorAll('table');
+    if (tables.length) {
+      tables[tables.length - 1].insertAdjacentElement('afterend', table);
+    } else {
+      doc.appendChild(table);
+    }
+    const p = document.createElement('p');
+    p.innerHTML = '<br>';
+    table.insertAdjacentElement('afterend', p);
+  });
+
+  /* ---------------------------------------------------------
+     5. FUSIONNER / FRACTIONNER
+     --------------------------------------------------------- */
+  container.querySelector('#btnMergeSelection')?.addEventListener('click', () => {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return alert('Sélectionnez plusieurs cellules.');
+    const range = sel.getRangeAt(0);
+    const table = getClosestTable();
+    if (!table) return alert('La sélection doit être dans un tableau.');
+
+    const cells = Array.from(table.querySelectorAll('td,th')).filter(c =>
+      range.intersectsNode(c)
+    );
+    if (cells.length < 2) return alert('Sélectionnez au moins deux cellules à fusionner.');
+
+    // Grille logique
+    const grid = buildGrid(table);
+
+    let minR = Infinity, minC = Infinity, maxR = -1, maxC = -1;
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < (grid[r] || []).length; c++) {
+        if (cells.includes(grid[r][c])) {
+          if (r < minR) minR = r;
+          if (c < minC) minC = c;
+          if (r > maxR) maxR = r;
+          if (c > maxC) maxC = c;
+        }
+      }
+    }
+    if (minR === Infinity) return;
+
+    const master = grid[minR][minC];
+    if (!master) return;
+
+    const colspan = maxC - minC + 1;
+    const rowspan = maxR - minR + 1;
+
+    const toRemove = new Set();
+    const texts = [];
+    for (let r = minR; r <= maxR; r++) {
+      for (let c = minC; c <= maxC; c++) {
+        const cell = grid[r] && grid[r][c];
+        if (cell && cell !== master && !toRemove.has(cell)) {
+          toRemove.add(cell);
+          const t = cell.textContent.trim();
+          if (t) texts.push(t);
+        }
+      }
+    }
+    toRemove.forEach(c => c.remove());
+    master.colSpan = colspan;
+    master.rowSpan = rowspan;
+    if (texts.length) {
+      const base = master.textContent.trim();
+      master.innerHTML = (base ? base + ' ' : '') + texts.join(' ');
+    }
+  });
+
+  container.querySelector('#btnSplitCell')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+
+    const colspan = cell.colSpan || 1;
+    const rowspan = cell.rowSpan || 1;
+    if (colspan === 1 && rowspan === 1) return alert("Cette cellule n'est pas fusionnée.");
+
+    const row = cell.parentNode;
+    const rowIdx = Array.prototype.indexOf.call(table.rows, row);
+    const colIdx = Array.prototype.indexOf.call(row.children, cell);
+    const tag = cell.tagName === 'TH' ? 'th' : 'td';
+    const content = cell.innerHTML;
+
+    cell.colSpan = 1;
+    cell.rowSpan = 1;
+    cell.innerHTML = content;
+
+    let ref = cell;
+    for (let i = 1; i < colspan; i++) {
+      const newCell = document.createElement(tag);
+      newCell.innerHTML = '&nbsp;';
+      ref.insertAdjacentElement('afterend', newCell);
+      ref = newCell;
+    }
+
+    let rowRef = row;
+    for (let i = 1; i < rowspan; i++) {
+      const newRow = document.createElement('tr');
+      for (let j = 0; j < colIdx; j++) {
+        const filler = document.createElement('td');
+        filler.innerHTML = '&nbsp;';
+        newRow.appendChild(filler);
+      }
+      for (let j = 0; j < colspan; j++) {
+        const nc = document.createElement('td');
+        nc.innerHTML = '&nbsp;';
+        newRow.appendChild(nc);
+      }
+      rowRef.insertAdjacentElement('afterend', newRow);
+      rowRef = newRow;
+    }
+  });
+
+  /** Construit une grille logique prenant en compte rowspan/colspan. */
+  function buildGrid(table) {
+    const grid = [];
+    const rows = Array.from(table.rows);
+    for (let r = 0; r < rows.length; r++) {
+      if (!grid[r]) grid[r] = [];
+      let c = 0;
+      for (const cell of rows[r].cells) {
+        while (grid[r][c] !== undefined) c++;
+        const colspan = cell.colSpan || 1;
+        const rowspan = cell.rowSpan || 1;
+        for (let i = 0; i < rowspan; i++) {
+          if (!grid[r + i]) grid[r + i] = [];
+          for (let j = 0; j < colspan; j++) {
+            grid[r + i][c + j] = cell;
+          }
+        }
+        c += colspan;
+      }
+    }
+    return grid;
+  }
+
+  /* ---------------------------------------------------------
+     6. SURBRILLANCE DE LA CELLULE COURANTE
+     --------------------------------------------------------- */
+  document.addEventListener('selectionchange', () => {
+    doc.querySelectorAll('td.cell-selected, th.cell-selected').forEach(c =>
+      c.classList.remove('cell-selected')
+    );
+    const cell = getClosestCell();
+    if (cell && doc.contains(cell)) cell.classList.add('cell-selected');
+  });
+
+  /* ---------------------------------------------------------
+     7. IMPRIMER / RÉINITIALISER
+     --------------------------------------------------------- */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser tout le document ? Les modifications non enregistrées seront perdues.')) return;
+        doc.innerHTML = initialState;
+      }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     8. RACCOURCIS CLAVIER
+     --------------------------------------------------------- */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  /* ---------------------------------------------------------
+     9. COLLAGE EN TEXTE BRUT UNIQUEMENT
+     --------------------------------------------------------- */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-superv_tableausuivifranchises:', err);
+  }
+})();
+
+</script>

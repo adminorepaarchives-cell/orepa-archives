@@ -1,0 +1,1157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-slate-50">
+<!--
+  Base commune de l'interface OREPA-Archives.
+  Elle contient la navigation latérale, les liens principaux, la gestion des
+  notifications, et le shell visuel partagé par toutes les pages du système.
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" href="{% static 'images/logo_orepa.png' %}" type="image/png">
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+    <title>{% block title %}OREPA-Archives - DINEPA / OREPA-Ouest{% endblock %}</title>
+    <script src="{% static 'js/html2canvas.min.js' %}?v=1.4.1-full"></script>
+    <script>
+        if (localStorage.getItem('orepa_dark_mode') === 'true') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        const savedFontSize = localStorage.getItem('orepa_font_size') || 'normal';
+        if (savedFontSize === 'small') document.documentElement.style.fontSize = '14px';
+        else if (savedFontSize === 'large') document.documentElement.style.fontSize = '18px';
+        else document.documentElement.style.fontSize = '16px';
+    </script>
+    <style>
+        :root {
+            --orepa-ui-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        :root {
+            --orepa-primary: #38bdf8;
+            --orepa-primary-strong: #0ea5e9;
+            --orepa-primary-text: #0369a1;
+            --orepa-primary-ink: #0c4a6e;
+            --orepa-secondary: #0F172A;
+            --orepa-surface: #f0f9ff;
+            --orepa-surface-strong: #e0f2fe;
+            --orepa-card: #ffffff;
+            --orepa-border: rgba(15, 23, 42, 0.12);
+            --orepa-border-strong: rgba(15, 23, 42, 0.2);
+            --orepa-text: #0f172a;
+            --orepa-text-soft: #475569;
+            --orepa-info: #38bdf8;
+            --orepa-success: #059669;
+            --orepa-warning: #d97706;
+            --orepa-danger: #dc2626;
+            --orepa-ring: rgba(56, 189, 248, 0.32);
+        }
+
+        .dark {
+            --orepa-surface: #020817;
+            --orepa-surface-strong: #0f172a;
+            --orepa-card: #0f172a;
+            --orepa-border: rgba(148, 163, 184, 0.25);
+            --orepa-border-strong: rgba(148, 163, 184, 0.35);
+            --orepa-text: #f8fafc;
+            --orepa-text-soft: #cbd5e1;
+            --orepa-primary: #38bdf8;
+            --orepa-primary-strong: #0ea5e9;
+            --orepa-primary-text: #7dd3fc;
+            --orepa-ring: rgba(56, 189, 248, 0.36);
+        }
+
+        html {
+            color-scheme: light;
+        }
+
+        html.dark {
+            color-scheme: dark;
+        }
+
+        #orepa-all-models-container,
+        #orepa-all-models-container *,
+        #modele-editor-wrapper,
+        #active-model-display-area {
+            direction: ltr;
+            text-align: left;
+        }
+
+        #orepa-all-models-container {
+            width: 100%;
+            max-width: 100%;
+            display: block;
+            overflow: visible;
+            position: relative;
+        }
+
+        #orepa-all-models-container .model-holder-item {
+            width: 100%;
+            max-width: 100%;
+            display: none;
+            overflow: visible;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        #orepa-all-models-container .model-holder-item.hidden {
+            display: none !important;
+        }
+
+        #orepa-all-models-container .model-holder-item:not(.hidden) {
+            display: block;
+        }
+
+        #orepa-all-models-container .model-holder-item > * {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            transform-origin: top center;
+            will-change: transform;
+        }
+
+        #orepa-all-models-container style,
+        #orepa-all-models-container script,
+        #orepa-all-models-container noscript {
+            display: none !important;
+        }
+
+        body {
+            font-family: var(--orepa-ui-font) !important;
+            background: var(--orepa-surface);
+            color: var(--orepa-text);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Texte secondaire lisible sur les surfaces claires et sombres. */
+        body .text-slate-400 { color: #64748b; }
+        .dark body .text-slate-400 { color: #cbd5e1; }
+        /* Palette OREPA claire : fonds bleu ciel, texte sombre et lisible. */
+        #orepaAppShell { background: var(--orepa-surface) !important; color: var(--orepa-text) !important; }
+        #orepaAppShell main { background: var(--orepa-surface) !important; color: var(--orepa-text) !important; }
+        #orepaSidebar {
+            background: #eaf6ff !important;
+            color: #0f172a !important;
+            border-right: 1px solid #dbeafe;
+        }
+        #orepaSidebar .text-white,
+        #orepaSidebar .text-slate-300,
+        #orepaSidebar .text-slate-400 { color: #334155 !important; }
+        #orepaSidebar nav a:hover,
+        #orepaSidebar nav a.bg-royal-600 {
+            background: #38bdf8 !important;
+            color: #0c4a6e !important;
+        }
+        #orepaSidebar .bg-slate-950\/40 { background: #dbeafe !important; }
+        #orepaSidebar .border-slate-800 { border-color: #bfdbfe !important; }
+        body .text-blue-900,
+        body .text-blue-800,
+        body .text-blue-700,
+        body .text-blue-600,
+        body .text-blue-500,
+        body .text-blue-400,
+        body .text-royal-800,
+        body .text-royal-700,
+        body .text-royal-600 { color: #111827 !important; }
+        .dark body .text-blue-900,
+        .dark body .text-blue-800,
+        .dark body .text-blue-700,
+        .dark body .text-blue-600,
+        .dark body .text-blue-500,
+        .dark body .text-blue-400,
+        .dark body .text-royal-800,
+        .dark body .text-royal-700,
+        .dark body .text-royal-600 { color: #e5e7eb !important; }
+        .dark #orepaSidebar {
+            background: #0f172a !important;
+            color: #f8fafc !important;
+            border-right: 1px solid #1e293b;
+        }
+        .dark #orepaSidebar .text-white,
+        .dark #orepaSidebar .text-slate-300,
+        .dark #orepaSidebar .text-slate-400 { color: #cbd5e1 !important; }
+        .dark #orepaSidebar nav a:hover,
+        .dark #orepaSidebar nav a.bg-royal-600 {
+            background: #38bdf8 !important;
+            color: #0f172a !important;
+        }
+        .dark #orepaSidebar .bg-slate-950\/40 { background: #020817 !important; }
+        .dark #orepaSidebar .border-slate-800 { border-color: #334155 !important; }
+        /* Les composants utilisent leurs classes propres sans conversion globale. */
+        body .bg-blue-50 { background-color: #eff9ff !important; }
+        body .bg-blue-100,
+        body .bg-royal-50,
+        body .bg-royal-100 { background-color: #dff3ff !important; }
+
+        #orepaAppShell.legal-page #orepaSidebar,
+        #orepaAppShell.legal-page #orepaMobileMenuBackdrop,
+        #orepaAppShell.legal-page #orepaMobileMenuButton,
+        #orepaAppShell.legal-page #orepaHeaderActions { display: none !important; }
+        #orepaAppShell.legal-page > .flex-1 { width: 100%; }
+        #orepaAppShell.legal-page #orepaBreadcrumbs { margin-inline: auto; }
+
+        #orepaAppShell,
+        #orepaAppShell :not(#orepa-all-models-container):not(#orepa-all-models-container *) {
+            font-family: var(--orepa-ui-font) !important;
+        }
+
+        /* Les outils autour des modèles suivent la même police que l'interface;
+           le contenu imprimable conserve sa typographie documentaire. */
+        #orepa-all-models-container [class~="toolbar"],
+        #orepa-all-models-container [class~="tb-hint"],
+        #orepa-all-models-container [class~="sign-actions"],
+        #orepa-all-models-container [class~="btn-file"] {
+            font-family: var(--orepa-ui-font) !important;
+        }
+
+        .password-policy,
+        .password-policy * {
+            color: #dc2626 !important;
+            font-style: italic !important;
+        }
+
+        .password-policy ul {
+            margin: 0.25rem 0 0;
+            padding-left: 1.15rem;
+            list-style: disc;
+        }
+
+        .password-policy li + li {
+            margin-top: 0.15rem;
+        }
+
+        .dark .password-policy,
+        .dark .password-policy * {
+            color: #f87171 !important;
+        }
+
+        button,
+        input,
+        select,
+        textarea,
+        [type="button"],
+        [type="submit"],
+        .btn,
+        .orepa-btn,
+        .orepa-input {
+            font-family: var(--orepa-ui-font) !important;
+        }
+
+        button,
+        [type="button"],
+        [type="submit"],
+        .btn,
+        .orepa-btn {
+            border-radius: 0.75rem;
+            border: 1px solid transparent;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        button:hover,
+        [type="button"]:hover,
+        [type="submit"]:hover,
+        .btn:hover,
+        .orepa-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+        }
+
+        button:focus-visible,
+        [type="button"]:focus-visible,
+        [type="submit"]:focus-visible,
+        .btn:focus-visible,
+        .orepa-btn:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px var(--orepa-ring);
+        }
+        a:focus-visible, select:focus-visible {
+            outline: 3px solid #38bdf8;
+            outline-offset: 2px;
+        }
+
+        .orepa-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.1rem;
+            font-size: 0.7rem;
+            line-height: 1.2;
+            text-transform: none;
+            cursor: pointer;
+        }
+
+        .orepa-btn-primary {
+            background: var(--orepa-primary);
+            color: #111827;
+            border-color: var(--orepa-primary);
+        }
+
+        .orepa-btn-primary:hover {
+            background: var(--orepa-primary-strong);
+            border-color: var(--orepa-primary-strong);
+        }
+
+        .orepa-btn-secondary {
+            background: var(--orepa-secondary);
+            color: #ffffff;
+            border-color: var(--orepa-secondary);
+        }
+
+        .orepa-btn-secondary:hover {
+            background: #111827;
+            border-color: #111827;
+        }
+
+        .orepa-btn-outline {
+            background: transparent;
+            color: var(--orepa-primary-text);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .orepa-btn-outline:hover {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: var(--orepa-primary-strong);
+        }
+
+        .orepa-btn-danger {
+            background: var(--orepa-danger);
+            color: #ffffff;
+            border-color: var(--orepa-danger);
+        }
+
+        .orepa-btn-danger:hover {
+            background: #b91c1c;
+            border-color: #b91c1c;
+        }
+
+        .orepa-btn-ghost {
+            background: rgba(148, 163, 184, 0.08);
+            color: var(--orepa-text);
+            border-color: var(--orepa-border);
+        }
+
+        .orepa-btn-ghost:hover {
+            background: rgba(148, 163, 184, 0.14);
+        }
+
+        .orepa-card {
+            background: var(--orepa-card);
+            border: 1px solid var(--orepa-border);
+            border-radius: 1rem;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+        }
+
+        .orepa-input {
+            width: 100%;
+            border-radius: 0.8rem;
+            border: 1px solid var(--orepa-border);
+            background: rgba(148, 163, 184, 0.08);
+            color: var(--orepa-text);
+            padding: 0.72rem 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .orepa-input:focus {
+            background: var(--orepa-card);
+            border-color: var(--orepa-primary-strong);
+            box-shadow: 0 0 0 4px var(--orepa-ring);
+            outline: none;
+        }
+
+        .dark .bg-white,
+        .dark .bg-slate-50,
+        .dark .bg-slate-100,
+        .dark .bg-slate-800,
+        .dark .bg-slate-900,
+        .dark .bg-slate-950 {
+            background-color: #0f172a !important;
+        }
+
+        .dark .text-slate-900,
+        .dark .text-slate-800,
+        .dark .text-slate-700,
+        .dark .text-slate-600,
+        .dark .text-slate-500,
+        .dark .text-slate-400,
+        .dark .text-slate-300 {
+            color: #e2e8f0 !important;
+        }
+
+        .dark .border-slate-200,
+        .dark .border-slate-100,
+        .dark .border-slate-700,
+        .dark .border-slate-800 {
+            border-color: rgba(148, 163, 184, 0.35) !important;
+        }
+
+        .dark input,
+        .dark select,
+        .dark textarea,
+        .dark .form-control,
+        .dark .bg-slate-100\/70,
+        .dark .bg-slate-100,
+        .dark .bg-slate-50 {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: rgba(148, 163, 184, 0.35) !important;
+        }
+
+        .dark input[type="date"] {
+            color-scheme: dark;
+        }
+
+        .dark .bg-blue-50,
+        .dark .bg-blue-100,
+        .dark .bg-amber-50,
+        .dark .bg-emerald-50,
+        .dark .bg-red-50 {
+            background-color: rgba(15, 23, 42, 0.95) !important;
+        }
+
+        .dark .text-blue-900,
+        .dark .text-amber-900,
+        .dark .text-emerald-900,
+        .dark .text-red-900 {
+            color: #f8fafc !important;
+        }
+
+        .dark .text-blue-600,
+        .dark .text-amber-600,
+        .dark .text-emerald-600,
+        .dark .text-red-600 {
+            color: #bfdbfe !important;
+        }
+
+        .dark .bg-royal-50,
+        .dark .bg-royal-100 {
+            background-color: rgba(56, 189, 248, 0.14) !important;
+        }
+
+        /* Surfaces bleues : texte noir. Surfaces sombres : texte blanc. */
+        #orepaAppShell .text-blue-300,
+        #orepaAppShell .text-blue-400,
+        #orepaAppShell .text-blue-500,
+        #orepaAppShell .text-blue-600,
+        #orepaAppShell .text-blue-700,
+        #orepaAppShell .text-blue-800,
+        #orepaAppShell .text-blue-900,
+        #orepaAppShell .text-royal-300,
+        #orepaAppShell .text-royal-400,
+        #orepaAppShell .text-royal-500,
+        #orepaAppShell .text-royal-600,
+        #orepaAppShell .text-royal-700,
+        #orepaAppShell .text-royal-800,
+        #orepaAppShell .text-sky-300,
+        #orepaAppShell .text-sky-400,
+        #orepaAppShell .text-sky-500,
+        #orepaAppShell .text-sky-600,
+        #orepaAppShell .text-sky-700,
+        #orepaAppShell .text-sky-800 { color: #111827 !important; }
+        #orepaAppShell .orepa-primary-action {
+            background: #38bdf8 !important;
+            border-color: #0ea5e9 !important;
+            color: #0f172a !important;
+        }
+        #orepaAppShell .orepa-primary-action:hover {
+            background: #0ea5e9 !important;
+            color: #0f172a !important;
+        }
+
+        #orepaAppShell button,
+        #orepaAppShell a {
+            --orepa-water-blue: #38bdf8;
+        }
+        #orepaAppShell button.bg-royal-600,
+        #orepaAppShell a.bg-royal-600,
+        #orepaAppShell button.bg-blue-800,
+        #orepaAppShell a.bg-blue-800,
+        #orepaAppShell button.bg-blue-900,
+        #orepaAppShell a.bg-blue-900,
+        #orepaAppShell [style*="#111184"],
+        #orepaAppShell [style*="#1841b3"],
+        #orepaAppShell [style*="#0d0d6b"] {
+            background-color: #38bdf8 !important;
+            border-color: #0ea5e9 !important;
+            color: #0f172a !important;
+        }
+        #orepaAppShell button.bg-royal-600 *,
+        #orepaAppShell a.bg-royal-600 *,
+        #orepaAppShell button.bg-blue-800 *,
+        #orepaAppShell a.bg-blue-800 *,
+        #orepaAppShell button.bg-blue-900 *,
+        #orepaAppShell a.bg-blue-900 *,
+        #orepaAppShell [style*="#111184"] *,
+        #orepaAppShell [style*="#1841b3"] *,
+        #orepaAppShell [style*="#0d0d6b"] * {
+            color: #0f172a !important;
+        }
+
+        .dark #orepaAppShell .orepa-primary-action,
+        .dark #orepaAppShell .orepa-primary-action:visited {
+            background: #38bdf8 !important;
+            border-color: #0ea5e9 !important;
+            color: #0f172a !important;
+        }
+        .dark #orepaAppShell .orepa-primary-action:hover {
+            background: #0ea5e9 !important;
+            color: #0f172a !important;
+        }
+
+        #orepaAppShell .signature-request-card {
+            border: 1px solid #38bdf8;
+            background: #f0f9ff;
+            color: #0f172a;
+        }
+        .dark #orepaAppShell .signature-request-card {
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+        .dark #orepaAppShell .signature-request-card * {
+            color: #f8fafc;
+        }
+        .dark #orepaAppShell .signature-request-card select {
+            background: #1e293b;
+            border-color: #64748b;
+            color: #ffffff;
+        }
+
+        .dark #orepaAppShell .signature-pending-card {
+            background: #38bdf8;
+            border-color: #0ea5e9;
+            color: #0f172a;
+        }
+        .dark #orepaAppShell .signature-pending-card,
+        .dark #orepaAppShell .signature-pending-card * {
+            color: #0f172a;
+        }
+        .dark #orepaAppShell .verser-mode-tab:not(.orepa-primary-action) {
+            background: #1e293b !important;
+            border-color: #475569 !important;
+            color: #e2e8f0 !important;
+        }
+
+        /* Les utilitaires locaux gardent leur contraste sans écraser le dark mode global. */
+        body .text-blue-300,
+        body .text-blue-400,
+        body .text-blue-500,
+        body .text-blue-600,
+        body .text-blue-700,
+        body .text-blue-800,
+        body .text-blue-900,
+        body .text-royal-300,
+        body .text-royal-400,
+        body .text-royal-500,
+        body .text-royal-600,
+        body .text-royal-700,
+        body .text-royal-800,
+        body .text-sky-300,
+        body .text-sky-400,
+        body .text-sky-500,
+        body .text-sky-600,
+        body .text-sky-700,
+        body .text-sky-800 { color: #111827 !important; }
+
+        .dark #orepaAppShell .bg-slate-900,
+        .dark #orepaAppShell .bg-slate-800,
+        .dark #orepaAppShell .bg-slate-950 {
+            color: #f8fafc !important;
+        }
+        #orepaAppShell :is(.bg-blue-50, .bg-blue-100, .bg-sky-50, .bg-sky-100) * {
+            color: #111827 !important;
+        }
+
+        html.dark #orepaAppShell main a.dashboard-upload-action,
+        html.dark #orepaAppShell main a.dashboard-upload-action * {
+            color: #f8fafc !important;
+        }
+
+        .orepa-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.28rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .orepa-status-info { background: rgba(56, 189, 248, 0.12); color: #0369a1; }
+        .orepa-status-success { background: rgba(5, 150, 105, 0.12); color: #047857; }
+        .orepa-status-warning { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+        .orepa-status-danger { background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
+
+        .dark .orepa-status-info { background: rgba(96, 165, 250, 0.16); color: #dbeafe; }
+        .dark .orepa-status-success { background: rgba(52, 211, 153, 0.16); color: #d1fae5; }
+        .dark .orepa-status-warning { background: rgba(251, 191, 36, 0.16); color: #fef3c7; }
+        .dark .orepa-status-danger { background: rgba(248, 113, 113, 0.16); color: #fee2e2; }
+
+        #orepaMobileMenuBackdrop {
+            display: none;
+        }
+
+        #orepaMobileMenuButton {
+            display: none;
+        }
+
+        @media (max-width: 1199px) {
+            #orepaAppShell {
+                height: 100vh;
+                height: 100dvh;
+            }
+
+            #orepaSidebar {
+                position: fixed;
+                inset: 0 auto 0 0;
+                width: min(18rem, calc(100vw - 3rem));
+                max-width: 100%;
+                transform: translateX(-100%);
+                transition: transform 0.25s ease;
+                padding-top: env(safe-area-inset-top);
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+
+            #orepaAppShell.mobile-menu-open #orepaSidebar {
+                transform: translateX(0);
+            }
+
+            #orepaMobileMenuBackdrop {
+                position: fixed;
+                inset: 0;
+                z-index: 19;
+                background: rgba(15, 23, 42, 0.55);
+            }
+
+            #orepaAppShell.mobile-menu-open #orepaMobileMenuBackdrop {
+                display: block;
+            }
+
+            #orepaAppShell header {
+                padding-left: max(0.75rem, env(safe-area-inset-left));
+                padding-right: max(0.75rem, env(safe-area-inset-right));
+            }
+
+            #orepaMobileMenuButton {
+                display: inline-flex;
+            }
+
+            #orepaGlobalSearch {
+                width: min(28vw, 20rem);
+            }
+
+            #orepaAppShell main {
+                min-width: 0;
+                padding: 1.25rem;
+                padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+            }
+        }
+
+        @media (max-width: 767px) {
+            #orepaAppShell {
+                min-width: 0;
+                overflow-x: hidden;
+            }
+
+            #orepaAppShell header {
+                gap: 0.5rem;
+            }
+
+            #orepaBreadcrumbs {
+                display: none;
+            }
+
+            #orepaHeaderActions {
+                min-width: 0;
+                gap: 0.5rem;
+            }
+
+            #orepaGlobalSearch {
+                width: clamp(7rem, 35vw, 9.5rem);
+            }
+
+            #orepaAppShell main {
+                min-width: 0;
+                overflow-x: auto;
+                padding: 0.875rem;
+                padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+                -webkit-overflow-scrolling: touch;
+            }
+
+            #orepaAppShell main > * {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            #orepaAppShell main table {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            #orepaAppShell main .overflow-x-auto {
+                max-width: 100%;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            #orepaAppShell input,
+            #orepaAppShell select,
+            #orepaAppShell textarea {
+                max-width: 100%;
+                font-size: 16px;
+            }
+
+            #orepaAppShell main canvas {
+                max-width: 100%;
+                height: auto;
+                touch-action: none;
+            }
+
+            #orepaAppShell button,
+            #orepaAppShell [type="button"],
+            #orepaAppShell [type="submit"] {
+                min-height: 2.75rem;
+            }
+
+            #orepaAppShell label {
+                overflow-wrap: anywhere;
+            }
+        }
+
+        @media (max-width: 639px) {
+            #globalFontSizeSelect {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #orepaAppShell main .grid.grid-cols-3 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #orepaSidebar {
+                transition: none;
+            }
+        }
+
+        body :is(.text-blue-300, .text-blue-400, .text-blue-500, .text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900, .text-royal-300, .text-royal-400, .text-royal-500, .text-royal-600, .text-royal-700, .text-royal-800, .text-sky-300, .text-sky-400, .text-sky-500, .text-sky-600, .text-sky-700, .text-sky-800) {
+            color: var(--orepa-primary-text) !important;
+        }
+
+        #orepaAppShell :is(.text-blue-300, .text-blue-400, .text-blue-500, .text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900, .text-royal-300, .text-royal-400, .text-royal-500, .text-royal-600, .text-royal-700, .text-royal-800, .text-sky-300, .text-sky-400, .text-sky-500, .text-sky-600, .text-sky-700, .text-sky-800) {
+            color: var(--orepa-primary-text) !important;
+        }
+
+        body :is(.bg-blue-600, .bg-blue-700, .bg-blue-800, .bg-blue-900, .bg-royal-600) {
+            background-color: var(--orepa-primary) !important;
+            border-color: var(--orepa-primary-strong) !important;
+            color: var(--orepa-primary-ink) !important;
+        }
+
+        body :is(.bg-blue-600, .bg-blue-700, .bg-blue-800, .bg-blue-900, .bg-royal-600) :is(.text-white, .text-slate-50) {
+            color: var(--orepa-primary-ink) !important;
+        }
+
+        #cookieConsent {
+            position: fixed;
+            z-index: 200;
+            top: auto;
+            bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+            left: 1rem;
+            right: 1rem;
+            max-width: 28rem;
+            max-height: 42vh;
+            margin-inline: auto;
+            overflow-y: auto;
+        }
+
+        #cookieSettingsFixed {
+            z-index: 210;
+        }
+
+        @media (min-width: 640px) {
+            #cookieConsent {
+                left: auto;
+                right: 1rem;
+            }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body id="orepaAppShell" class="h-full flex overflow-hidden text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-900{% if request.resolver_match.url_name == 'privacy' or request.resolver_match.url_name == 'terms' %} legal-page{% endif %}">
+
+    {% if user.is_authenticated %}
+    <!-- SIDEBAR SOMBRE (#0F172A) -->
+    <aside id="orepaSidebar" class="w-64 bg-navy-900 text-white flex flex-col flex-shrink-0 z-20 shadow-xl transition-all duration-300">
+        
+        <!-- Logo Officiel OREPA-Ouest & Header Sidebar -->
+        <div class="p-4">
+            <a href="{% url 'dashboard' %}" class="flex items-center gap-3">
+                <div class="bg-white rounded-xl p-1.5 shadow-md flex items-center justify-center flex-shrink-0">
+                    <img src="{% static 'images/logo_orepa.png' %}" alt="Logo OREPA-Ouest" class="h-9 w-auto object-contain">
+                </div>
+                <div class="truncate">
+                    <h1 class="text-base font-bold tracking-tight text-white truncate">OREPA-Archives</h1>
+                    <p class="text-[10px] text-slate-400 font-semibold truncate">DINEPA / OREPA-Ouest</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex-1 px-3 py-6 space-y-1.5 overflow-y-auto">
+            
+            <!-- Tableau de bord -->
+            <a href="{% url 'dashboard' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {% if request.resolver_match.url_name == 'dashboard' %}bg-royal-600 text-white shadow-md{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                </svg>
+                <span>Tableau de bord</span>
+            </a>
+
+            <!-- Mes archives -->
+            <a href="{% url 'archives_list' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {% if request.resolver_match.url_name == 'archives_list' %}bg-royal-600 text-white shadow-md{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                </svg>
+                <span>Mes archives</span>
+            </a>
+
+            <!-- Verser -->
+            <a href="{% url 'verser' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {% if request.resolver_match.url_name == 'verser' %}bg-royal-600 text-white shadow-md{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                </svg>
+                <span>Verser</span>
+            </a>
+
+            <!-- Mon bureau -->
+            <a href="{% url 'mon_bureau' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {% if request.resolver_match.url_name == 'mon_bureau' or request.resolver_match.url_name == 'creer_document_bureau' or request.resolver_match.url_name == 'editer_document_bureau' %}bg-royal-600 text-white shadow-md{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>Mon bureau</span>
+            </a>
+
+            <!-- Notifications -->
+            <a href="{% url 'notifications' %}" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {% if request.resolver_match.url_name == 'notifications' %}bg-royal-600 text-white shadow-md{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    <span>Notifications</span>
+                </div>
+                {% if unread_notifications_count > 0 %}
+                <span class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-pulse">{{ unread_notifications_count }}</span>
+                {% endif %}
+            </a>
+
+            <!-- Journal d'Audit (Visible EXCLUSIVEMENT pour le Super-Admin) -->
+            {% if user.is_authenticated and user.is_admin_archives %}
+            <a href="{% url 'journal_audit' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {% if request.resolver_match.url_name == 'journal_audit' %}bg-royal-600 text-white shadow-md{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 01-2-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <span>Journal d'audit</span>
+            </a>
+            {% endif %}
+
+            <!-- Administration / Paramètres d'Accessibilité -->
+            <a href="{% url 'bureau_admin' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {% if request.resolver_match.url_name == 'bureau_admin' or request.resolver_match.url_name == 'parametres' %}bg-royal-600 text-white shadow-md{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Administration</span>
+            </a>
+
+            <!-- SECTION SUPER-ADMIN : ADMIN ARCHIVES -->
+            {% if user.is_authenticated and user.is_admin_archives %}
+            <div class="pt-4 mt-4 border-t border-slate-800/80 space-y-1">
+                <p class="px-3.5 text-[10px] font-semibold text-amber-400 uppercase tracking-wider mb-2">Super-Administration</p>
+                
+                <a href="{% url 'admin_dashboard' %}" class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors {% if request.resolver_match.url_name == 'admin_dashboard' %}bg-amber-600 text-white font-bold shadow-md{% else %}text-amber-300 hover:bg-slate-800 hover:text-amber-100{% endif %}">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    <span>Vue Générale Admin</span>
+                </a>
+
+                <a href="{% url 'admin_inscriptions' %}" class="flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-medium transition-colors {% if request.resolver_match.url_name == 'admin_inscriptions' %}bg-amber-600 text-white font-bold shadow-md{% else %}text-amber-300 hover:bg-slate-800 hover:text-amber-100{% endif %}">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                        </svg>
+                        <span>Inscriptions</span>
+                    </div>
+                    <span class="bg-amber-500/30 text-amber-300 text-[10px] font-bold px-1.5 py-0.5 rounded">PDF</span>
+                </a>
+
+                <a href="{% url 'admin_diffusion' %}" class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors {% if request.resolver_match.url_name == 'admin_diffusion' %}bg-amber-600 text-white font-bold shadow-md{% else %}text-amber-300 hover:bg-slate-800 hover:text-amber-100{% endif %}">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                    </svg>
+                    <span>Diffusion Globale</span>
+                </a>
+
+                <a href="{% url 'admin_matrice_acces' %}" class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors {% if request.resolver_match.url_name == 'admin_matrice_acces' %}bg-amber-600 text-white font-bold shadow-md{% else %}text-amber-300 hover:bg-slate-800 hover:text-amber-100{% endif %}">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                    </svg>
+                    <span>Matrice Inter-Bureaux</span>
+                </a>
+            </div>
+            {% endif %}
+
+        </nav>
+
+        <!-- Profile Footer Bottom Sidebar -->
+        <div class="p-4 border-t border-slate-800 bg-slate-950/40">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3 overflow-hidden">
+                    <div class="w-9 h-9 rounded-full bg-royal-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0 shadow-inner">
+                        {% if user.is_authenticated %}
+                            {{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}
+                        {% else %}
+                            A
+                        {% endif %}
+                    </div>
+                    <div class="truncate">
+                        <p class="text-xs font-semibold text-white truncate">
+                            {% if user.is_authenticated %}
+                                {{ user.get_full_name|default:user.username }}
+                            {% else %}
+                                Administrateur
+                            {% endif %}
+                        </p>
+                        <p class="text-[11px] text-slate-400 truncate">
+                            {% if user.is_authenticated %}
+                                {% if user.is_admin_archives and not user.bureau %}
+                                    {% if user.fonction %}{{ user.fonction }} (Super-Admin){% else %}Admin des Archives{% endif %}
+                                {% else %}
+                                    {% if user.fonction %}{{ user.fonction }}{% else %}{{ user.bureau.nom|default:"Sans bureau" }}{% endif %}
+                                {% endif %}
+                            {% else %}
+                                Super-Admin
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" title="Déconnexion" aria-label="Déconnexion" class="text-slate-400 hover:text-white p-1.5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </aside>
+    {% endif %}
+    <button id="orepaMobileMenuBackdrop" type="button" aria-label="Fermer le menu" tabindex="-1"></button>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        
+        <!-- HEADER TOP CLAIR (#FFFFFF) EN MODE CLAIR, SOMBRE EN MODE DARK -->
+        {% if user.is_authenticated %}
+        <header class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 h-16 flex items-center justify-between px-6 z-10">
+
+            <button id="orepaMobileMenuButton" type="button" class="p-2 text-slate-600 dark:text-slate-300" aria-label="Ouvrir le menu" aria-controls="orepaSidebar" aria-expanded="false" onclick="toggleMobileMenu()">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+            
+            <!-- Breadcrumbs -->
+            <div id="orepaBreadcrumbs" class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span>OREPA-Archives</span>
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+                <span class="text-slate-900 dark:text-white font-semibold">{% block breadcrumb %}Tableau de bord{% endblock %}</span>
+            </div>
+
+            <!-- Header Right Section (Search bar + Dark Mode Toggle + Font Size Selector + Actions) -->
+            <div id="orepaHeaderActions" class="flex items-center gap-4">
+                
+                <!-- Global Search Form -->
+                <form id="orepaGlobalSearch" method="GET" action="{% url 'archives_list' %}" class="relative w-64 md:w-80">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" name="q" placeholder="Rechercher un document..." class="w-full pl-9 pr-4 py-1.5 text-xs bg-slate-100/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all">
+                </form>
+
+                <!-- POINT 15 : Sélecteur de taille de police globale appliqué à tout le système -->
+                <select id="globalFontSizeSelect" onchange="changeGlobalFontSize(this.value)" class="text-xs bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-slate-700 dark:text-slate-300 font-semibold focus:outline-none" title="Taille de police globale tout le système">
+                    <option value="small">Petite taille</option>
+                    <option value="normal" selected>Taille normale</option>
+                    <option value="large">Grande taille</option>
+                </select>
+
+                <!-- Bouton Bascule Mode Sombre / Clair -->
+                <button type="button" onclick="toggleGlobalDarkMode()" title="Basculer Thème Sombre / Clair" class="p-1.5 text-slate-500 hover:text-royal-600 dark:text-slate-300 dark:hover:text-amber-400 transition-colors">
+                    <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg class="w-5 h-5 block dark:hidden text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+
+                <!-- Notifications Icon -->
+                <a href="{% url 'notifications' %}" class="relative p-1.5 text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    {% if unread_notifications_count > 0 %}
+                    <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full ring-2 ring-white animate-pulse"></span>
+                    {% endif %}
+                </a>
+
+            </div>
+
+        </header>
+        {% endif %}
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-8 bg-slate-50 dark:bg-slate-900 transition-colors">
+            {% block content %}{% endblock %}
+        </main>
+
+    </div>
+
+    <footer class="fixed bottom-2 left-3 z-[40] flex gap-3 rounded-lg bg-white/95 px-3 py-1 text-xs text-slate-800 shadow dark:bg-slate-900/95 dark:text-slate-100" aria-label="Informations légales">
+        <a class="underline" href="{% url 'privacy' %}">Confidentialité</a>
+        <a class="underline" href="{% url 'terms' %}">Conditions d’utilisation</a>
+        <button id="cookieSettings" type="button" class="underline">Cookies</button>
+    </footer>
+    <button id="cookieSettingsFixed" type="button" class="fixed bottom-4 right-4 z-[210] rounded-lg border border-slate-400 bg-white px-4 py-2 text-xs font-bold text-slate-900 shadow-xl hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700" aria-haspopup="dialog" aria-controls="cookieConsent">Cookies</button>
+    <section id="cookieConsent" class="fixed bottom-16 left-4 right-4 z-[200] mx-auto max-h-[42vh] max-w-md overflow-y-auto rounded-2xl border border-slate-300 bg-white p-4 text-slate-900 shadow-2xl dark:border-slate-600 dark:bg-slate-800 dark:text-white sm:left-auto sm:right-4" role="dialog" aria-label="Préférences de cookies" aria-live="polite" hidden>
+        <h2 class="text-base font-bold">Vos préférences de confidentialité</h2>
+        <p class="mt-1 text-sm">Les cookies nécessaires assurent la connexion. La mesure d’audience facultative ne démarre qu’avec votre accord. <a class="font-semibold underline" href="{% url 'privacy' %}">En savoir plus</a>.</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+            <button id="cookieReject" type="button" class="rounded-lg border border-slate-500 px-4 py-2 text-sm font-semibold">Tout refuser</button>
+            <button id="cookieAccept" type="button" class="rounded-lg bg-blue-800 px-4 py-2 text-sm font-semibold text-white">Accepter la mesure d’audience</button>
+        </div>
+    </section>
+
+    <script>
+        function toggleGlobalDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('orepa_dark_mode', isDark);
+            updateFontSizeButtons(localStorage.getItem('orepa_font_size') || 'normal');
+        }
+
+        function updateFontSizeButtons(size) {
+            const sizes = ['small', 'normal', 'large'];
+            sizes.forEach((name) => {
+                const button = document.getElementById('btnFont' + name.charAt(0).toUpperCase() + name.slice(1));
+                if (!button) return;
+                const active = name === size;
+                button.classList.toggle('bg-royal-50', active);
+                button.classList.toggle('dark:bg-slate-700', active);
+                button.classList.toggle('border-royal-400', active);
+                button.classList.toggle('bg-slate-50', !active);
+                button.classList.toggle('dark:bg-slate-900', !active);
+                button.classList.toggle('border-slate-200', !active);
+                button.classList.toggle('dark:border-slate-600', !active);
+                if (active) {
+                    button.style.backgroundColor = '#dbeafe';
+                    button.style.borderColor = '#60a5fa';
+                    button.style.color = '#111827';
+                    if (document.documentElement.classList.contains('dark')) {
+                        button.style.backgroundColor = '#334155';
+                        button.style.borderColor = '#60a5fa';
+                        button.style.color = '#ffffff';
+                    }
+                } else {
+                    button.style.backgroundColor = '';
+                    button.style.borderColor = '';
+                    button.style.color = '';
+                }
+            });
+            const select = document.getElementById('globalFontSizeSelect');
+            if (select) select.value = size;
+        }
+
+        function changeGlobalFontSize(size) {
+            localStorage.setItem('orepa_font_size', size);
+            if (size === 'small') document.documentElement.style.fontSize = '14px';
+            else if (size === 'large') document.documentElement.style.fontSize = '18px';
+            else document.documentElement.style.fontSize = '16px';
+            updateFontSizeButtons(size);
+        }
+
+        function toggleMobileMenu(forceState) {
+            const appShell = document.getElementById('orepaAppShell');
+            const menuButton = document.getElementById('orepaMobileMenuButton');
+            const isOpen = typeof forceState === 'boolean'
+                ? forceState
+                : !appShell.classList.contains('mobile-menu-open');
+
+            appShell.classList.toggle('mobile-menu-open', isOpen);
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+            menuButton.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const curr = localStorage.getItem('orepa_font_size') || 'normal';
+            updateFontSizeButtons(curr);
+
+            document.getElementById('orepaMobileMenuBackdrop').addEventListener('click', () => toggleMobileMenu(false));
+            document.querySelectorAll('#orepaSidebar nav a').forEach((link) => {
+                link.addEventListener('click', () => toggleMobileMenu(false));
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') toggleMobileMenu(false);
+            });
+
+            const consentPanel = document.getElementById('cookieConsent');
+            const loadAnalytics = () => {
+                const scriptUrl = '{{ ANALYTICS_SCRIPT_URL|escapejs }}';
+                const domain = '{{ ANALYTICS_DOMAIN|escapejs }}';
+                if (!scriptUrl || !domain || document.querySelector('[data-orepa-analytics]')) return;
+                const script = document.createElement('script');
+                script.src = scriptUrl;
+                script.defer = true;
+                script.dataset.domain = domain;
+                script.dataset.orepaAnalytics = 'true';
+                document.head.appendChild(script);
+            };
+            let consent = null;
+            try { consent = localStorage.getItem('orepa_analytics_consent'); } catch (_) {}
+            if (consent === 'accepted') loadAnalytics();
+            else if (consent !== 'rejected') consentPanel.hidden = false;
+            const saveConsent = (value) => {
+                try { localStorage.setItem('orepa_analytics_consent', value); } catch (_) {}
+                consentPanel.hidden = true;
+                if (value === 'accepted') loadAnalytics();
+            };
+            document.getElementById('cookieReject').addEventListener('click', () => saveConsent('rejected'));
+            document.getElementById('cookieAccept').addEventListener('click', () => saveConsent('accepted'));
+            const openCookieSettings = () => {
+                try { localStorage.removeItem('orepa_analytics_consent'); } catch (_) {}
+                consentPanel.hidden = false;
+            };
+            document.getElementById('cookieSettings').addEventListener('click', openCookieSettings);
+            document.getElementById('cookieSettingsFixed').addEventListener('click', openCookieSettings);
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

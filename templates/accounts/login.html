@@ -1,0 +1,259 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-slate-100 dark:bg-slate-900">
+<!--
+  Page de connexion du portail OREPA-Archives.
+  Elle représente la première étape d'accès au système : l'utilisateur saisit son
+  identifiant ou email, puis son code d'accès, puis est redirigé vers le tableau de bord.
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" href="{% static 'images/logo_orepa.png' %}" type="image/png">
+    <title>Se connecter - OREPA-Archives</title>
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+    <script>
+        if (localStorage.getItem('orepa_dark_mode') === 'true') {
+            document.documentElement.classList.add('dark');
+        }
+        const savedFontSize = localStorage.getItem('orepa_font_size') || 'normal';
+        if (savedFontSize === 'small') document.documentElement.style.fontSize = '14px';
+        else if (savedFontSize === 'large') document.documentElement.style.fontSize = '18px';
+        else document.documentElement.style.fontSize = '16px';
+    </script>
+    <style>
+        :root {
+            --orepa-primary: #38bdf8;
+            --orepa-secondary: #0F172A;
+            --orepa-surface: #f8fafc;
+            --orepa-surface-strong: #e2e8f0;
+            --orepa-card: #ffffff;
+            --orepa-border: rgba(15, 23, 42, 0.12);
+            --orepa-text: #0f172a;
+            --orepa-text-soft: #475569;
+            --orepa-ring: rgba(17, 17, 132, 0.18);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--orepa-surface);
+            color: var(--orepa-text);
+        }
+
+        .dark body {
+            background: #020817;
+        }
+
+        .orepa-btn-primary {
+            background: var(--orepa-primary);
+            border-color: var(--orepa-primary);
+            color: #111827;
+            border-radius: 0.8rem;
+            box-shadow: 0 5px 24px rgba(17, 17, 132, 0.18);
+        }
+
+        .orepa-btn-primary:hover {
+            background: #0d0d6b;
+            border-color: #0d0d6b;
+        }
+
+        .orepa-btn-primary:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(17, 17, 132, 0.18);
+        }
+
+        .dark .bg-white,
+        .dark .bg-slate-800,
+        .dark .bg-slate-900,
+        .dark .bg-slate-700 {
+            background-color: #0f172a !important;
+        }
+
+        .dark .text-slate-900,
+        .dark .text-slate-800,
+        .dark .text-slate-700,
+        .dark .text-slate-600,
+        .dark .text-slate-500,
+        .dark .text-slate-400,
+        .dark .text-slate-300 {
+            color: #e2e8f0 !important;
+        }
+
+        .dark input,
+        .dark select,
+        .dark textarea {
+            background-color: #020817 !important;
+            color: #f8fafc !important;
+            border-color: rgba(148, 163, 184, 0.35) !important;
+        }
+
+        .dark .border-slate-200,
+        .dark .border-slate-700 {
+            border-color: rgba(148, 163, 184, 0.35) !important;
+        }
+
+        @media (max-width: 639px) {
+            .auth-page {
+                min-height: 100vh;
+                min-height: 100dvh;
+                padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+            }
+
+            .auth-page input,
+            .auth-page select,
+            .auth-page textarea {
+                min-height: 2.75rem;
+                font-size: 16px;
+            }
+
+            .auth-page button {
+                min-height: 2.75rem;
+                touch-action: manipulation;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'css/auth-pages.css' %}">
+    {% if recaptcha_enabled and captcha_required %}<script src="https://www.google.com/recaptcha/api.js" async defer></script>{% endif %}
+</head>
+<body class="auth-page min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-100 dark:bg-slate-900 font-sans">
+
+    <main class="auth-stage auth-signin">
+        
+        <div class="auth-form-panel bg-white dark:bg-slate-800 p-8 md:p-10 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-xl space-y-6">
+            
+            <!-- Logo Header Officiel OREPA-Ouest -->
+            <div class="text-center space-y-3">
+                <div class="inline-flex items-center justify-center bg-white rounded-xl p-2 shadow-md border border-slate-200 dark:border-slate-700 mx-auto">
+                    <img src="{% static 'images/logo_orepa.png' %}" alt="Logo OREPA-Ouest" class="h-12 w-auto object-contain">
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Se connecter</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Portail d'accès aux archives de l'OREPA-Ouest ~ DINEPA</p>
+                </div>
+            </div>
+
+            <!-- MESSAGES DJANGO -->
+            {% if messages %}
+            <div class="space-y-2">
+                {% for message in messages %}
+                <div class="p-3.5 rounded-xl text-xs font-semibold flex items-start gap-2.5 shadow-sm {% if message.tags == 'error' %}bg-red-50 dark:bg-red-950/50 text-red-900 dark:text-red-200 border border-red-200/80 dark:border-red-800{% elif message.tags == 'warning' %}bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 border border-amber-200/80 dark:border-amber-800{% elif message.tags == 'success' %}bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800{% else %}bg-blue-50 dark:bg-blue-950/50 text-blue-900 dark:text-blue-200 border border-blue-200/80 dark:border-blue-800{% endif %}">
+                    <svg class="w-4 h-4 flex-shrink-0 mt-0.5 {% if message.tags == 'error' %}text-red-600{% elif message.tags == 'warning' %}text-amber-600{% elif message.tags == 'success' %}text-emerald-600{% else %}text-blue-600{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <p class="leading-relaxed">{{ message }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- FORMULAIRE DE CONNEXION -->
+            <form method="POST" class="space-y-4">
+                {% csrf_token %}
+
+                <!-- Identifiant ou Email -->
+                <div class="space-y-1.5">
+                    <label for="loginIdentity" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Identifiant ou adresse courriel</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </div>
+                        <input type="text" id="loginIdentity" name="username_or_email" autocomplete="username" required placeholder="Identifiant ou adresse courriel" class="w-full pl-9 pr-3 py-2.5 text-xs bg-slate-100/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all">
+                    </div>
+                </div>
+
+                <!-- Code d'accès avec option de visibilité -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label for="loginPasswordInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Code d'accès</label>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <input type="password" id="loginPasswordInput" name="password" autocomplete="current-password" required placeholder="••••••••" class="w-full pl-9 pr-10 py-2.5 text-xs bg-slate-100/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all">
+                        
+                        <!-- BOUTON VOIR LE CODE (POINT 13) -->
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors" title="Voir/Masquer le code d'accès">
+                            <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 pt-1 text-xs">
+                        <label class="inline-flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                            <input type="checkbox" name="remember_me" class="h-4 w-4 rounded border-slate-300" {% if form.remember_me.value %}checked{% endif %}>
+                            Se souvenir de moi
+                        </label>
+                        <a href="{% url 'account_recovery_request' %}" class="font-semibold text-blue-900 hover:underline dark:text-blue-300">Mot de passe oublié ?</a>
+                    </div>
+                    <a href="{% url 'resend_registration_confirmation' %}" class="block text-right text-xs font-semibold text-blue-900 hover:underline dark:text-blue-300">Courriel de confirmation non reçu ? Le renvoyer</a>
+                </div>
+
+                {% if captcha_required %}
+                <div class="space-y-2 rounded-lg border border-amber-300 bg-amber-50 p-3">
+                    <p class="text-xs font-semibold text-slate-900" role="status">Confirmez que vous n’êtes pas un robot pour continuer.</p>
+                    {% if recaptcha_enabled %}
+                    <div class="g-recaptcha" data-sitekey="{{ recaptcha_site_key }}"></div>
+                    {% else %}
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <input type="checkbox" name="g-recaptcha-response" value="local-human-confirmation" required class="h-4 w-4 rounded border-slate-400">
+                        Je ne suis pas un robot
+                    </label>
+                    <p class="text-[10px] text-slate-600">Challenge local de développement. Le reCAPTCHA Google doit être configuré avant la mise en production.</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <button type="submit" class="orepa-btn orepa-btn-primary w-full">
+                    <span>Se connecter</span>
+                    <svg class="h-2.5 w-4" fill="none" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </button>
+
+            </form>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-700 text-center">
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                    Vous n'avez pas encore de compte ? 
+                    <a data-auth-transition href="{% url 'register' %}" class="font-bold text-blue-900 dark:text-blue-400 hover:underline">Faire une demande d'inscription</a>
+                </p>
+            </div>
+            <nav class="pt-2 text-center text-xs text-slate-600 dark:text-slate-300" aria-label="Informations légales">
+                <a class="underline" href="{% url 'privacy' %}">Confidentialité</a>
+                <span aria-hidden="true"> · </span>
+                <a class="underline" href="{% url 'terms' %}">Conditions d’utilisation</a>
+            </nav>
+            <footer class="border-t border-slate-100 pt-4 text-center text-[11px] leading-relaxed text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                <p><strong>Contact OREPA-Archives</strong> · {% if OREPA_CONTACT_EMAIL %}<a class="underline" href="mailto:{{ OREPA_CONTACT_EMAIL }}">{{ OREPA_CONTACT_EMAIL }}</a>{% else %}courriel à renseigner par l’administration{% endif %}</p>
+                <p>{% if OREPA_ADDRESS %}{{ OREPA_ADDRESS }}{% else %}Adresse officielle à renseigner{% endif %}</p>
+                <p class="mt-1">© OREPA-Ouest · DINEPA</p>
+            </footer>
+        </div>
+        <aside class="auth-welcome">
+            <div class="auth-welcome-inner">
+                <div class="auth-brand-kicker"><img class="auth-brand-mark" src="{% static 'images/logo_orepa.png' %}" alt=""><span>OREPA-Ouest · DINEPA</span></div>
+                <h2>Bienvenue <em>à nouveau.</em></h2>
+                <p>Retrouvez vos archives, vos versements et vos documents de travail dans un espace sécurisé, organisé selon les accès de votre bureau.</p>
+                <div class="auth-welcome-note">Accès réservé aux agents autorisés</div>
+            </div>
+        </aside>
+
+    </main>
+
+    <script>
+        function togglePasswordVisibility() {
+            const input = document.getElementById('loginPasswordInput');
+            if (input.type === 'password') {
+                input.type = 'text';
+            } else {
+                input.type = 'password';
+            }
+        }
+    </script>
+    <script defer src="{% static 'js/auth-transition.js' %}"></script>
+
+</body>
+</html>

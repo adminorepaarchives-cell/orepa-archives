@@ -1,0 +1,647 @@
+<style>
+/* =========================================================
+   LETTRE OREPA-OUEST — TRANSFERT HTG — DÉCEMBRE 2025
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg {
+--body-bg: #eef1f5;
+  --page-bg: #ffffff;
+  --border:  #c9c9c9;
+  --line:    #333;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg * {
+box-sizing: border-box;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg, #model-holder-compta_lettre_virmt_usd_vers_htg {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  color: #111;
+}
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg .toolbar {
+position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .tb-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .tb-title {
+font-weight: 700; color: #1a3a6e; font-size: 14px;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .tb-sep {
+display: inline-block; width: 1px; height: 22px;
+  background: var(--border); margin: 0 6px;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .toolbar button {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .toolbar button:hover {
+background: #eaf1fb; border-color: #9bb4d6;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .toolbar .tb-print {
+background: #1a3a6e; color: #fff; border-color: #1a3a6e;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .toolbar .tb-print:hover {
+background: #102a52;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .toolbar .tb-danger {
+background: #fdecec; border-color: #e8b5b5; color: #a01c1c;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .toolbar .tb-danger:hover {
+background: #f9d9d9;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .tb-inline {
+display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .tb-inline select, #model-holder-compta_lettre_virmt_usd_vers_htg .tb-inline input[type="number"] {
+padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 4px; background: #fff;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .tb-inline input[type="number"] {
+width: 50px;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .tb-hint {
+margin-top: 8px; font-size: 12px; color: #666;
+}
+/* =========================================================
+   DOCUMENT
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc {
+background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 18mm 20mm 20mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  outline: none;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #111;
+}
+/* =========================================================
+   EN-TÊTE LOGOS (grille 3 colonnes égales → centrage parfait)
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg .hdr-logos {
+display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  padding: 0 0 10px;
+  margin: 0 auto;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .hdr-logos .logo {
+max-height: 65px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  justify-self: center;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .hdr-logos .logo-orepa {
+max-height: 60px;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .hdr-logos .logo-haiti {
+max-height: 75px;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .hdr-logos .logo-dinepa {
+max-height: 55px;
+}
+/* =========================================================
+   EN-TÊTE ORGANISATION — CENTRÉ
+   (spécificité renforcée pour battre #doc p)
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc p.org-line {
+text-align: center;
+  margin: 6px 0 0;
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.35;
+  width: 100%;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc p.org-line-2 {
+margin-top: 0;
+  margin-bottom: 14px;
+  color:#0955d1;
+}
+/* =========================================================
+   LIGNE DE RÉFÉRENCE (haut de page) — gauche / droite
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc p.ref-top {
+display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  text-align: left;
+  margin: 0 0 22px;
+  padding-top: 10px;
+  border-top: 1px solid #999;
+  font-size: 10.5pt;
+  hyphens: none;
+}
+/* =========================================================
+   TABLEAU DESTINATAIRE + RÉF
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg table.dest-tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 18px;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg table.dest-tbl td {
+vertical-align: top;
+  padding: 0;
+  border: none;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg table.dest-tbl .dest-cell {
+width: 60%;
+  line-height: 1.45;
+  text-align: left;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg table.dest-tbl .ref-cell {
+width: 40%;
+  text-align: right;
+  line-height: 1.45;
+  font-weight: 700;
+}
+/* =========================================================
+   OBJET — aligné à gauche
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc p.objet {
+margin: 0 0 16px;
+  text-align: left;
+}
+/* =========================================================
+   PARAGRAPHES PAR DÉFAUT — justifiés
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc p {
+margin: 0 0 12px;
+  text-align: justify;
+  hyphens: auto;
+}
+/* =========================================================
+   BLOC INFOS BANCAIRES
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg .bank-info {
+margin: 12px 0 18px 40px;
+  padding-left: 12px;
+  border-left: 3px solid #1a3a6e;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc .bank-line {
+margin: 4px 0;
+  text-align: left;
+  hyphens: none;
+}
+/* =========================================================
+   TABLEAU DE SIGNATURE (2 colonnes, tapée)
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg table.sign-tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 60px 0 0;
+  page-break-inside: avoid;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg table.sign-tbl td.sign-cell {
+width: 70%;
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 12px;
+  line-height: 1.5;
+  border: none;
+}
+/* =========================================================
+   PIED DE PAGE
+   ========================================================= */
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc p.footer {
+margin-top: 30px;
+  font-size: 10pt;
+  text-align: left;
+  color: #333;
+}
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page {
+size: A4 portrait; margin: 15mm 16mm;
+}
+@media print {
+#model-holder-compta_lettre_virmt_usd_vers_htg {
+background: #fff;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg .no-print, #model-holder-compta_lettre_virmt_usd_vers_htg .toolbar {
+display: none !important;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc {
+width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 11pt;
+}
+
+}
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc {
+width: 100%; padding: 15px; margin: 12px 0; font-size: 11pt;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg #doc p.ref-top {
+flex-direction: column; gap: 2px;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg table.dest-tbl .dest-cell, #model-holder-compta_lettre_virmt_usd_vers_htg table.dest-tbl .ref-cell {
+display: block;
+    width: 100%;
+    text-align: left;
+}
+#model-holder-compta_lettre_virmt_usd_vers_htg table.sign-tbl td.sign-cell {
+display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-compta_lettre_virmt_usd_vers_htg">
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Lettre OREPA-Ouest — Transfert HTG</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft"   title="Aligner à gauche">Gauche</button>
+    <button type="button" data-cmd="justifyCenter" title="Centrer">Centre</button>
+    <button type="button" data-cmd="justifyRight"  title="Aligner à droite">Droite</button>
+    <button type="button" data-cmd="justifyFull"   title="Justifier (Ctrl+J)">Justifier</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Tout le document est modifiable. Sélectionnez du texte puis <b>B</b>/<b>I</b>/<b>U</b>,
+    changez la police, la taille, l'alignement ou justifiez le texte.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===== En-tête logos ===== -->
+  <header class="hdr-logos">
+    <img src="/static/images/logo OREPA.png" alt="OREPA Ouest" class="logo logo-orepa">
+    <img src="/static/images/logo-haiti.jpg" alt="Armoiries d'Haïti" class="logo logo-haiti">
+    <img src="/static/images/logo DINEPA.jpg" alt="DINEPA" class="logo logo-dinepa">
+  </header>
+
+  <p class="org-line">OFFICE RÉGIONAL D'EAU POTABLE ET D'ASSAINISSEMENT DE L'OUEST</p>
+  <p class="org-line org-line-2">OREPA OUEST</p>
+
+  <!-- ===== Ligne de référence (haut de page) ===== -->
+  <p class="ref-top">
+    <span>No.orepa/dg/17-12-25/#008</span>
+    <span>Port-au-Prince, le 17 décembre 2025</span>
+  </p>
+
+  <!-- ===== Destinataire à gauche + Réf à droite ===== -->
+  <table class="dest-tbl">
+    <tbody>
+      <tr>
+        <td class="dest-cell">
+          <strong>Monsieur Ronald GABRIEL</strong><br>
+          Gouverneur<br>
+          Banque de la République d'Haïti (BRH)<br>
+          En ses bureaux.-
+        </td>
+        <td class="ref-cell">
+          <strong>Réf : Don 4353/GR-HA</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="objet">
+    <strong>Objet : Transfert de fonds sur le compte No. 111 272 338</strong>
+  </p>
+
+  <p><strong>Monsieur le Gouverneur,</strong></p>
+
+  <p>
+    La Direction Régionale d'Eau Potable et d'Assainissement de l'Ouest (OREPA-Ouest) vous présente
+    ses compliments et vous prie de bien vouloir passer les instructions nécessaires au service
+    concerné de votre Institution pour le transfert de la somme d'<strong>Un Million dollars américains
+    &amp; 00/100 (USD 1,000,000.00)</strong> au taux du jour sur le compte suivant, libellé en gourdes :
+  </p>
+
+  <!-- ===== Informations bancaires ===== -->
+  <div class="bank-info">
+    <p class="bank-line"><strong>Nom :</strong> OREPA-Ouest</p>
+    <p class="bank-line"><strong>Banque :</strong> BRH</p>
+    <p class="bank-line"><strong>Numéro Compte :</strong> 111 272 338</p>
+    <p class="bank-line"><strong>Monnaie :</strong> Gourdes</p>
+  </div>
+
+  <p>
+    Le montant ainsi que les frais de transfert seront prélevés en dollars américains sur le
+    compte No.111 272 349 de l'OREPA-Ouest.
+  </p>
+
+  <p>
+    L'OREPA-Ouest vous remercie de la suite que vous accorderez à la présente, et saisit
+    l'occasion pour vous renouveler, <strong>Monsieur le Gouverneur</strong>, l'expression de ses
+    salutations distinguées.
+  </p>
+
+  <!-- ===== Signatures (noms + fonctions, sans manuscrit ni sceau) ===== -->
+  <table class="sign-tbl">
+    <tbody>
+      <tr>
+        <td class="sign-cell">
+          <strong>Joseph Pierre LOUIS</strong><br>
+          Directeur Administratif et Financier
+        </td>
+        <td class="sign-cell">
+          <strong>Karl-Eddy THELUSMA</strong><br>
+          Directeur OREPA OUEST
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-compta_lettre_virmt_usd_vers_htg');
+    if (!container) return;
+    
+    /* =========================================================
+   LETTRE OREPA-OUEST — TRANSFERT HTG — DÉCEMBRE 2025
+   Édition + alignement robuste (bloc entier)
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  /* ---------------------------------------------------------
+     Sauvegarde / restauration de la sélection
+     --------------------------------------------------------- */
+  let savedRange = null;
+
+  function saveSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (doc.contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  ['keyup', 'mouseup', 'input', 'focus'].forEach(evt => {
+    doc.addEventListener(evt, saveSelection);
+  });
+
+  function restoreSelection() {
+    if (!savedRange) return false;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    return true;
+  }
+
+  /* =========================================================
+     ALIGNEMENT ROBUSTE
+     ========================================================= */
+  const BLOCK_TAGS = ['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+                      'LI', 'BLOCKQUOTE', 'TD', 'TH'];
+
+  function getClosestBlock(node) {
+    while (node && node !== doc) {
+      if (BLOCK_TAGS.includes(node.tagName)) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function applyAlign(align) {
+    restoreSelection();
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+
+    const range = sel.getRangeAt(0);
+
+    let startNode = range.startContainer;
+    let endNode   = range.endContainer;
+    if (startNode.nodeType === Node.TEXT_NODE) startNode = startNode.parentNode;
+    if (endNode.nodeType   === Node.TEXT_NODE) endNode   = endNode.parentNode;
+
+    const startBlock = getClosestBlock(startNode);
+    const endBlock   = getClosestBlock(endNode);
+
+    if (!startBlock) return;
+
+    if (!endBlock || startBlock === endBlock) {
+      startBlock.style.textAlign = align;
+    } else {
+      let common = range.commonAncestorContainer;
+      if (common.nodeType === Node.TEXT_NODE) common = common.parentNode;
+
+      const candidates = common.querySelectorAll
+        ? common.querySelectorAll(BLOCK_TAGS.join(','))
+        : [];
+
+      candidates.forEach(b => {
+        try {
+          if (range.intersectsNode(b)) b.style.textAlign = align;
+        } catch (_) { /* ignore */ }
+      });
+
+      startBlock.style.textAlign = align;
+      endBlock.style.textAlign   = align;
+    }
+
+    sel.removeAllRanges();
+    sel.addRange(range);
+    saveSelection();
+  }
+
+  /* ---------------------------------------------------------
+     Boutons de la toolbar
+     --------------------------------------------------------- */
+  const alignMap = {
+    justifyLeft:   'left',
+    justifyCenter: 'center',
+    justifyRight:  'right',
+    justifyFull:   'justify'
+  };
+
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+
+    btn.addEventListener('click', () => {
+      const cmd = btn.dataset.cmd;
+
+      if (alignMap[cmd]) {
+        applyAlign(alignMap[cmd]);
+        return;
+      }
+
+      restoreSelection();
+      document.execCommand(cmd, false, null);
+      saveSelection();
+      doc.focus();
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Police
+     --------------------------------------------------------- */
+  const fontFamilySelect = container.querySelector('#fontFamily');
+  if (fontFamilySelect) {
+    fontFamilySelect.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      saveSelection();
+    });
+    fontFamilySelect.addEventListener('change', () => {
+      const family = fontFamilySelect.value;
+      if (!family) return;
+      restoreSelection();
+      document.execCommand('fontName', false, family);
+      saveSelection();
+      fontFamilySelect.value = '';
+      doc.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Taille
+     --------------------------------------------------------- */
+  const fontSizeInput = container.querySelector('#fontSize');
+  if (fontSizeInput) {
+    fontSizeInput.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      saveSelection();
+    });
+    fontSizeInput.addEventListener('change', () => {
+      const size = parseInt(fontSizeInput.value, 10);
+      if (!size) return;
+      restoreSelection();
+      document.execCommand('fontSize', false, '7');
+      doc.querySelectorAll('font[size="7"]').forEach(f => {
+        f.removeAttribute('size');
+        f.style.fontSize = size + 'pt';
+      });
+      saveSelection();
+      doc.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Impression / Réinitialisation
+     --------------------------------------------------------- */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser le document ? Les modifications seront perdues.')) return;
+        doc.innerHTML = initialState;
+        savedRange = null;
+      }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Raccourcis clavier
+     --------------------------------------------------------- */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 'j') { e.preventDefault(); applyAlign('justify'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  /* ---------------------------------------------------------
+     Collage en texte brut
+     --------------------------------------------------------- */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-compta_lettre_virmt_usd_vers_htg:', err);
+  }
+})();
+
+</script>

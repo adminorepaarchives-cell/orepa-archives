@@ -1,0 +1,755 @@
+<style>
+/* =========================================================
+   TABLEAU DE POSE DES BRANCHEMENTS — MARCHÉ L
+   Reproduction fidèle du modèle Excel
+   ========================================================= */
+#model-holder-superv_tableau_de_pose_des_branchements {
+--accent:   #1F4E79;
+  --border:   #000;
+  --red:      #FF0000;
+  --yellow:   #FFFF00;
+  --blue-lt:  #BDD7EE;
+  --blue-dk:  #1F4E79;
+  --gray-hd:  #D9D9D9;
+  --body-bg:  #eef1f5;
+}
+#model-holder-superv_tableau_de_pose_des_branchements * {
+box-sizing: border-box;
+}
+#model-holder-superv_tableau_de_pose_des_branchements, #model-holder-superv_tableau_de_pose_des_branchements {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  color: #111;
+}
+/* ============ BARRE D'OUTILS ============ */
+#model-holder-superv_tableau_de_pose_des_branchements .toolbar {
+position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid #ccc;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .tb-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .tb-row-2 {
+margin-top: 8px;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .tb-title {
+font-weight: 700; color: var(--accent); font-size: 14px;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .tb-sep {
+display: inline-block; width: 1px; height: 22px;
+  background: #ccc; margin: 0 6px;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .toolbar button {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .toolbar button:hover {
+background: #eaf1fb; border-color: #9bb4d6;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .toolbar .tb-secondary {
+background: #eef3fa; border-color: #9bb4d6; color: #1a3a6e;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .toolbar .tb-danger {
+background: #fdecec; border-color: #e8b5b5; color: #a01c1c;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .toolbar .tb-print {
+background: var(--accent); color: #fff; border-color: var(--accent);
+}
+#model-holder-superv_tableau_de_pose_des_branchements .tb-color {
+display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: #333;
+  background: #f7f9fc; border: 1px solid #c9c9c9;
+  border-radius: 6px; padding: 4px 8px; cursor: pointer;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .tb-color input[type="color"] {
+width: 26px; height: 22px;
+  border: none; background: transparent; padding: 0; cursor: pointer;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .tb-hint {
+margin-top: 8px; font-size: 12px; color: #666;
+}
+/* ============ DOCUMENT ============ */
+#model-holder-superv_tableau_de_pose_des_branchements #doc {
+background: #fff;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 15mm 12mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  outline: none;
+  font-size: 10.5pt;
+}
+/* ============ TABLEAU ============ */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable {
+width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--border);
+  font-size: 10.5pt;
+  table-layout: fixed;
+}
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable td {
+border: 1px solid var(--border);
+  padding: 3px 8px;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+/* Colonne Description alignée à gauche */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable td:first-child {
+text-align: left;
+}
+/* Colonnes Prévus / Unités / Réalisé centrées */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable td:nth-child(2), #model-holder-superv_tableau_de_pose_des_branchements #mainTable td:nth-child(3), #model-holder-superv_tableau_de_pose_des_branchements #mainTable td:nth-child(4) {
+text-align: center;
+}
+/* ===== Bandeaux rouges (titre du chantier) ===== */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.bandeau td {
+background: #C00000;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+}
+/* ===== En-tête colonnes (gris) ===== */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.col-head td {
+background: var(--gray-hd);
+  color: #000;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+/* ===== Lignes rouges (récapitulatif) ===== */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.red-row td {
+background: var(--red);
+  color: #000;
+  font-weight: 700;
+  border: 1px solid var(--border);
+}
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.red-row td:first-child {
+text-align: left;
+}
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.red-row td:nth-child(2) {
+text-align: center;
+}
+/* ===== Ligne Total (jaune) ===== */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.yellow-row td {
+background: var(--yellow);
+  color: #000;
+  font-weight: 700;
+  border: 1px solid var(--border);
+}
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.yellow-row td:first-child {
+text-align: left;
+}
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.yellow-row td:nth-child(2) {
+text-align: center;
+}
+/* ===== Zones (Bellevue XX, Impasse XX, Vivy XX ...) — bleu ===== */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.zone-row td {
+background: var(--blue-lt);
+  color: var(--blue-dk);
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+}
+/* ===== Lignes de données (par défaut) ===== */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable tr:not(.bandeau):not(.col-head):not(.red-row):not(.yellow-row):not(.zone-row) td {
+background: #fff;
+}
+/* ===== Cellule sélectionnée ===== */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable td.cell-selected {
+outline: 2px solid #1a7ee0;
+  outline-offset: -2px;
+}
+/* ============ IMPRESSION ============ */
+@page {
+size: A4 portrait; margin: 10mm;
+}
+@media print {
+#model-holder-superv_tableau_de_pose_des_branchements {
+background: #fff;
+}
+#model-holder-superv_tableau_de_pose_des_branchements .no-print, #model-holder-superv_tableau_de_pose_des_branchements .toolbar {
+display: none !important;
+}
+#model-holder-superv_tableau_de_pose_des_branchements #doc {
+width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+}
+/* Conserver les couleurs à l'impression */
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable td, #model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.bandeau td, #model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.col-head td, #model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.red-row td, #model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.yellow-row td, #model-holder-superv_tableau_de_pose_des_branchements #mainTable tr.zone-row td {
+-webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable td.cell-selected {
+outline: none;
+}
+
+}
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+#model-holder-superv_tableau_de_pose_des_branchements #doc {
+width: 100%; padding: 10px; margin: 12px 0; font-size: 10pt;
+}
+#model-holder-superv_tableau_de_pose_des_branchements #mainTable {
+font-size: 9pt;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-superv_tableau_de_pose_des_branchements">
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Tableau de pose des branchements — Marché L</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold"><b>B</b></button>
+    <button type="button" data-cmd="italic"><i>I</i></button>
+    <button type="button" data-cmd="underline"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-color">Couleur texte
+      <input type="color" id="textColor" value="#000000">
+    </label>
+
+    <label class="tb-color">Fond cellule
+      <input type="color" id="cellColor" value="#FFFF00">
+    </label>
+
+    <label class="tb-color">Fond ligne
+      <input type="color" id="rowColor" value="#BDD7EE">
+    </label>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <button type="button" id="btnCellBg"   class="tb-secondary">Appliquer à la cellule</button>
+    <button type="button" id="btnRowBg"    class="tb-secondary">Appliquer à la ligne</button>
+    <button type="button" id="btnClearBg"  class="tb-danger">Effacer la couleur</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddRow" class="tb-secondary">+ Ligne en dessous</button>
+    <button type="button" id="btnAddCol" class="tb-secondary">+ Colonne à droite</button>
+    <button type="button" id="btnDelRow" class="tb-danger">− Ligne</button>
+    <button type="button" id="btnDelCol" class="tb-danger">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Sélectionnez du texte puis <b>B</b>/<b>I</b>/<b>U</b> ou choisissez une couleur dans
+    <b>Couleur texte</b>. Cliquez dans une cellule pour colorer la cellule, la ligne ou ajouter des lignes/colonnes.
+  </div>
+</div>
+
+<!-- ============ TABLEAU ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <table id="mainTable">
+    <colgroup>
+      <col style="width:55%">
+      <col style="width:12%">
+      <col style="width:15%">
+      <col style="width:18%">
+    </colgroup>
+    <tbody>
+
+      <!-- ===== Bandeaux rouges ===== -->
+      <tr class="bandeau">
+        <td colspan="4">Chantier : MARCHE L (DINEPA)</td>
+      </tr>
+      <tr class="bandeau">
+        <td colspan="4">Branchement 14 Juin au 18 Juillet</td>
+      </tr>
+      <tr class="bandeau">
+        <td colspan="4">Branchement general</td>
+      </tr>
+
+      <!-- ===== En-tête colonnes ===== -->
+      <tr class="col-head">
+        <td>Description</td>
+        <td>Prevus</td>
+        <td>Unites</td>
+        <td>Realiser</td>
+      </tr>
+
+      <!-- ===== Récapitulatif rouge ===== -->
+      <tr class="red-row">
+        <td>Nombre de branchement 2'' X 1/2''</td>
+        <td>384</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr class="red-row">
+        <td>Nombre de branchement 4'' X 1/2''</td>
+        <td>123</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr class="red-row">
+        <td>Nombre de branchement 6'' X 1''</td>
+        <td>29</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr class="red-row">
+        <td>Nombre de branchement 8'' X 1''</td>
+        <td>83</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+
+      <!-- ===== Total jaune ===== -->
+      <tr class="yellow-row">
+        <td>Total</td>
+        <td>637</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+
+      <!-- ===== Zone Bellevue 02 (A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 02 (A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>9</td><td>unites</td><td>9</td></tr>
+      <tr><td>Nombre de branchement 4'' X 1/2''  (1/2'')</td><td>13</td><td>unites</td><td>13</td></tr>
+
+      <!-- ===== Zone Bellevue 05 (A ET M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 05 (A ET M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>3</td><td>unites</td><td>1+2</td></tr>
+
+      <!-- ===== Zone Bellevue 04 (M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 04 (M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>&nbsp;</td><td>unites</td><td>7</td></tr>
+
+      <!-- ===== Zone Bellevue 06 (A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 06 (A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>7+1</td><td>&nbsp;</td><td>7</td></tr>
+
+      <!-- ===== Zone Bellevue 07 impasse 7A (A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 07 impasse 7A (A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>10</td><td>unites</td><td>10</td></tr>
+
+      <!-- ===== Zone Bellevue 07 (A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 07 (A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>40+2</td><td>unites</td><td>40</td></tr>
+
+      <!-- ===== Zone Bellevue 08 (A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 08 (A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>6</td><td>unites</td><td>6</td></tr>
+
+      <!-- ===== Zone Bellevue 09 (M ET A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 09 (M ET A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>5</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Zone Bellevue 10 (M ET A) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 10 (M ET A)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>32+12</td><td>unites</td><td>32</td></tr>
+
+      <!-- ===== Zone Bellevue 11 (M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 11 (M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>4</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Zone Bellevue 12 (M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 12 (M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>3</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Zone Bellevue 13 (M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 13 (M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>8+5</td><td>unites</td><td>8</td></tr>
+
+      <!-- ===== Zone Bellevue 14 (M) ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 14 (M)</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>5</td><td>unites</td><td>5</td></tr>
+
+      <!-- ===== Zone Bellevue 15 ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 15</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>5</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Zone Bellevue 16 ===== -->
+      <tr class="zone-row"><td colspan="4">Bellevue 16</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>7</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Ave des Marguerites ===== -->
+      <tr class="zone-row"><td colspan="4">Ave des Marguerites (A)</td></tr>
+      <tr><td>Nombre de branchement 6'' X 1''  (1/2'')</td><td>29</td><td>unites</td><td>21+5+3</td></tr>
+
+      <!-- ===== Rue Vacomi ===== -->
+      <tr class="zone-row"><td colspan="4">Rue vacomi (A ET M)</td></tr>
+      <tr><td>Nombre de branchement 4'' X 1/2''  (1/2'')</td><td>31+20</td><td>unites</td><td>15+25+2+7+2</td></tr>
+
+      <!-- ===== Impasse st Juste ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse st Juste</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>24</td><td>unites</td><td>24</td></tr>
+
+      <!-- ===== Impasse dimanche ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse dimanche</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>15</td><td>unites</td><td>15</td></tr>
+
+      <!-- ===== Boulevard des entrepreneurs village ===== -->
+      <tr class="zone-row"><td colspan="4">Boulvard des entreprenneur village</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>10</td><td>unites</td><td>10</td></tr>
+
+      <!-- ===== Boulevard des entrepreneurs ===== -->
+      <tr class="zone-row"><td colspan="4">Boulvard des entreprenneur</td></tr>
+      <tr><td>Nombre de branchement 8'' X 1''  (1/2'')</td><td>13</td><td>unites</td><td>13</td></tr>
+
+      <!-- ===== Rue Vacomi BMPAD ===== -->
+      <tr class="zone-row"><td colspan="4">Rue vacomi BMPAD</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>6</td><td>unites</td><td>6</td></tr>
+
+      <!-- ===== Rue Major ===== -->
+      <tr class="zone-row"><td colspan="4">Rue Major</td></tr>
+      <tr><td>Nombre de branchement 8'' X 1''  (1/2'')</td><td>6</td><td>unites</td><td>6</td></tr>
+
+      <!-- ===== Impasse Kok ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse kok</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>11</td><td>unites</td><td>11</td></tr>
+
+      <!-- ===== Impasse Rikan ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse Rikan</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>15</td><td>unites</td><td>15</td></tr>
+
+      <!-- ===== Impasse Hugues ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse Hugues</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>18</td><td>unites</td><td>18</td></tr>
+
+      <!-- ===== Impasse Velly ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse Velly</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>30</td><td>unites</td><td>30</td></tr>
+
+      <!-- ===== B. Duval ===== -->
+      <tr class="zone-row"><td colspan="4">B. Duval</td></tr>
+      <tr><td>Nombre de branchement 8'' X 1''  (1/2'')</td><td>27+18+19</td><td>unites</td><td>4+4+3+10+4+5+9+7+11+7</td></tr>
+
+      <!-- ===== Vivy 9 ===== -->
+      <tr class="zone-row"><td colspan="4">Vivy 9</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>33</td><td>unites</td><td>33</td></tr>
+
+      <!-- ===== Rue Major Nouveau reseau 4'' ===== -->
+      <tr class="zone-row"><td colspan="4">Rue Major Nouveau reseau 4''</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2''  (1/2'')</td><td>39</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Rue B duval (Imp.vivy 52) ===== -->
+      <tr class="zone-row"><td colspan="4">Rue B duval (Imp.vivy 52)</td></tr>
+      <tr><td>Nombre de branchement 1'' X 3/4''</td><td>11</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Rue B duval (en face l'ecole ADV) ===== -->
+      <tr class="zone-row"><td colspan="4">Rue B duval (en face l'ecole ADV)</td></tr>
+      <tr><td>Nombre de branchement 1'' X 3/4''</td><td>9</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Rue B duval (Imp.vivy 42) ===== -->
+      <tr class="zone-row"><td colspan="4">Rue B duval (Imp.vivy 42)</td></tr>
+      <tr><td>Nombre de branchement 1'' X 3/4''</td><td>12</td><td>unites</td><td>0</td></tr>
+
+      <!-- ===== Impasse Rampi ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse Rampi</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>33</td><td>unites</td><td>21</td></tr>
+
+      <!-- ===== Vivy 5 ===== -->
+      <tr class="zone-row"><td colspan="4">Vivy 5</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>30</td><td>unites</td><td>19+11</td></tr>
+
+      <!-- ===== Vivy 6 ===== -->
+      <tr class="zone-row"><td colspan="4">Vivy 6</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>10</td><td>unites</td><td>4+5</td></tr>
+
+      <!-- ===== Village Arvigama ===== -->
+      <tr class="zone-row"><td colspan="4">Village Arvigama</td></tr>
+      <tr><td>Nombre de branchement 4'' X 1/2'' (1/2'')</td><td>59</td><td>unites</td><td>15+16+14+14</td></tr>
+
+      <!-- ===== Vivy 2 ===== -->
+      <tr class="zone-row"><td colspan="4">Vivy 2</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>21</td><td>unites</td><td>11+9+1</td></tr>
+
+      <!-- ===== Vivy 8 ===== -->
+      <tr class="zone-row"><td colspan="4">Vivy 8</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>7</td><td>unites</td><td>7</td></tr>
+
+      <!-- ===== Impasse Haspil ===== -->
+      <tr class="zone-row"><td colspan="4">Impasse Haspil</td></tr>
+      <tr><td>Nombre de branchement 2'' X 1/2'' (1/2'')</td><td>7</td><td>unites</td><td>7</td></tr>
+
+    </tbody>
+  </table>
+</div>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-superv_tableau_de_pose_des_branchements');
+    if (!container) return;
+    
+    /* =========================================================
+   TABLEAU DE POSE DES BRANCHEMENTS — MARCHÉ L
+   Couleur du texte : sauvegarde + restauration de la sélection
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  /* =========================================================
+     1. SAUVEGARDE PERMANENTE DE LA SÉLECTION
+     La sélection est mémorisée à chaque changement, ce qui
+     permet de l'appliquer même après avoir cliqué ailleurs.
+     ========================================================= */
+  let savedRange = null;
+
+  function saveSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (doc.contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  document.addEventListener('selectionchange', () => {
+    saveSelection();
+
+    // Surlignage de la cellule courante
+    doc.querySelectorAll('td.cell-selected').forEach(c => c.classList.remove('cell-selected'));
+    const cell = getCell();
+    if (cell && doc.contains(cell)) cell.classList.add('cell-selected');
+  });
+
+  // Sauvegarde aussi à chaque interaction clavier / souris
+  ['keyup', 'mouseup', 'input'].forEach(evt => {
+    doc.addEventListener(evt, saveSelection);
+  });
+
+  function restoreSelection() {
+    if (!savedRange) return false;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    return true;
+  }
+
+  /* =========================================================
+     2. HELPERS CELLULE
+     ========================================================= */
+  function getCell() {
+    let node = savedRange ? savedRange.startContainer : null;
+    if (!node) {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return null;
+      node = sel.getRangeAt(0).startContainer;
+    }
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    while (node && node !== doc) {
+      if (node.tagName === 'TD' || node.tagName === 'TH') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function getRow() {
+    const cell = getCell();
+    return cell ? cell.parentNode : null;
+  }
+
+  function getColIndex(cell) {
+    return Array.prototype.indexOf.call(cell.parentNode.children, cell);
+  }
+
+  /* =========================================================
+     3. GRAS / ITALIQUE / SOULIGNÉ
+     ========================================================= */
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      restoreSelection();
+      document.execCommand(btn.dataset.cmd, false, null);
+      saveSelection();
+    });
+  });
+
+  /* =========================================================
+     4. COULEUR DU TEXTE SÉLECTIONNÉ
+     — Sauvegarde la sélection AVANT d'ouvrir le sélecteur
+     — Restaure-la puis applique la couleur
+     ========================================================= */
+  const textColorInput = container.querySelector('#textColor');
+
+  if (textColorInput) {
+    // Empêche la perte de focus lors du clic sur l'input
+    textColorInput.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      saveSelection();     // sauvegarde AVANT le changement de focus
+    });
+
+    // À l'ouverture du sélecteur, on mémorise aussi
+    textColorInput.addEventListener('click', e => {
+      e.stopPropagation();
+      saveSelection();
+    });
+
+    // Changement de couleur : on restaure puis on applique
+    textColorInput.addEventListener('input', e => {
+      const color = e.target.value;
+
+      // 1) Restaure la sélection sauvegardée
+      const restored = restoreSelection();
+
+      // 2) Vérifie qu'on a bien une sélection non vide
+      const sel = window.getSelection();
+      if (!restored || !sel || sel.rangeCount === 0) return;
+
+      if (sel.isCollapsed) {
+        // Curseur seul : rien à colorer
+        return;
+      }
+
+      // 3) Applique la couleur au texte sélectionné
+      document.execCommand('styleWithCSS', false, true);
+      document.execCommand('foreColor', false, color);
+
+      // 4) Met à jour la sauvegarde
+      saveSelection();
+    });
+  }
+
+  /* =========================================================
+     5. COULEUR DE FOND : CELLULE / LIGNE
+     ========================================================= */
+  const cellColorInput = container.querySelector('#cellColor');
+  const rowColorInput  = container.querySelector('#rowColor');
+
+  container.querySelector('#btnCellBg')?.addEventListener('click', () => {
+    const cell = getCell();
+    if (!cell) return alert('Cliquez dans une cellule.');
+    cell.style.backgroundColor = cellColorInput.value;
+  });
+
+  container.querySelector('#btnRowBg')?.addEventListener('click', () => {
+    const row = getRow();
+    if (!row) return alert('Cliquez dans une cellule.');
+    Array.from(row.children).forEach(c => {
+      c.style.backgroundColor = rowColorInput.value;
+    });
+  });
+
+  container.querySelector('#btnClearBg')?.addEventListener('click', () => {
+    const cell = getCell();
+    if (!cell) return alert('Cliquez dans une cellule.');
+    cell.style.backgroundColor = '';
+  });
+
+  /* =========================================================
+     6. AJOUT / SUPPRESSION DE LIGNE
+     ========================================================= */
+  container.querySelector('#btnAddRow')?.addEventListener('click', () => {
+    const row = getRow();
+    if (!row) return alert('Cliquez dans une cellule.');
+    const cols = row.children.length;
+    const newRow = document.createElement('tr');
+    for (let i = 0; i < cols; i++) {
+      const td = document.createElement('td');
+      td.innerHTML = '&nbsp;';
+      newRow.appendChild(td);
+    }
+    row.parentNode.insertBefore(newRow, row.nextSibling);
+  });
+
+  container.querySelector('#btnDelRow')?.addEventListener('click', () => {
+    const row = getRow();
+    if (!row) return alert('Cliquez dans une cellule.');
+    if (row.parentNode.tagName !== 'TBODY') return;
+    const rows = row.parentNode.querySelectorAll('tr');
+    if (rows.length <= 1) return alert('Impossible de supprimer la dernière ligne.');
+    row.remove();
+  });
+
+  /* =========================================================
+     7. AJOUT / SUPPRESSION DE COLONNE
+     ========================================================= */
+  container.querySelector('#btnAddCol')?.addEventListener('click', () => {
+    const cell = getCell();
+    const table = cell ? cell.closest('table') : null;
+    if (!cell || !table) return alert('Cliquez dans une cellule.');
+
+    const idx = getColIndex(cell);
+
+    table.querySelectorAll('tr').forEach(tr => {
+      if (tr.children.length === 1 && tr.children[0].colSpan > 1) return;
+      const td = document.createElement('td');
+      td.innerHTML = '&nbsp;';
+      const ref = tr.children[idx + 1];
+      tr.insertBefore(td, ref || null);
+    });
+  });
+
+  container.querySelector('#btnDelCol')?.addEventListener('click', () => {
+    const cell = getCell();
+    const table = cell ? cell.closest('table') : null;
+    if (!cell || !table) return alert('Cliquez dans une cellule.');
+    const idx = getColIndex(cell);
+
+    table.querySelectorAll('tr').forEach(tr => {
+      if (tr.children.length === 1 && tr.children[0].colSpan > 1) return;
+      if (tr.children[idx]) tr.children[idx].remove();
+    });
+  });
+
+  /* =========================================================
+     8. IMPRESSION
+     ========================================================= */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      if (btn.dataset.act === 'print') window.print();
+    });
+  });
+
+  /* =========================================================
+     9. RACCOURCIS CLAVIER
+     ========================================================= */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+  });
+
+  /* =========================================================
+     10. COLLAGE EN TEXTE BRUT
+     ========================================================= */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-superv_tableau_de_pose_des_branchements:', err);
+  }
+})();
+
+</script>

@@ -1,0 +1,726 @@
+{% extends 'base.html' %}
+{% load static %}
+
+<!--
+  Module de versement documentaire.
+  Cette page permet à un utilisateur de déposer un document de trois manières :
+  1) depuis un fichier local, 2) depuis une capture de scan, 3) via un modèle officiel.
+  Elle est le point d'entrée principal de publication dans les archives du bureau.
+-->
+{% block title %}Verser un document - OREPA-Archives{% endblock %}
+{% block breadcrumb %}Versement documentaire{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-5xl mx-auto">
+
+    <!-- Header Section -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h2 class="text-2xl font-serif-title font-bold text-slate-900 dark:text-white">Module de Versement Documentaire</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Choisissez votre mode de versement : Fichier local, numérisation multi-pages par caméra ou rédaction par modèle officiel.
+            </p>
+        </div>
+        <div>
+            <a href="{% url 'archives_list' %}" class="bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-semibold text-xs px-4 py-2.5 rounded-xl transition-all">
+                ← Retour aux archives
+            </a>
+        </div>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% if messages %}
+    <div class="space-y-2">
+        {% for message in messages %}
+        <div class="p-4 rounded-xl text-xs font-semibold shadow-sm {% if message.tags == 'success' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- NAV TABS DES MODES DE VERSEMENT -->
+    <div class="flex p-1.5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm gap-2">
+        <button type="button" id="tabBtnLocal" onclick="switchVerserTab('local')" class="orepa-primary-action flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            <span>1. Import Fichier Local (PC / Téléphone)</span>
+        </button>
+        
+        <button type="button" id="tabBtnScan" onclick="switchVerserTab('scan')" class="flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/></svg>
+            <span>2. Numérisation Multi-Pages (Scan)</span>
+        </button>
+
+        <button type="button" id="tabBtnModele" onclick="switchVerserTab('modele')" class="flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 01-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            <span>3. Rédaction par Modèle Officiel</span>
+        </button>
+    </div>
+
+    <!-- TAB 1 : VERSEMENT PAR FICHIER LOCAL -->
+    <div id="tabContentLocal" class="bg-white dark:bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+        <form method="POST" action="{% url 'verser' %}" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            <input type="hidden" name="mode_verser" value="LOCAL">
+
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Titre du document <span class="text-red-500">*</span></label>
+                <input type="text" name="titre" required placeholder="ex. Procès-Verbal de Réunion Mensuelle..." class="w-full px-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all font-semibold">
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Sélectionner le fichier (PDF, Image, DOCX) <span class="text-red-500">*</span></label>
+                <input type="file" name="fichier" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-900 hover:file:bg-blue-100 cursor-pointer border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-900">
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Délai de visibilité</label>
+                <select name="delai_visibilite" class="w-full px-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white">
+                    <option value="IMMEDIAT">Immédiat</option>
+                    <option value="24H">Après 24 heures</option>
+                    <option value="7JOURS">Après 7 jours</option>
+                </select>
+            </div>
+
+            <div class="space-y-3 p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-bold text-slate-800 dark:text-slate-200">Diffuser aux autres bureaux autorisés :</label>
+                    <button type="button" onclick="toggleAllBureaux('localBureauxGrid')" class="text-xs text-blue-900 font-bold hover:underline">
+                        Tout cocher / Tout décocher
+                    </button>
+                </div>
+                <div id="localBureauxGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2">
+                    {% for b in bureaux %}
+                    <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                        <input type="checkbox" name="bureaux_autorises" value="{{ b.id }}" checked class="bureau-chk rounded border-slate-300">
+                        <span>{{ b.code }} - {{ b.nom }}</span>
+                    </label>
+                    {% empty %}
+                    <p class="text-xs text-slate-400">Aucun autre bureau externe cible.</p>
+                    {% endfor %}
+                </div>
+                {% if is_ccs_coordinator %}
+                <fieldset class="rounded-xl border border-cyan-200 bg-cyan-50/70 p-4 dark:border-cyan-900 dark:bg-cyan-950/30">
+                    <legend class="px-1 text-xs font-bold text-cyan-950 dark:text-cyan-100">Visibilité dans la Cellule de Supervision (CCS)</legend>
+                    <p class="mb-3 text-xs text-slate-700 dark:text-slate-300">Ce choix est propre à chaque document. Par défaut, il est visible par la CCS. Les bureaux externes autorisés gardent leur accès, quel que soit votre choix pour les collègues de la cellule.</p>
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <label class="flex cursor-pointer items-start gap-2 rounded-lg border border-cyan-200 bg-white p-3 text-xs dark:border-cyan-900 dark:bg-slate-800"><input type="radio" name="visibilite_meme_bureau" value="OUI" checked class="mt-0.5 text-cyan-700 focus:ring-cyan-600"><span><strong class="block">Visible par la CCS</strong><span class="text-slate-600 dark:text-slate-300">Les membres de votre cellule peuvent le consulter.</span></span></label>
+                        <label class="flex cursor-pointer items-start gap-2 rounded-lg border border-cyan-200 bg-white p-3 text-xs dark:border-cyan-900 dark:bg-slate-800"><input type="radio" name="visibilite_meme_bureau" value="NON" class="mt-0.5 text-cyan-700 focus:ring-cyan-600"><span><strong class="block">Confidentiel dans la CCS</strong><span class="text-slate-600 dark:text-slate-300">Seul le coordonnateur le voit dans la CCS; les bureaux externes autorisés y ont toujours accès.</span></span></label>
+                    </div>
+                </fieldset>
+                {% endif %}
+            </div>
+
+            {% include "archives/_signature_recipient_fields.html" %}
+            <button type="submit" class="orepa-primary-action w-full font-bold text-xs py-3.5 rounded-xl shadow-md transition-all cursor-pointer">
+                Valider et verser le document
+            </button>
+        </form>
+    </div>
+
+    <!-- TAB 2 : SCAN DIRECT CAMÉRA MULTI-PAGES (1 À N PAGES) -->
+    <div id="tabContentScan" class="hidden bg-white dark:bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+        <form method="POST" action="{% url 'verser' %}" class="space-y-6" onsubmit="captureScanBeforeSubmit(event)">
+            {% csrf_token %}
+            <input type="hidden" name="mode_verser" value="SCAN">
+            <input type="hidden" name="scan_pages_b64_json" id="scan_pages_b64_json">
+            <input type="hidden" name="scan_b64" id="scan_b64">
+
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Titre du document numérisé <span class="text-red-500">*</span></label>
+                <input type="text" name="titre" id="scanTitreInput" required placeholder="ex. Scan Numérisé Multi-Pages - Dossier 01" class="w-full px-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all font-semibold">
+            </div>
+
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Numériseur de documents</label>
+                    <button type="button" onclick="switchCameraMode()" class="text-xs text-blue-900 font-semibold hover:underline flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <span>Changer Caméra Avant / Arrière</span>
+                    </button>
+                </div>
+
+                <div class="relative bg-slate-900 rounded-2xl overflow-hidden aspect-video flex items-center justify-center border border-slate-700">
+                    <video id="webcamVideo" autoplay playsinline class="w-full h-full object-cover"></video>
+                    <canvas id="scanCanvas" class="hidden"></canvas>
+                    
+                    <div id="camPlaceholder" class="text-center p-6 text-slate-400">
+                        <svg class="w-12 h-12 mx-auto mb-2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <p class="text-xs font-bold text-slate-300">Caméra inactive</p>
+                    <button type="button" onclick="startWebcam()" class="orepa-primary-action mt-3 font-bold text-xs px-4 py-2 rounded-xl cursor-pointer">Démarrer la caméra</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="takeSnapshotPage()" class="orepa-primary-action flex-1 font-bold text-xs py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Page</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GRILLE DE PAGES NUMÉRISÉES -->
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Délai de visibilité</label>
+                <select name="delai_visibilite" class="w-full px-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white">
+                    <option value="IMMEDIAT">Immédiat</option>
+                    <option value="24H">Après 24 heures</option>
+                    <option value="7JOURS">Après 7 jours</option>
+                </select>
+            </div>
+
+            <div id="scannedPagesContainer" class="space-y-3 p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span>Pages numérisées dans le document PDF :</span>
+                        <span id="pageCountBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-300">0 page(s)</span>
+                    </h4>
+                </div>
+
+                <div id="scannedThumbnailsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-2">
+                    <p class="text-xs text-slate-400 col-span-full py-4 text-center">Aucune page capturée. Cliquez sur "Capturer et ajouter cette page" pour commencer.</p>
+                </div>
+            </div>
+
+            <div class="space-y-3 p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-bold text-slate-800 dark:text-slate-200">Diffuser aux autres bureaux autorisés :</label>
+                    <button type="button" onclick="toggleAllBureaux('scanBureauxGrid')" class="text-xs text-blue-900 font-bold hover:underline">
+                        Tout cocher / Tout décocher
+                    </button>
+                </div>
+                <div id="scanBureauxGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2">
+                    {% for b in bureaux %}
+                    <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                        <input type="checkbox" name="bureaux_autorises" value="{{ b.id }}" checked class="bureau-chk rounded border-slate-300">
+                        <span>{{ b.code }} - {{ b.nom }}</span>
+                    </label>
+                    {% empty %}
+                    <p class="text-xs text-slate-400">Aucun autre bureau externe cible.</p>
+                    {% endfor %}
+                </div>
+                {% if is_ccs_coordinator %}
+                <fieldset class="rounded-xl border border-cyan-200 bg-cyan-50/70 p-4 dark:border-cyan-900 dark:bg-cyan-950/30">
+                    <legend class="px-1 text-xs font-bold text-cyan-950 dark:text-cyan-100">Visibilité dans la Cellule de Supervision (CCS)</legend>
+                    <p class="mb-3 text-xs text-slate-700 dark:text-slate-300">Ce choix est propre à chaque document. Par défaut, il est visible par la CCS. Les bureaux externes autorisés gardent leur accès, quel que soit votre choix pour les collègues de la cellule.</p>
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <label class="flex cursor-pointer items-start gap-2 rounded-lg border border-cyan-200 bg-white p-3 text-xs dark:border-cyan-900 dark:bg-slate-800"><input type="radio" name="visibilite_meme_bureau" value="OUI" checked class="mt-0.5 text-cyan-700 focus:ring-cyan-600"><span><strong class="block">Visible par la CCS</strong><span class="text-slate-600 dark:text-slate-300">Les membres de votre cellule peuvent le consulter.</span></span></label>
+                        <label class="flex cursor-pointer items-start gap-2 rounded-lg border border-cyan-200 bg-white p-3 text-xs dark:border-cyan-900 dark:bg-slate-800"><input type="radio" name="visibilite_meme_bureau" value="NON" class="mt-0.5 text-cyan-700 focus:ring-cyan-600"><span><strong class="block">Confidentiel dans la CCS</strong><span class="text-slate-600 dark:text-slate-300">Seul le coordonnateur le voit dans la CCS; les bureaux externes autorisés y ont toujours accès.</span></span></label>
+                    </div>
+                </fieldset>
+                {% endif %}
+            </div>
+
+            {% include "archives/_signature_recipient_fields.html" %}
+            <button type="submit" class="orepa-primary-action w-full font-bold text-xs py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Verser le PDF Multi-Pages</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- TAB 3 : RÉDACTION PAR MODÈLE INTÉGRÉ -->
+    <div id="tabContentModele" class="hidden bg-white dark:bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+        <form method="POST" action="{% url 'verser' %}" enctype="multipart/form-data" id="formVerserModele" class="space-y-6" novalidate onsubmit="return captureModeleContentAndCanvas(event)">
+            {% csrf_token %}
+            <input type="hidden" name="mode_verser" value="MODELE">
+            <input type="hidden" name="modele_slug" id="verserModeleSlug">
+            <input type="hidden" name="model_image_b64" id="verserModelImageB64">
+            <input type="hidden" name="model_pages_b64_json" id="verserModelPagesB64Json">
+            <input type="hidden" name="contenu_texte" id="modeleContenu">
+
+            <!-- ÉTAPE 1 : CHOIX DU BUREAU ET DU MODÈLE OFFICIEL -->
+            <div class="bg-slate-50 dark:bg-slate-900/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-blue-900 text-white flex items-center justify-center text-xs font-bold">1</span>
+                    <span>Sélectionner le Bureau et le Modèle de document officiel :</span>
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Bureau d'attache du modèle <span class="text-red-500">*</span></label>
+                        <select id="selectBureauVerser" onchange="onBureauVerserChange()" class="w-full px-4 py-2.5 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 text-slate-900 dark:text-white font-bold">
+                            {% if not user.is_superuser and not user.is_admin_archives and user_bureau %}
+                                <option value="{{ user_bureau.code }}" selected>{{ user_bureau.nom }} (Modèles affectés)</option>
+                            {% else %}
+                                <option value="ASSIST_ADM">Assistante Administrative (12 modèles)</option>
+                                <option value="CELL_ENV_SOC">Cellule Environnementale et Sociale - CES (5 modèles)</option>
+                                <option value="SVC_COMPTA">Service de Comptabilité (9 modèles)</option>
+                                <option value="CELL_SUPERV">Cellule de Supervision (6 modèles)</option>
+                            {% endif %}
+                        </select>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Modèle officiel interactif <span class="text-red-500">*</span></label>
+                        <select id="selectModeleVerser" onchange="onModeleVerserSelect()" class="w-full px-4 py-2.5 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 text-slate-900 dark:text-white font-bold">
+                            <!-- Rempli dynamiquement par JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5 pt-2">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Titre du document versé <span class="text-red-500">*</span></label>
+                    <input type="text" name="titre" id="modeleTitre" required placeholder="Titre du document..." class="w-full px-4 py-2.5 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 text-slate-900 dark:text-white font-bold">
+                </div>
+                <div class="space-y-2 pt-2">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Délai de visibilité</label>
+                    <select name="delai_visibilite" class="w-full px-4 py-2.5 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white">
+                        <option value="IMMEDIAT">Immédiat</option>
+                        <option value="24H">Après 24 heures</option>
+                        <option value="7JOURS">Après 7 jours</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- ÉTAPE 2 : ZONE D'ÉDITION INTERACTIVE LE MODÈLE -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-blue-900 text-white flex items-center justify-center text-xs font-bold">2</span>
+                        <span>Éditeur interactif du modèle officiel:</span>
+                    </h3>
+                    <span class="text-[11px] text-slate-400">Remplissez les champs directement sur le canevas</span>
+                </div>
+
+                <!-- CONTENEUR DU MODÈLE ACTIF AJUSTÉ FEUILLE A4 -->
+                <div id="active-model-display-area" class="min-h-[400px] max-w-[297mm] w-full mx-auto border border-slate-200 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-950 p-2 sm:p-6 overflow-x-auto shadow-xl">
+                    {% include "modeles/all_modeles.html" %}
+                </div>
+            </div>
+
+            <!-- SELECTION DES BUREAUX DESTINATAIRES -->
+            <div class="space-y-3 p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-bold text-slate-800 dark:text-slate-200">Diffuser aux autres bureaux autorisés :</label>
+                    <button type="button" onclick="toggleAllBureaux('modeleBureauxGrid')" class="text-xs text-blue-900 font-bold hover:underline">
+                        Tout cocher / Tout décocher
+                    </button>
+                </div>
+                <div id="modeleBureauxGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2">
+                    {% for b in bureaux %}
+                    <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                        <input type="checkbox" name="bureaux_autorises" value="{{ b.id }}" checked class="bureau-chk rounded border-slate-300">
+                        <span>{{ b.code }} - {{ b.nom }}</span>
+                    </label>
+                    {% empty %}
+                    <p class="text-xs text-slate-400">Aucun autre bureau externe cible.</p>
+                    {% endfor %}
+                </div>
+                {% if is_ccs_coordinator %}
+                <fieldset class="rounded-xl border border-cyan-200 bg-cyan-50/70 p-4 dark:border-cyan-900 dark:bg-cyan-950/30">
+                    <legend class="px-1 text-xs font-bold text-cyan-950 dark:text-cyan-100">Visibilité dans la Cellule de Supervision (CCS)</legend>
+                    <p class="mb-3 text-xs text-slate-700 dark:text-slate-300">Ce choix est propre à chaque document. Par défaut, il est visible par la CCS. Les bureaux externes autorisés gardent leur accès, quel que soit votre choix pour les collègues de la cellule.</p>
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <label class="flex cursor-pointer items-start gap-2 rounded-lg border border-cyan-200 bg-white p-3 text-xs dark:border-cyan-900 dark:bg-slate-800"><input type="radio" name="visibilite_meme_bureau" value="OUI" checked class="mt-0.5 text-cyan-700 focus:ring-cyan-600"><span><strong class="block">Visible par la CCS</strong><span class="text-slate-600 dark:text-slate-300">Les membres de votre cellule peuvent le consulter.</span></span></label>
+                        <label class="flex cursor-pointer items-start gap-2 rounded-lg border border-cyan-200 bg-white p-3 text-xs dark:border-cyan-900 dark:bg-slate-800"><input type="radio" name="visibilite_meme_bureau" value="NON" class="mt-0.5 text-cyan-700 focus:ring-cyan-600"><span><strong class="block">Confidentiel dans la CCS</strong><span class="text-slate-600 dark:text-slate-300">Seul le coordonnateur le voit dans la CCS; les bureaux externes autorisés y ont toujours accès.</span></span></label>
+                    </div>
+                </fieldset>
+                {% endif %}
+            </div>
+
+            {% include "archives/_signature_recipient_fields.html" %}
+            <button type="submit" form="formVerserModele" class="orepa-primary-action w-full font-bold text-xs py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Verser aux archives</span>
+            </button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/model-editor-bridge.js' %}?v=1"></script>
+<script>
+document.querySelectorAll('.signature-bureau-select').forEach(select => {
+    const agentSelect = select.closest('fieldset').querySelector('.signature-agent-select');
+    const updateAgents = () => {
+        agentSelect.disabled = !select.value;
+        agentSelect.value = '';
+        [...agentSelect.options].forEach(option => {
+            option.hidden = Boolean(option.dataset.bureau && option.dataset.bureau !== select.value);
+        });
+    };
+    select.addEventListener('change', updateAgents);
+    updateAgents();
+});
+</script>
+<script>
+    let scannedPages = [];
+    let userBureauCode = "{% if user_bureau %}{{ user_bureau.code }}{% else %}ASSIST_ADM{% endif %}";
+    let isSuperUser = {% if user.is_superuser or user.is_admin_archives %}true{% else %}false{% endif %};
+
+    function toggleAllBureaux(gridId) {
+        const container = document.getElementById(gridId);
+        if (!container) return;
+        const checkboxes = container.querySelectorAll('.bureau-chk');
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        checkboxes.forEach(cb => cb.checked = !allChecked);
+    }
+
+    function switchVerserTab(tabName) {
+        document.getElementById('tabContentLocal').classList.add('hidden');
+        document.getElementById('tabContentScan').classList.add('hidden');
+        document.getElementById('tabContentModele').classList.add('hidden');
+
+        const btnLocal = document.getElementById('tabBtnLocal');
+        const btnScan = document.getElementById('tabBtnScan');
+        const btnModele = document.getElementById('tabBtnModele');
+
+        [btnLocal, btnScan, btnModele].forEach(btn => {
+            btn.className = "verser-mode-tab flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200";
+        });
+
+        if (tabName === 'local') {
+            document.getElementById('tabContentLocal').classList.remove('hidden');
+            btnLocal.className = "verser-mode-tab orepa-primary-action flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md";
+        } else if (tabName === 'scan') {
+            document.getElementById('tabContentScan').classList.remove('hidden');
+            btnScan.className = "verser-mode-tab orepa-primary-action flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md";
+            startWebcam();
+        } else if (tabName === 'modele') {
+            document.getElementById('tabContentModele').classList.remove('hidden');
+            btnModele.className = "verser-mode-tab orepa-primary-action flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md";
+            onBureauVerserChange();
+        }
+    }
+
+    async function getModeleCatalog() {
+        const manifestElement = document.getElementById('orepa-model-manifest');
+        if (manifestElement) {
+            const catalog = JSON.parse(manifestElement.textContent);
+            if (!Array.isArray(catalog)) {
+                throw new Error('Le catalogue des modèles doit être une liste.');
+            }
+            return catalog;
+        }
+        const allHolders = document.querySelectorAll('#orepa-all-models-container .model-holder-item');
+        return Array.from(allHolders).map(holder => ({
+            slug: holder.getAttribute('data-slug'),
+            bureau_db_code: holder.getAttribute('data-bureau-code'),
+            title: holder.getAttribute('data-title')
+        })).filter(item => item.slug && item.bureau_db_code);
+    }
+
+    async function onBureauVerserChange() {
+        const selectBureau = document.getElementById('selectBureauVerser');
+        const selectedBureau = selectBureau ? selectBureau.value : userBureauCode;
+        const selectModele = document.getElementById('selectModeleVerser');
+        if (!selectModele) return;
+        selectModele.innerHTML = '';
+
+        const catalog = await getModeleCatalog();
+
+        catalog.forEach(item => {
+            const bCode = item.bureau_db_code;
+            const slug = item.slug;
+            const title = item.title || slug;
+
+            if (isSuperUser || bCode === selectedBureau) {
+                const opt = document.createElement('option');
+                opt.value = slug;
+                opt.textContent = title;
+                selectModele.appendChild(opt);
+            }
+        });
+
+        if (selectModele.options.length > 0) {
+            selectModele.selectedIndex = 0;
+            onModeleVerserSelect();
+        } else {
+            selectModele.innerHTML = '<option value="">Aucun modèle disponible pour ce bureau</option>';
+        }
+    }
+
+    const activeModelOriginalStyles = new WeakMap();
+
+    function fitActiveModelToFrame() {
+        const holders = document.querySelectorAll('#orepa-all-models-container .model-holder-item:not(.hidden)');
+        holders.forEach(holder => {
+            const target = holder.querySelector('#doc, .document, .a4-sheet, .sheet, .page, #printableArea, .printable-area') || holder.firstElementChild;
+            if (!target) return;
+
+            if (!activeModelOriginalStyles.has(target)) {
+                activeModelOriginalStyles.set(target, {
+                    width: target.style.width,
+                    maxWidth: target.style.maxWidth,
+                    height: target.style.height,
+                    minHeight: target.style.minHeight,
+                    transform: target.style.transform,
+                    transformOrigin: target.style.transformOrigin,
+                    marginLeft: target.style.marginLeft,
+                    marginRight: target.style.marginRight,
+                });
+            }
+            const original = activeModelOriginalStyles.get(target);
+            target.style.width = original.width;
+            target.style.maxWidth = original.maxWidth;
+            target.style.height = original.height;
+            target.style.minHeight = original.minHeight;
+            target.style.transform = original.transform;
+            target.style.transformOrigin = original.transformOrigin;
+            target.style.marginLeft = original.marginLeft;
+            target.style.marginRight = original.marginRight;
+
+            if (window.matchMedia('(max-width: 900px)').matches) {
+                holder.style.minHeight = '';
+                return;
+            }
+
+            const frameWidth = Math.max(holder.clientWidth || 0, 1);
+            const naturalWidth = Math.max(target.scrollWidth || target.getBoundingClientRect().width || 0, 1);
+            const naturalHeight = Math.max(target.scrollHeight || target.getBoundingClientRect().height || 0, 1);
+            const scale = naturalWidth > frameWidth ? Math.min(1, frameWidth / naturalWidth) : 1;
+
+            target.style.transform = `scale(${scale})`;
+            target.style.transformOrigin = 'top center';
+            target.style.width = `${naturalWidth}px`;
+            target.style.maxWidth = 'none';
+            target.style.height = `${naturalHeight * scale}px`;
+            target.style.minHeight = `${naturalHeight * scale}px`;
+            target.style.marginLeft = `${Math.max(0, (frameWidth - naturalWidth * scale) / 2)}px`;
+            target.style.marginRight = '0';
+            holder.style.minHeight = `${naturalHeight * scale + 24}px`;
+        });
+    }
+
+    function onModeleVerserSelect() {
+        const selectModele = document.getElementById('selectModeleVerser');
+        const selectedSlug = selectModele ? selectModele.value : '';
+        const allHolders = document.querySelectorAll('#orepa-all-models-container .model-holder-item');
+
+        allHolders.forEach(holder => {
+            const shouldShow = holder.getAttribute('data-slug') === selectedSlug;
+            holder.classList.toggle('hidden', !shouldShow);
+            if (shouldShow) {
+                const titleAttr = holder.getAttribute('data-title');
+                const titreInput = document.getElementById('modeleTitre');
+                if (titreInput) titreInput.value = titleAttr;
+            }
+        });
+
+        requestAnimationFrame(fitActiveModelToFrame);
+    }
+
+    let isCapturingVerserCanvas = false;
+
+    async function captureModeleContentAndCanvas(e) {
+        if (isCapturingVerserCanvas) return false;
+        e.preventDefault();
+        isCapturingVerserCanvas = true;
+        try {
+
+        const selectModele = document.getElementById('selectModeleVerser');
+        const selectedSlug = selectModele ? selectModele.value : '';
+        const slugInput = document.getElementById('verserModeleSlug');
+        if (slugInput && selectedSlug) slugInput.value = selectedSlug;
+        
+        let activeHolder = null;
+        if (selectedSlug) {
+            activeHolder = document.getElementById('model-holder-' + selectedSlug);
+        }
+        if (!activeHolder) {
+            activeHolder = document.querySelector('#orepa-all-models-container .model-holder-item:not(.hidden)');
+        }
+
+        if (activeHolder) {
+            activeHolder.querySelectorAll('input, select, textarea').forEach(el => {
+                if (el.tagName === 'INPUT') {
+                    if (el.type === 'checkbox' || el.type === 'radio') {
+                        if (el.checked) el.setAttribute('checked', 'checked');
+                        else el.removeAttribute('checked');
+                    } else {
+                        el.setAttribute('value', el.value);
+                    }
+                } else if (el.tagName === 'TEXTAREA') {
+                    el.textContent = el.value;
+                } else if (el.tagName === 'SELECT') {
+                    Array.from(el.options).forEach(opt => {
+                        if (opt.selected) opt.setAttribute('selected', 'selected');
+                        else opt.removeAttribute('selected');
+                    });
+                }
+            });
+
+            const titleAttr = activeHolder.getAttribute('data-title');
+            const titreInput = document.getElementById('modeleTitre');
+            if (titreInput && (!titreInput.value || titreInput.value.trim() === '')) {
+                titreInput.value = titleAttr;
+            }
+            
+            const docSheet = activeHolder.querySelector('#doc') ||
+                          activeHolder.querySelector('.document') ||
+                          activeHolder;
+            const pageSelectors = ['.sheet', '.print-sheet', '.a4-sheet', '.page'];
+            let captureTargets = [];
+            for (const selector of pageSelectors) {
+                captureTargets = Array.from(activeHolder.querySelectorAll(selector));
+                if (captureTargets.length) break;
+            }
+            if (!captureTargets.length) captureTargets = [docSheet];
+            const contenuTextarea = document.getElementById('modeleContenu');
+            if (docSheet && contenuTextarea) {
+                const snapshotSheet = docSheet.cloneNode(true);
+                if (window.orepaCleanSignatureSnapshot) {
+                    window.orepaCleanSignatureSnapshot(snapshotSheet);
+                }
+                contenuTextarea.value = snapshotSheet.innerHTML;
+            }
+
+            const capturedPages = [];
+            if (typeof html2canvas !== 'undefined' && captureTargets.length) {
+                try {
+                    await document.fonts.ready;
+                    for (const pageSheet of captureTargets) {
+                        const restoreSignatureOutput = window.orepaPrepareSignatureOutput
+                            ? window.orepaPrepareSignatureOutput(pageSheet)
+                            : function () {};
+                        try {
+                            const canvas = await html2canvas(pageSheet, {
+                                scale: 2,
+                                useCORS: true,
+                                logging: false,
+                                backgroundColor: '#ffffff'
+                            });
+                            capturedPages.push(canvas.toDataURL('image/png'));
+                        } finally {
+                            restoreSignatureOutput();
+                        }
+                    }
+                } catch(err) {
+                    console.warn("Canvas capture warning in verser:", err);
+                }
+            }
+
+            if (!capturedPages.length || capturedPages.length !== captureTargets.length) {
+                alert("Le modèle n'a pas pu être capturé correctement. Vérifiez-le puis réessayez.");
+                console.warn('Versement avec capture image indisponible; le serveur utilisera le snapshot HTML.');
+            }
+
+            const pagesInput = document.getElementById('verserModelPagesB64Json');
+            if (pagesInput) pagesInput.value = JSON.stringify(capturedPages);
+            const imgInput = document.getElementById('verserModelImageB64');
+            if (imgInput) imgInput.value = capturedPages.length === 1 ? capturedPages[0] : '';
+        }
+
+        const form = document.getElementById('formVerserModele');
+        if (!form) throw new Error('Formulaire de versement introuvable.');
+        HTMLFormElement.prototype.submit.call(form);
+        return false;
+        } catch (error) {
+            console.error('Erreur lors de la préparation du versement :', error);
+            alert('Le versement n’a pas pu être préparé. Vérifiez le modèle puis réessayez.');
+            return false;
+        } finally {
+            isCapturingVerserCanvas = false;
+        }
+    }
+
+    window.addEventListener('resize', fitActiveModelToFrame);
+
+    // WEBCAM & SCANNER MULTI-PAGES
+    let webcamStream = null;
+    let currentFacingMode = "user";
+
+    async function startWebcam() {
+        const video = document.getElementById('webcamVideo');
+        const placeholder = document.getElementById('camPlaceholder');
+
+        try {
+            if (webcamStream) {
+                webcamStream.getTracks().forEach(t => t.stop());
+            }
+            webcamStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: currentFacingMode }
+            });
+            video.srcObject = webcamStream;
+            placeholder.classList.add('hidden');
+        } catch (err) {
+            alert("Impossible d'accéder à la vidéo / caméra: " + err.message);
+        }
+    }
+
+    function switchCameraMode() {
+        currentFacingMode = (currentFacingMode === "user") ? "environment" : "user";
+        startWebcam();
+    }
+
+    function takeSnapshotPage() {
+        const video = document.getElementById('webcamVideo');
+        const canvas = document.getElementById('scanCanvas');
+        if (!webcamStream) return;
+
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        scannedPages.push(dataUrl);
+        renderScannedThumbnails();
+    }
+
+    function renderScannedThumbnails() {
+        const grid = document.getElementById('scannedThumbnailsGrid');
+        const badge = document.getElementById('pageCountBadge');
+        grid.innerHTML = '';
+        badge.textContent = `${scannedPages.length} page(s)`;
+
+        if (scannedPages.length === 0) {
+            grid.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-4 text-center">Aucune page capturée. Cliquez sur "Capturer et ajouter cette page" pour commencer.</p>';
+            return;
+        }
+
+        scannedPages.forEach((dataUrl, idx) => {
+            const card = document.createElement('div');
+            card.className = "relative group bg-white dark:bg-slate-800 p-2 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm text-center space-y-1.5";
+
+            card.innerHTML = `
+                <div class="relative overflow-hidden rounded-lg border border-slate-200 bg-slate-900 aspect-[3/4]">
+                    <img src="${dataUrl}" class="w-full h-full object-cover" alt="Page ${idx+1}">
+                    <span class="absolute top-1 left-1 bg-blue-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                        Page ${idx+1}
+                    </span>
+                </div>
+                <div class="flex items-center justify-center gap-1">
+                    <button type="button" onclick="movePage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1 text-slate-600 hover:text-blue-900 disabled:opacity-30" title="Monter">▲</button>
+                    <button type="button" onclick="movePage(${idx}, 1)" ${idx === scannedPages.length - 1 ? 'disabled' : ''} class="p-1 text-slate-600 hover:text-blue-900 disabled:opacity-30" title="Descendre">▼</button>
+                    <button type="button" onclick="deletePage(${idx})" class="p-1 text-red-500 hover:text-red-700 font-bold" title="Supprimer">🗑️</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function movePage(index, dir) {
+        const target = index + dir;
+        if (target < 0 || target >= scannedPages.length) return;
+        const temp = scannedPages[index];
+        scannedPages[index] = scannedPages[target];
+        scannedPages[target] = temp;
+        renderScannedThumbnails();
+    }
+
+    function deletePage(index) {
+        scannedPages.splice(index, 1);
+        renderScannedThumbnails();
+    }
+
+    function captureScanBeforeSubmit(e) {
+        if (scannedPages.length === 0) {
+            e.preventDefault();
+            alert("Veuillez capturer au moins une page avec le bouton 'Capturer et ajouter cette page (+ Page)' avant de valider la numérisation multi-pages.");
+            return false;
+        }
+        document.getElementById('scan_pages_b64_json').value = JSON.stringify(scannedPages);
+        document.getElementById('scan_b64').value = scannedPages[0];
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        onBureauVerserChange();
+    });
+</script>
+{% endblock %}
+{% block extra_head %}{% endblock %}

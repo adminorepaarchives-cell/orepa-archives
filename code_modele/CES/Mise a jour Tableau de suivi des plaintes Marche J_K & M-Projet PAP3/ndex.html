@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi de Plaintes - Projet PAP3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <!-- MODULE DE SAISIE (Masqué à l'impression) -->
+        <div class="no-print admin-panel">
+            <h1>Saisie Et Configuration du Tableau</h1>
+
+            <!-- Section 1: Définition des Couleurs & Codes -->
+            <div class="card">
+                <h2>1. Définir un Code Couleur</h2>
+                <form id="legend-form" class="inline-form">
+                    <div class="form-group">
+                        <label for="color-picker">Couleur :</label>
+                        <input type="color" id="color-picker" value="#ffeb3b" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="color-code">Code / Sigle :</label>
+                        <input type="text" id="color-code" placeholder="Ex: C1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="color-label">Signification du code :</label>
+                        <input type="text" id="color-label" placeholder="Ex: Urgence / Interruption de service" required>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">+ Ajouter le Code</button>
+                </form>
+            </div>
+
+            <!-- Section 2: Formulaire d'Ajout de Plainte -->
+            <div class="card">
+                <h2>2. Enregistrer une Plainte</h2>
+                <form id="complaint-form" class="grid-form">
+                    <div class="form-group">
+                        <label for="chantier">Chantier / Marché :</label>
+                        <input type="text" id="chantier" placeholder="Ex: Puits-Blain 24, Marche K" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description des plaintes reçues :</label>
+                        <textarea id="description" rows="2" placeholder="Détails de la plainte..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-recu">Date de la plainte :</label>
+                        <input type="date" id="date-recu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emetteur">Référence de Terrain (Nom et Tél) :</label>
+                        <input type="text" id="emetteur" placeholder="Ex: LOUIS Delva - 3700-0000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="statut">Statut :</label>
+                        <select id="statut" required>
+                            <option value="Traitée">Traitée</option>
+                            <option value="En cours">En cours</option>
+                            <option value="Pendant">Pendant</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-traite">Plainte complètement traitée en date du :</label>
+                        <input type="date" id="date-traite">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="remarque">Remarque importante :</label>
+                        <input type="text" id="remarque" placeholder="Remarques éventuelles...">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="row-color">Sélectionner le Code Couleur :</label>
+                        <select id="row-color" required>
+                            <option value="">-- Choix du Code Couleur --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn btn-primary">Ajouter la ligne au tableau</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Bouton d'impression -->
+            <div class="actions-bar">
+                <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer la Feuille de Plaintes</button>
+            </div>
+        </div>
+
+        <!-- FEUILLE IMPRIMABLE (Mode Paysage 8.5 x 11) -->
+        <div class="print-sheet">
+            <header class="sheet-header">
+                <h2>Suivi de Plaintes / PAP3</h2>
+            </header>
+
+            <table id="complaints-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Chantier / Marché</th>
+                        <th style="width: 25%;">Description des plaintes reçues</th>
+                        <th style="width: 9%;">Date</th>
+                        <th style="width: 20%;">Référence de Terrain (Nom et Tél)</th>
+                        <th style="width: 9%;">Statut</th>
+                        <th style="width: 9%;">Traitée le</th>
+                        <th style="width: 25%;">Remarque importante</th>
+                        <th class="no-print" style="width: 40px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Les lignes dynamiques seront injectées ici -->
+                </tbody>
+            </table>
+
+            <!-- Pied de page : Légende explicative -->
+            <footer class="legend-footer">
+                <h3>Légende des Codes Couleur :</h3>
+                <div id="print-legend-list" class="legend-grid">
+                    <!-- Les définitions de couleur apparaîtront ici -->
+                </div>
+            </footer>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

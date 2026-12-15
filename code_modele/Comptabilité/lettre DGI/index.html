@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lettre DGI — Transmission de 6 chèques de direction — Mars 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Lettre DGI — 6 chèques de direction</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="10">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft"   title="Aligner à gauche">Gauche</button>
+    <button type="button" data-cmd="justifyCenter" title="Centrer">Centre</button>
+    <button type="button" data-cmd="justifyRight"  title="Aligner à droite">Droite</button>
+    <button type="button" data-cmd="justifyFull"   title="Justifier (Ctrl+J)">Justifier</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <!-- Ligne 2 : opérations sur le tableau -->
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+
+    <button type="button" id="btnAddRowAbove" class="tb-secondary">+ Ligne au-dessus</button>
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne en dessous</button>
+    <button type="button" id="btnDelRow"      class="tb-danger">− Ligne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddColLeft"  class="tb-secondary">+ Colonne à gauche</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne à droite</button>
+    <button type="button" id="btnDelCol"      class="tb-danger">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeSelection" class="tb-merge">▣ Fusionner</button>
+    <button type="button" id="btnSplitCell"      class="tb-merge">▢ Fractionner</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+  </div>
+
+  <div class="tb-hint">
+    Cliquez dans une cellule puis utilisez les boutons ci-dessus. Sélectionnez plusieurs cellules
+    à la souris pour les fusionner.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===== Ligne de référence ===== -->
+  <p class="ref-top">
+    <span>No.orepa/dg/18-03-26/#018</span>
+    <span>Port-au-Prince, le 18 mars 2026</span>
+  </p>
+
+  <!-- ===== Destinataire à gauche + Réf à droite ===== -->
+  <table class="dest-tbl">
+    <tbody>
+      <tr>
+        <td class="dest-cell">
+          <strong>Monsieur Chesnel FRANCOIS</strong><br>
+          Directeur Général<br>
+          Direction Générale des Impôts (DGI)<br>
+          En ses bureaux.-
+        </td>
+        <td class="ref-cell">
+          <strong>Réf : Don 4353/GR-HA</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="objet">
+    <strong>Objet : Transmission de six (6) chèques de direction totalisant un montant de
+    Gdes 4,299,325.78</strong>
+  </p>
+
+  <p><strong>Monsieur le Directeur,</strong></p>
+
+  <p>
+    La Direction de l'Office Régionale d'Eau Potable et d'Assainissement de l'Ouest (OREPA-Ouest)
+    vous présente ses compliments et vous transmet six (6) chèques de direction totalisant la somme de
+    <strong>Quatre Millions Deux Cent Quatre Vingt Dix Neuf Mille Trois Cent Vingt Cinq &amp; 78/100 Gourdes
+    (HTG 4,299,325.78)</strong> suivant la liste annexée à la présente.
+  </p>
+
+  <p><strong>Ce montant est réparti comme suit :</strong></p>
+
+  <!-- ===== Tableau des 6 chèques ===== -->
+  <table id="mainTable" class="tbl">
+    <colgroup>
+      <col style="width:42%">
+      <col style="width:20%">
+      <col style="width:18%">
+      <col style="width:20%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Libellé</th>
+        <th>Au profit de :</th>
+        <th>No. Chèque</th>
+        <th>Montant en Gdes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Paiement DGI sur salaire Oct - Janv 26 et part variable mai-sept 25</td>
+        <td>Personnel OREPA Ouest</td>
+        <td>BRH/0093917</td>
+        <td>HTG 858,962.65</td>
+      </tr>
+      <tr>
+        <td>Paiement DGI-CAS sur salaire Oct - Janv 26 et part variable mai-sept 25</td>
+        <td>Personnel OREPA Ouest</td>
+        <td>BRH/0093918</td>
+        <td>HTG 14,790.39</td>
+      </tr>
+      <tr>
+        <td>Paiement DGI sur salaire Oct - Janv 26 et part variable mai-sept 25</td>
+        <td>Personnel projet</td>
+        <td>BRH/0093919</td>
+        <td>HTG 3,321,787.51</td>
+      </tr>
+      <tr>
+        <td>Paiement DGI-CAS sur salaire Oct - Janv 26 et part variable mai-sept 25</td>
+        <td>Personnel projet</td>
+        <td>BRH/0093920</td>
+        <td>HTG 59,500.00</td>
+      </tr>
+      <tr>
+        <td>Paiement DGI sur salaire Oct - Janv 26 et part variable mai-sept 25</td>
+        <td>Personnel projet Cellule Condominiale</td>
+        <td>BRH/0093921</td>
+        <td>HTG 43,187.87</td>
+      </tr>
+      <tr>
+        <td>Paiement DGI-CAS sur salaire Oct - Janv 26 et part variable mai-sept 25</td>
+        <td>Personnel projet Cellule Condominiale</td>
+        <td>BRH/0093922</td>
+        <td>HTG 1,100.00</td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="3"><strong>Total / Gdes</strong></td>
+        <td><strong>HTG 4,299,325.78</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    L'OREPA-Ouest saisit l'occasion pour vous renouveler, <strong>Monsieur le Directeur</strong>,
+    l'expression de ses salutations distinguées.
+  </p>
+
+  <!-- ===== Signature (nom + fonction) ===== -->
+  <table class="sign-tbl">
+    <tbody>
+      <tr>
+        <td class="sign-cell">
+          <strong>Karl Eddy THELUSMA, Ing</strong><br>
+          Directeur OREPA-Ouest
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="footer"><strong>P.J</strong> Liste des montants prélevés</p>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

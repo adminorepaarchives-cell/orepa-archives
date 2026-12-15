@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Signer un document - OREPA-Archives{% endblock %}
+{% block breadcrumb %}Signature documentaire{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-5xl space-y-5">
+    <header>
+        <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Signer : {{ task.document.titre }}</h1>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Destinataire : {{ task.bureau_destinataire.nom }}{% if task.agent_destinataire %} — {{ task.agent_destinataire.get_full_name|default:task.agent_destinataire.username }}{% endif %}</p>
+        <p class="mt-2 text-sm text-slate-700 dark:text-slate-200">Choisissez la page, puis ajoutez et déplacez autant de blocs que nécessaire. Faites défiler le PDF jusqu’à la page choisie avant de placer la signature.</p>
+    </header>
+    {% if messages %}{% for message in messages %}<p class="rounded-lg bg-rose-50 p-3 text-sm text-rose-800">{{ message }}</p>{% endfor %}{% endif %}
+    {% if task.document.fichier %}
+    <section class="max-h-[70vh] min-h-[320px] overflow-auto rounded-xl border border-slate-300 bg-slate-100 p-3">
+        <div id="pageStage" class="relative mx-auto w-full max-w-4xl bg-white shadow" data-preview-url="{% url 'signature_page_preview' task.id 1 %}">
+            <img id="documentPage" src="{% url 'signature_page_preview' task.id 1 %}" class="block h-auto w-full" alt="Page du document à signer">
+            <div id="signatureOverlay" class="pointer-events-none absolute inset-0"></div>
+        </div>
+    </section>
+    <div class="flex flex-wrap items-center gap-3 rounded-xl bg-white p-4 shadow dark:bg-slate-800">
+        <label class="text-sm font-semibold text-slate-800 dark:text-white">Page à signer <input id="pageNumber" type="number" min="1" value="1" class="ml-2 w-20 rounded border px-2 py-1 text-slate-900"></label>
+        <button id="addBlock" type="button" class="rounded-lg bg-sky-200 px-4 py-2 font-semibold text-slate-900">+ Ajouter un bloc</button>
+        <label class="text-sm font-semibold text-slate-800 dark:text-white">Dessiner votre signature</label>
+        <canvas id="signaturePad" width="600" height="180" class="h-24 w-72 touch-none rounded border border-slate-400 bg-white"></canvas>
+        <button id="clearSignature" type="button" class="rounded-lg border px-3 py-2 text-sm text-slate-800 dark:text-white">Effacer</button>
+    </div>
+    <form method="post" id="signatureForm" class="flex justify-end">
+        {% csrf_token %}<input type="hidden" name="signature_png" id="signaturePng"><input type="hidden" name="placements" id="placements">
+        <button class="rounded-xl bg-sky-200 px-6 py-3 font-bold text-slate-900">Signer et retourner au bureau</button>
+    </form>
+    {% else %}<p class="rounded-xl bg-amber-50 p-4 text-amber-900">Ce document ne contient pas de PDF à signer.</p>{% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(() => {
+ const overlay=document.getElementById('signatureOverlay'), pageInput=document.getElementById('pageNumber'), pad=document.getElementById('signaturePad');
+ if(!overlay||!pad)return;
+ const pageImage=document.getElementById('documentPage'), stage=document.getElementById('pageStage');
+ let blocks=[]; const ctx=pad.getContext('2d'); ctx.lineWidth=3; ctx.lineCap='round'; ctx.strokeStyle='#111827';
+ let drawing=false;
+ pad.addEventListener('pointerdown',e=>{drawing=true;pad.setPointerCapture(e.pointerId);const r=pad.getBoundingClientRect();ctx.beginPath();ctx.moveTo((e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height)});
+ pad.addEventListener('pointermove',e=>{if(!drawing)return;const r=pad.getBoundingClientRect();ctx.lineTo((e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height);ctx.stroke()});
+ pad.addEventListener('pointerup',()=>drawing=false); pad.addEventListener('pointercancel',()=>drawing=false);
+ document.getElementById('clearSignature').onclick=()=>ctx.clearRect(0,0,pad.width,pad.height);
+ function render(){ overlay.replaceChildren(); blocks.forEach((b,i)=>{if(b.page!==Number(pageInput.value)-1)return;const el=document.createElement('button');el.type='button';el.textContent='✍ Signature '+(i+1)+' · déplacer';el.className='pointer-events-auto absolute cursor-move rounded border-2 border-dashed border-sky-700 bg-sky-100/80 px-3 py-2 text-xs font-bold text-slate-900 shadow';el.style.left=(b.x*100)+'%';el.style.top=(b.y*100)+'%';el.style.width=(b.width*100)+'%';let start;el.onpointerdown=e=>{start={x:e.clientX,y:e.clientY,l:b.x,t:b.y};el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(!start)return;const r=overlay.getBoundingClientRect();b.x=Math.max(0,Math.min(.9,start.l+(e.clientX-start.x)/r.width));b.y=Math.max(0,Math.min(.95,start.t+(e.clientY-start.y)/r.height));el.style.left=(b.x*100)+'%';el.style.top=(b.y*100)+'%'};el.onpointerup=()=>start=null;el.ondblclick=()=>{blocks.splice(i,1);render()};el.title='Double-cliquez pour retirer';overlay.append(el)}) }
+ document.getElementById('addBlock').onclick=()=>{blocks.push({page:Math.max(0,Number(pageInput.value)-1),x:.35,y:.55,width:.3});render()};pageInput.onchange=()=>{const url=stage.dataset.previewUrl;pageImage.src=url.replace(/1\/$/,String(Math.max(1,Number(pageInput.value)))+'/');render()};
+ document.getElementById('signatureForm').onsubmit=e=>{if(!blocks.length){e.preventDefault();alert('Ajoutez au moins un bloc de signature.');return}document.getElementById('signaturePng').value=pad.toDataURL('image/png');document.getElementById('placements').value=JSON.stringify(blocks)};
+})();
+</script>
+{% endblock %}

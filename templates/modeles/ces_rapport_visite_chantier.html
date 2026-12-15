@@ -1,0 +1,1106 @@
+<style>
+/* ================================================================
+   Rapport de visite de chantier
+   Portrait — noir & blanc — un seul tableau
+   ================================================================ */
+#model-holder-ces_rapport_visite_chantier *, #model-holder-ces_rapport_visite_chantier *::before, #model-holder-ces_rapport_visite_chantier *::after {
+box-sizing: border-box;
+}
+#model-holder-ces_rapport_visite_chantier, #model-holder-ces_rapport_visite_chantier {
+margin: 0;
+  padding: 0;
+  background: #e9e9e9;
+  color: #000;
+  font-family: Calibri, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  line-height: 1.4;
+}
+/* Couleurs conservées à l'impression (aucune couleur d'arrière-plan utilisée) */
+#model-holder-ces_rapport_visite_chantier * {
+-webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* ================================================================
+   BARRE D'OUTILS — visible à l'écran uniquement
+   ================================================================ */
+#model-holder-ces_rapport_visite_chantier .toolbar {
+position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-bottom: 1px solid #bbb;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  padding: 8px 12px;
+  font-size: 10.5pt;
+}
+#model-holder-ces_rapport_visite_chantier .tb-row {
+display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+#model-holder-ces_rapport_visite_chantier .tb-title {
+font-weight: 700;
+  font-size: 11.5pt;
+  margin-right: 6px;
+}
+#model-holder-ces_rapport_visite_chantier .tb-sep {
+width: 1px;
+  height: 20px;
+  background: #ccc;
+  margin: 0 6px;
+}
+#model-holder-ces_rapport_visite_chantier .toolbar button {
+background: #f4f4f4;
+  color: #000;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 10pt;
+  cursor: pointer;
+}
+#model-holder-ces_rapport_visite_chantier .toolbar button:hover {
+background: #e2e2e2;
+}
+#model-holder-ces_rapport_visite_chantier .toolbar button:active {
+background: #d2d2d2;
+}
+#model-holder-ces_rapport_visite_chantier .toolbar .tb-print {
+font-weight: 700; border-color: #333;
+}
+#model-holder-ces_rapport_visite_chantier .toolbar .tb-danger {
+border-color: #999;
+}
+#model-holder-ces_rapport_visite_chantier .tb-hint {
+margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #ccc;
+  font-size: 9.5pt;
+  color: #444;
+}
+/* Espace réservé sous la barre fixe */
+#model-holder-ces_rapport_visite_chantier ::before {
+content: "";
+  display: block;
+  height: 96px;
+}
+/* ================================================================
+     LOGOS - DINEPA, BID, OREPA                   
+    ================================================================ */
+#model-holder-ces_rapport_visite_chantier .hdr-logos {
+display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--bleu-nuit);
+}
+#model-holder-ces_rapport_visite_chantier .logo-bid {
+height: 60px;
+}
+#model-holder-ces_rapport_visite_chantier .logo-orepa {
+height: 70px;
+}
+#model-holder-ces_rapport_visite_chantier .logo-dinepa {
+height: 70px;
+}
+/* ================================================================
+   LA PAGE — format portrait 8,5 × 11 po
+   ================================================================ */
+#model-holder-ces_rapport_visite_chantier .page {
+background: #fff;
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0 auto 24px auto;
+  padding: 0.9in 0.95in 0.8in 0.95in;
+  box-shadow: 0 0 8px rgba(0,0,0,.2);
+  outline: none;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+#model-holder-ces_rapport_visite_chantier .page:focus {
+box-shadow: 0 0 8px rgba(0,0,0,.35);
+}
+/* ================================================================
+   TYPOGRAPHIE — noir sur blanc, aucune couleur
+   ================================================================ */
+#model-holder-ces_rapport_visite_chantier .org {
+margin: 0 0 14pt 0;
+  font-weight: 700;
+  font-size: 11pt;
+}
+#model-holder-ces_rapport_visite_chantier .doc-title {
+margin: 0 0 22pt 0;
+  text-align: center;
+  font-size: 17pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: none;
+}
+#model-holder-ces_rapport_visite_chantier .meta {
+margin: 0 0 18pt 0;
+}
+#model-holder-ces_rapport_visite_chantier .meta p {
+margin: 0 0 4pt 0;
+  font-size: 11pt;
+}
+#model-holder-ces_rapport_visite_chantier .meta-label {
+font-weight: 700;
+}
+#model-holder-ces_rapport_visite_chantier h2 {
+margin: 16pt 0 6pt 0;
+  font-size: 12pt;
+  font-weight: 700;
+  page-break-after: avoid;
+}
+#model-holder-ces_rapport_visite_chantier p {
+margin: 0 0 8pt 0;
+  text-align: justify;
+  orphans: 2;
+  widows: 2;
+}
+#model-holder-ces_rapport_visite_chantier ul {
+margin: 0 0 10pt 0;
+  padding-left: 22pt;
+}
+#model-holder-ces_rapport_visite_chantier li {
+margin: 0 0 4pt 0;
+}
+/* ================================================================
+   LE SEUL TABLEAU DU DOCUMENT — trait simple, sans couleur
+   ================================================================ */
+#model-holder-ces_rapport_visite_chantier table.tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 4pt 0 6pt 0;
+  font-size: 10pt;
+  table-layout: fixed;
+}
+#model-holder-ces_rapport_visite_chantier table.tbl th, #model-holder-ces_rapport_visite_chantier table.tbl td {
+border: 1px solid #000;
+  padding: 4px 6px;
+  vertical-align: top;
+  text-align: left;
+  background: transparent;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+#model-holder-ces_rapport_visite_chantier table.tbl th {
+font-weight: 700;
+  text-align: left;
+}
+#model-holder-ces_rapport_visite_chantier table.tbl tr {
+page-break-inside: avoid;
+}
+#model-holder-ces_rapport_visite_chantier table.tbl thead {
+display: table-header-group;
+}
+/* ================================================================
+   BOUTONS DE GESTION DES LIGNES (non imprimés)
+   ================================================================ */
+#model-holder-ces_rapport_visite_chantier .row-actions {
+display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14pt 0;
+}
+#model-holder-ces_rapport_visite_chantier .row-actions button {
+background: #f4f4f4;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 9.5pt;
+  cursor: pointer;
+}
+#model-holder-ces_rapport_visite_chantier .row-actions button:hover {
+background: #e2e2e2;
+}
+/* ================================================================
+   SIGNATURE — très simple
+   ================================================================ */
+#model-holder-ces_rapport_visite_chantier .sign-block {
+margin: 4pt 0 18pt 0;
+}
+#model-holder-ces_rapport_visite_chantier .sign-label {
+margin: 0 0 4pt 0;
+  font-weight: 700;
+  text-align: left;
+}
+#model-holder-ces_rapport_visite_chantier .sign-zone {
+position: relative;
+  width: 420px;
+  max-width: 100%;
+  height: 110px;
+  border-bottom: 1px solid #000;
+  cursor: crosshair;
+}
+#model-holder-ces_rapport_visite_chantier .sign-canvas {
+position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#model-holder-ces_rapport_visite_chantier .sign-img {
+position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+  pointer-events: none;
+}
+#model-holder-ces_rapport_visite_chantier .sign-actions {
+display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6pt 0 8pt 0;
+}
+#model-holder-ces_rapport_visite_chantier .btn-file {
+display: inline-block;
+  background: #f4f4f4;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-size: 9.5pt;
+  cursor: pointer;
+}
+#model-holder-ces_rapport_visite_chantier .btn-file input {
+display: none;
+}
+#model-holder-ces_rapport_visite_chantier .btn-file:hover {
+background: #e2e2e2;
+}
+#model-holder-ces_rapport_visite_chantier .sign-actions button {
+background: #f4f4f4;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 9.5pt;
+  cursor: pointer;
+}
+#model-holder-ces_rapport_visite_chantier .sign-actions button:hover {
+background: #e2e2e2;
+}
+#model-holder-ces_rapport_visite_chantier .sign-name, #model-holder-ces_rapport_visite_chantier .sign-date {
+margin: 0 0 3pt 0;
+  text-align: left;
+}
+/* ================================================================
+   ANNEXE PHOTOS — sans cadre coloré
+   ================================================================ */
+#model-holder-ces_rapport_visite_chantier .annexe-title {
+margin-top: 22pt;
+}
+#model-holder-ces_rapport_visite_chantier .photo-list {
+margin: 4pt 0 8pt 0;
+}
+#model-holder-ces_rapport_visite_chantier .photo-slot {
+margin: 0 0 14pt 0; page-break-inside: avoid;
+}
+#model-holder-ces_rapport_visite_chantier .photo-box {
+position: relative;
+  width: 100%;
+  min-height: 2.2in;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#model-holder-ces_rapport_visite_chantier .photo-box img {
+max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+#model-holder-ces_rapport_visite_chantier .photo-pick {
+position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10pt;
+  cursor: pointer;
+}
+#model-holder-ces_rapport_visite_chantier .photo-pick input {
+display: none;
+}
+#model-holder-ces_rapport_visite_chantier .photo-pick:hover {
+background: #f7f7f7;
+}
+#model-holder-ces_rapport_visite_chantier .photo-caption {
+margin: 3pt 0 0 0;
+  font-size: 10pt;
+  font-style: italic;
+  text-align: left;
+}
+/* ================================================================
+   PIED DU DOCUMENT
+   ================================================================ */
+#model-holder-ces_rapport_visite_chantier .doc-footer {
+margin: 26pt 0 0 0;
+  padding-top: 6pt;
+  border-top: 1px solid #000;
+  text-align: center;
+  font-size: 10pt;
+  font-style: italic;
+}
+/* ================================================================
+   IMPRESSION / PDF — portrait, sans barre d'outils
+   ================================================================ */
+@page {
+size: 8.5in 11in;
+  margin: 0.9in 0.95in 0.8in 0.95in;
+}
+@media print {
+#model-holder-ces_rapport_visite_chantier, #model-holder-ces_rapport_visite_chantier {
+background: #fff;
+    font-size: 11pt;
+}
+#model-holder-ces_rapport_visite_chantier ::before {
+display: none;
+}
+#model-holder-ces_rapport_visite_chantier .no-print, #model-holder-ces_rapport_visite_chantier .toolbar, #model-holder-ces_rapport_visite_chantier .row-actions, #model-holder-ces_rapport_visite_chantier .sign-actions {
+display: none !important;
+}
+#model-holder-ces_rapport_visite_chantier .page {
+width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    outline: none;
+}
+#model-holder-ces_rapport_visite_chantier p, #model-holder-ces_rapport_visite_chantier li, #model-holder-ces_rapport_visite_chantier table.tbl, #model-holder-ces_rapport_visite_chantier .sign-block, #model-holder-ces_rapport_visite_chantier .photo-slot {
+page-break-inside: avoid;
+}
+#model-holder-ces_rapport_visite_chantier .sign-zone {
+border-bottom: 1px solid #000;
+}
+#model-holder-ces_rapport_visite_chantier .sign-canvas {
+display: block;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-ces_rapport_visite_chantier">
+<!-- ============ BARRE D'OUTILS (non imprimée) ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Rapport de visite de chantier</span>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)" aria-label="Gras"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)" aria-label="Italique"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)" aria-label="Souligné"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList" title="Liste à puces">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList" title="Liste numérotée">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft" title="Aligner à gauche">Gauche</button>
+    <button type="button" data-cmd="justifyCenter" title="Centrer">Centre</button>
+    <button type="button" data-cmd="justifyRight" title="Aligner à droite">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="add-row">+ Ajouter une ligne de constatation</button>
+    <button type="button" data-act="add-reco">+ Ajouter une recommandation</button>
+    <button type="button" data-act="add-sign">+ Ajouter un bloc signature</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / Générer le PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Tout le document est modifiable : cliquez et tapez directement. Sélectionnez du texte puis
+    <b>B</b> / <i>I</i> / <u>U</u> pour le gras, l'italique, le souligné.
+    La zone signature accepte un dessin à la souris ou une image importée.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT (tout est éditable) ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ---------- En-tête ---------- -->
+  <header class="hdr-logos">
+    <img src="/static/images/logo DINEPA.jpg" alt="DINEPA" class="logo-dinepa">
+    <img src="/static/images/Logo BID.jpg" alt="BID" class="logo-bid">
+    <img src="/static/images/logo OREPA.png" alt="OREPA" class="logo-orepa">
+  </header>
+
+  <h1 class="doc-title">RAPPORT DE VISITE DE CHANTIER</h1>
+
+  <!-- ---------- Métadonnées ---------- -->
+  <div class="meta">
+    <p><span class="meta-label">Date de la visite :</span> 4/08/2026</p>
+    <p><span class="meta-label">Marchés :</span> Marché J &amp; Marché K</p>
+    <p><span class="meta-label">Entreprise en charge :</span> TEMPO CONSTRUCTION STP ACCUSTER</p>
+  </div>
+
+  <!-- ---------- 1. Objet ---------- -->
+  <h2>1. Objet de la visite</h2>
+  <p>La présente visite avait pour objectif d’inventorier les zones/tranchées dégradées, d'identifier
+     les points de non-conformités sur le chantier et de relever les actions à corriger afin
+     d'assurer la sécurité des usagers, faciliter la circulation et la bonne exécution des travaux.</p>
+
+  <!-- ---------- 2. Situation ---------- -->
+  <h2>2. Situation des Marchés J et K</h2>
+  <p>La Cellule Environnementale et Sociale (CES) a constaté que l’entreprise TEMPO CONSTRUCTION a
+     démobilisé depuis environ quatre (4) jours. Selon l’ingénieur résident Délinois Grégory, cet
+     arrêt d’activité est d’ordre d’approvisionnement, malheureusement la CES n’a pu remarquer
+     qu’aucun point de stockage de matériaux. A ce stade, on vient nous informer que le marché K a
+     remobilisé ce matin mercredi 5 août 2026 pour la reprise des travaux.</p>
+
+  <!-- ---------- 3. Constatations — SEUL TABLEAU DU DOCUMENT ---------- -->
+  <h2>3. Constatations</h2>
+
+  <table class="tbl" id="tblConstatations">
+    <colgroup>
+      <col style="width:14%">
+      <col style="width:20%">
+      <col style="width:46%">
+      <col style="width:20%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Marché</th>
+        <th scope="col">Lieu</th>
+        <th scope="col">Constatations</th>
+        <th scope="col">Localisation (Coordonnées GPS)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td>Marché K</td>
+        <td>Pluits Blain 28</td>
+        <td>Présence de déblais sur la chaussée et sur le trottoir, avec absence de balisage.</td>
+        <td>N 18°32.604' ; W 072°16.397'</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché K</td>
+        <td>Pluits Blain 22</td>
+        <td>Présence de déblais encombrant les trottoirs, gênant la circulation des piétons.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché K</td>
+        <td>Pluits Blain 26</td>
+        <td>Tranchées non finalisées ou partiellement remblayées.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché K</td>
+        <td>Carrefour Pluits Blain 32–34</td>
+        <td>Tranchées non finalisées ou partiellement remblayées, faussées sur les tranchées, béton maigre dégradé.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché J</td>
+        <td>Cassagnol 26</td>
+        <td>Une dizaine de tranchées transversales ainsi qu'une tranchée linéaire ne sont pas finalisées en revêtement asphaltique.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché J</td>
+        <td>Carrefour Albert Jaude</td>
+        <td>Présence de déblais sur le trottoir, avec absence de balisage.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché J</td>
+        <td>Carrefour Albert Jaude</td>
+        <td>Dégradation de certaines tranchées.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché J</td>
+        <td>Carrefour la Grand'Anse</td>
+        <td>Dégradation de certaines tranchées.</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions no-print">
+    <button type="button" data-add="tblConstatations">+ Ajouter une ligne</button>
+    <button type="button" data-del="tblConstatations">− Supprimer la dernière ligne</button>
+  </div>
+
+  <!-- ---------- 4. Recommandations ---------- -->
+  <h2>4. Recommandations</h2>
+  <p>Afin de corriger les irrégularités constatées, la CES recommande de :</p>
+
+  <ul id="recoList">
+    <li>Évacuer les déblais présents sur la chaussée et les trottoirs.</li>
+    <li>Finaliser le remblayage et la stabilisation des tranchées ouvertes.</li>
+    <li>Réparer les tranchées dégradées conformément aux prescriptions techniques.</li>
+    <li>Procéder à la réfection des chaussées et des trottoirs affectés par les travaux.</li>
+    <li>Renforcer la signalisation et les mesures de sécurité sur l'ensemble du chantier.</li>
+    <li>Assurer un nettoyage régulier des zones de travaux afin de limiter les risques pour les usagers.</li>
+  </ul>
+
+  <div class="row-actions no-print">
+    <button type="button" data-act="add-reco">+ Ajouter une recommandation</button>
+    <button type="button" data-act="del-reco">− Supprimer la dernière recommandation</button>
+  </div>
+
+  <!-- ---------- 5. Conclusion ---------- -->
+  <h2>5. Conclusion</h2>
+  <p>La visite a permis d'identifier plusieurs irrégularités nécessitant des interventions
+     correctives. Il est recommandé que l'entreprise, TEMPO CONSTRUCTION STP ACCUSTER prenne les
+     mesures nécessaires dans les meilleurs délais afin de garantir la sécurité des usagers et la
+     conformité des ouvrages aux exigences techniques.</p>
+
+  <!-- ---------- 6. Signature (simple) ---------- -->
+  <h2>6. Signature</h2>
+
+  <div class="sign-block" id="signBlock">
+
+    <p class="sign-label">Préparé par :</p>
+
+    <div class="sign-zone" contenteditable="false">
+      <canvas class="sign-canvas" width="420" height="110"></canvas>
+      <img class="sign-img" alt="Signature" hidden>
+    </div>
+
+    <div class="sign-actions no-print">
+      <label class="btn-file">Importer une image de signature
+        <input type="file" accept="image/*" data-sig-input>
+      </label>
+      <button type="button" data-act="sig-clear">Effacer la signature</button>
+    </div>
+
+    <p class="sign-name">Cellule Environnementale et Sociale (CES)</p>
+  </div>
+
+  <!-- ---------- 7. Annexe — Photos ---------- -->
+  <h2 class="annexe-title">7. Photos en annexe</h2>
+
+  <div class="photo-list" id="photoList">
+    <div class="photo-slot">
+      <div class="photo-box" contenteditable="false">
+        <label class="photo-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-photo-input>
+        </label>
+        <img alt="" hidden>
+      </div>
+      <p class="photo-caption">Légende de la photo</p>
+    </div>
+  </div>
+
+  <div class="row-actions no-print">
+    <button type="button" data-act="add-photo">+ Ajouter une photo</button>
+    <button type="button" data-act="del-photo">− Supprimer la dernière photo</button>
+  </div>
+
+  <!-- ---------- Pied de document ---------- -->
+  <p class="doc-footer">Cellule Environnementale &amp; Sociale Orepa-Ouest</p>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les boutons d'édition, d'import de photos et d'impression.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-ces_rapport_visite_chantier');
+    if (!container) return;
+    
+    /* ================================================================
+   Rapport de visite de chantier — script.js
+   - Mise en forme (gras / italique / souligné / listes / alignement)
+   - Tableau des constatations : ajout / suppression de lignes
+   - Recommandations : ajout / suppression de puces
+   - Signature : dessin à la souris ou image importée
+   - Photos d'annexe : ajout / suppression
+   - Sauvegarde automatique locale (localStorage)
+   - Impression / génération du PDF
+   ================================================================ */
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "rapport_visite_chantier_v1";
+
+  /* ============================================================
+     1. Mise en forme du texte
+     ============================================================ */
+  function execCmd(cmd) {
+    var doc = container.querySelector('#doc');
+    if (doc) doc.focus();
+    document.execCommand(cmd, false, null);
+    save();
+  }
+
+  /* ============================================================
+     2. Éléments éditables : mémorisation / restauration
+     ============================================================ */
+  function serializeSignature() {
+    var out = [];
+    container.querySelectorAll('.sign-zone').forEach(function (zone) {
+      var img = zone.querySelector(".sign-img");
+      var cv = zone.querySelector(".sign-canvas");
+      var data = "";
+      if (img && img.getAttribute("src") && !img.hidden) {
+        data = img.getAttribute("src");
+      } else if (cv) {
+        try { data = cv.toDataURL("image/png"); } catch (e) { data = ""; }
+      }
+      out.push(data);
+    });
+    return out;
+  }
+
+  function save() {
+    var doc = container.querySelector('#doc');
+    if (!doc) return;
+    var payload = {
+      html: doc.innerHTML,
+      signatures: serializeSignature()
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (e) {
+      /* quota dépassé (photos volumineuses) : on sauvegarde au moins le texte */
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ html: payload.html, signatures: [] }));
+      } catch (e2) { /* abandon silencieux */ }
+    }
+  }
+
+  function restore() {
+    var raw;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { return; }
+    if (!raw) return;
+
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { return; }
+    if (!data || typeof data.html !== "string") return;
+
+    var doc = container.querySelector('#doc');
+    if (!doc) return;
+    doc.innerHTML = data.html;
+
+    /* Redessiner les signatures sauvegardées */
+    if (Array.isArray(data.signatures)) {
+      var zones = doc.querySelectorAll(".sign-zone");
+      data.signatures.forEach(function (src, i) {
+        if (!src || !zones[i]) return;
+        var img = zones[i].querySelector(".sign-img");
+        if (img) {
+          img.src = src;
+          img.hidden = false;
+        }
+      });
+    }
+  }
+
+  /* ============================================================
+     3. Signature — dessin au pointeur / à la souris
+     ============================================================ */
+  function isDrawingSupported() {
+    return true;
+  }
+
+  function prepareCanvas(canvas) {
+    if (!canvas || canvas.dataset.ready === "1") return;
+    canvas.dataset.ready = "1";
+
+    var ctx = canvas.getContext("2d");
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#000";
+
+    var drawing = false;
+    var lastX = 0, lastY = 0;
+
+    function pos(evt) {
+      var r = canvas.getBoundingClientRect();
+      var cx = (evt.touches && evt.touches[0]) ? evt.touches[0].clientX : evt.clientX;
+      var cy = (evt.touches && evt.touches[0]) ? evt.touches[0].clientY : evt.clientY;
+      /* Convertir les coordonnées écran vers la résolution interne du canvas */
+      var sx = canvas.width / (r.width || 1);
+      var sy = canvas.height / (r.height || 1);
+      return { x: (cx - r.left) * sx, y: (cy - r.top) * sy };
+    }
+
+    function start(evt) {
+      var zone = canvas.closest(".sign-zone");
+      var img = zone ? zone.querySelector(".sign-img") : null;
+      if (img && !img.hidden) {
+        img.hidden = true;
+        img.removeAttribute("src");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      drawing = true;
+      var p = pos(evt);
+      lastX = p.x; lastY = p.y;
+      evt.preventDefault();
+    }
+
+    function move(evt) {
+      if (!drawing) return;
+      var p = pos(evt);
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      lastX = p.x; lastY = p.y;
+      evt.preventDefault();
+    }
+
+    function stop() {
+      if (!drawing) return;
+      drawing = false;
+      save();
+    }
+
+    canvas.addEventListener("mousedown", start);
+    canvas.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", stop);
+
+    canvas.addEventListener("touchstart", start, { passive: false });
+    canvas.addEventListener("touchmove", move, { passive: false });
+    canvas.addEventListener("touchend", stop);
+  }
+
+  function prepareAllCanvases() {
+    if (!isDrawingSupported()) return;
+    var doc = container.querySelector('#doc') || document;
+    doc.querySelectorAll(".sign-canvas").forEach(prepareCanvas);
+  }
+
+  /* ============================================================
+     4. Tableau des constatations
+     ============================================================ */
+  var COLUMNS = 4;
+
+  function addRow(tableId) {
+    var table = document.getElementById(tableId);
+    if (!table) return;
+    var tbody = table.tBodies[0];
+    var rows = tbody.querySelectorAll("tr.data-row");
+    var model = rows.length ? rows[rows.length - 1] : null;
+
+    var tr = document.createElement("tr");
+    tr.className = "data-row";
+    for (var i = 0; i < COLUMNS; i++) {
+      var td = document.createElement("td");
+      if (model && model.cells[i]) {
+        td.innerHTML = ""; /* nouvelle ligne vide, styles hérités du tableau */
+      }
+      td.appendChild(document.createElement("br"));
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+    save();
+  }
+
+  function delRow(tableId) {
+    var table = document.getElementById(tableId);
+    if (!table) return;
+    var tbody = table.tBodies[0];
+    var rows = tbody.querySelectorAll("tr.data-row");
+    if (rows.length <= 1) {
+      alert("Le tableau doit conserver au moins une ligne de constatation.");
+      return;
+    }
+    rows[rows.length - 1].remove();
+    save();
+  }
+
+  /* ============================================================
+     5. Liste des recommandations
+     ============================================================ */
+  function addReco() {
+    var list = container.querySelector('#recoList');
+    if (!list) return;
+    var li = document.createElement("li");
+    li.appendChild(document.createElement("br"));
+    list.appendChild(li);
+    save();
+  }
+
+  function delReco() {
+    var list = container.querySelector('#recoList');
+    if (!list) return;
+    var items = list.querySelectorAll("li");
+    if (items.length <= 1) {
+      alert("La liste doit conserver au moins une recommandation.");
+      return;
+    }
+    items[items.length - 1].remove();
+    save();
+  }
+
+  /* ============================================================
+     6. Bloc signature supplémentaire
+     ============================================================ */
+  function addSignBlock() {
+    var doc = container.querySelector('#doc');
+    if (!doc) return;
+    var anchor = container.querySelector('#signBlock');
+    if (!anchor) return;
+
+    var clone = anchor.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.querySelectorAll("canvas").forEach(function (cv) {
+      cv.dataset.ready = "0";
+      cv.dataset.ready = "";
+      delete cv.dataset.ready;
+      var ctx = cv.getContext("2d");
+      if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+    });
+    clone.querySelectorAll(".sign-img").forEach(function (im) {
+      im.hidden = true;
+      im.removeAttribute("src");
+    });
+    clone.querySelectorAll("input[type=file]").forEach(function (inp) {
+      inp.removeAttribute("data-bound");
+    });
+    anchor.parentNode.insertBefore(clone, anchor.nextSibling);
+    prepareAllCanvases();
+    save();
+  }
+
+  /* ============================================================
+     7. Photos d'annexe
+     ============================================================ */
+  function makePhotoSlot() {
+    var slot = document.createElement("div");
+    slot.className = "photo-slot";
+    slot.innerHTML =
+      '<div class="photo-box" contenteditable="false">' +
+        '<label class="photo-pick no-print">Choisir une photo' +
+          '<input type="file" accept="image/*" data-photo-input>' +
+        '</label>' +
+        '<img alt="" hidden>' +
+      '</div>' +
+      '<p class="photo-caption">Légende de la photo</p>';
+    return slot;
+  }
+
+  function addPhoto() {
+    var list = container.querySelector('#photoList');
+    if (!list) return;
+    list.appendChild(makePhotoSlot());
+    save();
+  }
+
+  function delPhoto() {
+    var list = container.querySelector('#photoList');
+    if (!list) return;
+    var slots = list.querySelectorAll(".photo-slot");
+    if (slots.length <= 1) {
+      alert("La liste doit conserver au moins un emplacement de photo.");
+      return;
+    }
+    slots[slots.length - 1].remove();
+    save();
+  }
+
+  /* ============================================================
+     8. Chargement des images (signature + photos)
+     ============================================================ */
+  function readFileAsDataURL(file, cb) {
+    var fr = new FileReader();
+    fr.onload = function (e) { cb(e.target.result); };
+    fr.readAsDataURL(file);
+  }
+
+  function handleSignatureFile(input) {
+    var file = input.files && input.files[0];
+    if (!file) return;
+    readFileAsDataURL(file, function (src) {
+      var zone = input.closest(".sign-zone") || (input.closest(".sign-block") || {}).querySelector;
+      if (!zone || typeof zone.querySelector !== "function") {
+        zone = input.closest(".sign-block").querySelector(".sign-zone");
+      }
+      var img = zone.querySelector(".sign-img");
+      var cv = zone.querySelector(".sign-canvas");
+      if (cv) {
+        var ctx = cv.getContext("2d");
+        if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+      }
+      img.src = src;
+      img.hidden = false;
+      save();
+    });
+    input.value = "";
+  }
+
+  function clearSignature(btn) {
+    var block = btn.closest(".sign-block");
+    if (!block) return;
+    var zone = block.querySelector(".sign-zone");
+    if (!zone) return;
+    var img = zone.querySelector(".sign-img");
+    var cv = zone.querySelector(".sign-canvas");
+    if (img) { img.hidden = true; img.removeAttribute("src"); }
+    if (cv) {
+      var ctx = cv.getContext("2d");
+      if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+    }
+    save();
+  }
+
+  function handlePhotoFile(input) {
+    var file = input.files && input.files[0];
+    if (!file) return;
+    readFileAsDataURL(file, function (src) {
+      var box = input.closest(".photo-box");
+      var img = box.querySelector("img");
+      img.src = src;
+      img.hidden = false;
+      input.style.display = "none";
+      save();
+    });
+    input.value = "";
+  }
+
+  /* ============================================================
+     9. Réinitialisation
+     ============================================================ */
+  function resetAll() {
+    if (!confirm("Effacer toutes les saisies et revenir au document d'origine ?")) return;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    location.reload();
+  }
+
+  /* ============================================================
+     10. Écouteurs délégués (résistent à la restauration)
+     ============================================================ */
+  document.addEventListener("click", function (evt) {
+    var t = evt.target;
+
+    /* Boutons de commande de mise en forme */
+    var cmdBtn = t.closest("[data-cmd]");
+    if (cmdBtn) {
+      execCmd(cmdBtn.getAttribute("data-cmd"));
+      return;
+    }
+
+    /* Ajouter / supprimer une ligne du tableau */
+    var addBtn = t.closest("[data-add]");
+    if (addBtn) {
+      addRow(addBtn.getAttribute("data-add"));
+      return;
+    }
+    var delBtn = t.closest("[data-del]");
+    if (delBtn) {
+      delRow(delBtn.getAttribute("data-del"));
+      return;
+    }
+
+    /* Actions nommées */
+    var actBtn = t.closest("[data-act]");
+    if (actBtn) {
+      var act = actBtn.getAttribute("data-act");
+      if (act === "add-row") addRow("tblConstatations");
+      else if (act === "add-reco") addReco();
+      else if (act === "del-reco") delReco();
+      else if (act === "add-sign") addSignBlock();
+      else if (act === "add-photo") addPhoto();
+      else if (act === "del-photo") delPhoto();
+      else if (act === "sig-clear") clearSignature(actBtn);
+      else if (act === "reset") resetAll();
+      else if (act === "print") { save(); window.print(); }
+      return;
+    }
+  });
+
+  /* Changement de fichier (signature / photo) */
+  document.addEventListener("change", function (evt) {
+    var t = evt.target;
+    if (t.matches("[data-sig-input]")) handleSignatureFile(t);
+    else if (t.matches("[data-photo-input]")) handlePhotoFile(t);
+  });
+
+  /* Sauvegarde automatique à la frappe */
+  document.addEventListener("input", function (evt) {
+    if (evt.target.closest && evt.target.closest("#doc")) {
+      clearTimeout(save._t);
+      save._t = setTimeout(save, 400);
+    }
+  });
+
+  /* Raccourcis clavier */
+  document.addEventListener("keydown", function (evt) {
+    if (!(evt.ctrlKey || evt.metaKey)) return;
+    var k = evt.key.toLowerCase();
+    if (k === "b" || k === "i" || k === "u") {
+      evt.preventDefault();
+      execCmd(k === "b" ? "bold" : k === "i" ? "italic" : "underline");
+    } else if (k === "p") {
+      evt.preventDefault();
+      save();
+      window.print();
+    } else if (k === "s") {
+      evt.preventDefault();
+      save();
+    }
+  });
+
+  /* ============================================================
+     11. Initialisation
+     ============================================================ */
+  function init() {
+    restore();
+    prepareAllCanvases();
+
+    /* Sécuriser la zone de signature : elle ne doit pas être modifiable au clavier */
+    container.querySelectorAll('.sign-zone').forEach(function (z) {
+      z.setAttribute("contenteditable", "false");
+    });
+
+    /* Empêcher la perte de focus lors d'un clic sur les boutons de mise en forme */
+    container.querySelectorAll('.toolbar button, .row-actions button, .sign-actions button')
+      .forEach(function (b) {
+        b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  /* Exposer les fonctions principales (utile pour les gestionnaires en ligne) */
+  window.RapportVisite = {
+    save: save,
+    restore: restore,
+    addRow: addRow,
+    delRow: delRow,
+    addReco: addReco,
+    delReco: delReco,
+    addSignBlock: addSignBlock,
+    addPhoto: addPhoto,
+    delPhoto: delPhoto,
+    resetAll: resetAll
+  };
+})();
+
+  } catch(err) {
+    console.warn('Script error in model-holder-ces_rapport_visite_chantier:', err);
+  }
+})();
+
+</script>

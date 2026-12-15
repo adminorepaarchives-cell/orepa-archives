@@ -1,0 +1,588 @@
+<style>
+/* =========================================================
+   LETTRE BRH — ACHAT DE 6 CHÈQUES DE DIRECTION DGI — JUILLET 2026
+   (sans en-tête / sans logos)
+   ========================================================= */
+#model-holder-compta_lettre_brh_pr_certification_dgi {
+--body-bg: #eef1f5;
+  --page-bg: #ffffff;
+  --border:  #c9c9c9;
+  --line:    #333;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi * {
+box-sizing: border-box;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi, #model-holder-compta_lettre_brh_pr_certification_dgi {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  color: #111;
+}
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+#model-holder-compta_lettre_brh_pr_certification_dgi .toolbar {
+position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .tb-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .tb-title {
+font-weight: 700; color: #1a3a6e; font-size: 14px;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .tb-sep {
+display: inline-block; width: 1px; height: 22px;
+  background: var(--border); margin: 0 6px;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .toolbar button {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .toolbar button:hover {
+background: #eaf1fb; border-color: #9bb4d6;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .toolbar .tb-print {
+background: #1a3a6e; color: #fff; border-color: #1a3a6e;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .toolbar .tb-print:hover {
+background: #102a52;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .toolbar .tb-danger {
+background: #fdecec; border-color: #e8b5b5; color: #a01c1c;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .toolbar .tb-danger:hover {
+background: #f9d9d9;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .tb-inline {
+display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .tb-inline select, #model-holder-compta_lettre_brh_pr_certification_dgi .tb-inline input[type="number"] {
+padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 4px; background: #fff;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .tb-inline input[type="number"] {
+width: 50px;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .tb-hint {
+margin-top: 8px; font-size: 12px; color: #666;
+}
+/* =========================================================
+   DOCUMENT
+   ========================================================= */
+#model-holder-compta_lettre_brh_pr_certification_dgi #doc {
+background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 25mm 22mm 20mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  outline: none;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #111;
+}
+/* =========================================================
+   LIGNE DE RÉFÉRENCE (haut de page) — gauche / droite
+   ========================================================= */
+#model-holder-compta_lettre_brh_pr_certification_dgi #doc p.ref-top {
+display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  text-align: left;
+  margin: 0 0 22px;
+  font-size: 10.5pt;
+  hyphens: none;
+}
+/* =========================================================
+   TABLEAU DESTINATAIRE + RÉF
+   ========================================================= */
+#model-holder-compta_lettre_brh_pr_certification_dgi table.dest-tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 18px;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi table.dest-tbl td {
+vertical-align: top;
+  padding: 0;
+  border: none;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi table.dest-tbl .dest-cell {
+width: 60%;
+  line-height: 1.45;
+  text-align: left;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi table.dest-tbl .ref-cell {
+width: 40%;
+  text-align: right;
+  line-height: 1.45;
+  font-weight: 700;
+}
+/* =========================================================
+   OBJET — aligné à gauche
+   ========================================================= */
+#model-holder-compta_lettre_brh_pr_certification_dgi #doc p.objet {
+margin: 0 0 18px;
+  text-align: left;
+}
+/* =========================================================
+   PARAGRAPHES PAR DÉFAUT — justifiés
+   ========================================================= */
+#model-holder-compta_lettre_brh_pr_certification_dgi #doc p {
+margin: 0 0 12px;
+  text-align: justify;
+  hyphens: auto;
+}
+/* =========================================================
+   BLOC DÉTAIL DES CHÈQUES
+   ========================================================= */
+#model-holder-compta_lettre_brh_pr_certification_dgi .bank-info {
+margin: 14px 0 20px 40px;
+  padding-left: 12px;
+  border-left: 3px solid #1a3a6e;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi #doc .bank-line {
+margin: 4px 0;
+  text-align: left;
+  hyphens: none;
+}
+/* =========================================================
+   TABLEAU DE SIGNATURE (2 colonnes, tapée)
+   ========================================================= */
+#model-holder-compta_lettre_brh_pr_certification_dgi table.sign-tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 60px 0 0;
+  page-break-inside: avoid;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi table.sign-tbl td.sign-cell {
+width: 70%;
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 12px;
+  line-height: 1.5;
+  border: none;
+}
+/* =========================================================
+   PIED DE PAGE (P.J)
+   ========================================================= */
+#model-holder-compta_lettre_brh_pr_certification_dgi #doc p.footer {
+margin-top: 30px;
+  font-size: 10.5pt;
+  text-align: left;
+  color: #333;
+}
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page {
+size: A4 portrait; margin: 18mm 18mm;
+}
+@media print {
+#model-holder-compta_lettre_brh_pr_certification_dgi {
+background: #fff;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi .no-print, #model-holder-compta_lettre_brh_pr_certification_dgi .toolbar {
+display: none !important;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi #doc {
+width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 11pt;
+}
+
+}
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+#model-holder-compta_lettre_brh_pr_certification_dgi #doc {
+width: 100%; padding: 15px; margin: 12px 0; font-size: 11pt;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi #doc p.ref-top {
+flex-direction: column; gap: 2px;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi table.dest-tbl .dest-cell, #model-holder-compta_lettre_brh_pr_certification_dgi table.dest-tbl .ref-cell {
+display: block;
+    width: 100%;
+    text-align: left;
+}
+#model-holder-compta_lettre_brh_pr_certification_dgi table.sign-tbl td.sign-cell {
+display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-compta_lettre_brh_pr_certification_dgi">
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Lettre BRH — chèques DGI</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft"   title="Aligner à gauche">Gauche</button>
+    <button type="button" data-cmd="justifyCenter" title="Centrer">Centre</button>
+    <button type="button" data-cmd="justifyRight"  title="Aligner à droite">Droite</button>
+    <button type="button" data-cmd="justifyFull"   title="Justifier (Ctrl+J)">Justifier</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Tout le document est modifiable. Sélectionnez du texte puis <b>B</b>/<b>I</b>/<b>U</b>,
+    changez la police, la taille, l'alignement ou justifiez le texte.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===== Ligne de référence (haut de page) ===== -->
+  <p class="ref-top">
+    <span>No.orepa/dg/17-07-26/#037</span>
+    <span>Port-au-Prince, le 17 juillet 2026</span>
+  </p>
+
+  <!-- ===== Destinataire à gauche + Réf à droite ===== -->
+  <table class="dest-tbl">
+    <tbody>
+      <tr>
+        <td class="dest-cell">
+          <strong>Monsieur Ronald GABRIEL</strong><br>
+          Gouverneur<br>
+          Banque de la République d'Haïti (BRH)<br>
+          En ses bureaux.-
+        </td>
+        <td class="ref-cell">
+          <strong>Réf : Don 4353/GR-HA</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="objet">
+    <strong>Objet : Achat de 6 chèques de direction à l'ordre de TRESOR PUBLIC-DGI
+    à partir du compte No 111 272 338</strong>
+  </p>
+
+  <p><strong>Monsieur le Gouverneur,</strong></p>
+
+  <p>
+    La Direction de l'Office Régionale d'Eau Potable et d'Assainissement de l'Ouest
+    (<strong>OREPA-Ouest</strong>) vous présente ses compliments, et vous prie de bien vouloir passer
+    les instructions nécessaires au service compétent de votre institution en vue d'émettre Six (6)
+    chèques de direction à l'ordre de TRESOR PUBLIC-DGI, totalisant la somme de
+    <strong>Quatre Millions Quatre Cent Trente Deux Mille Huit Cent Cinquante &amp; 50/100 Gourdes
+    (HTG 4,432,850.50)</strong> suivant la liste annexée à la présente.
+  </p>
+
+  <!-- ===== Détail des chèques ===== -->
+  <div class="bank-info">
+    <p class="bank-line"><strong>Direction Générale des Impôts</strong> — Gdes 4,306,597.11</p>
+    <p class="bank-line"><strong>DGI/CAS</strong> — Gdes 126,253.40</p>
+  </div>
+
+  <p>
+    L'OREPA-Ouest saisit l'occasion pour vous renouveler, <strong>Monsieur le Gouverneur,</strong>
+    l'expression de ses salutations distinguées.
+  </p>
+
+  <!-- ===== Signatures (noms + fonctions, sans manuscrit ni sceau) ===== -->
+  <table class="sign-tbl">
+    <tbody>
+      <tr>
+        <td class="sign-cell">
+          <strong>Marie Wilhène SALOMON</strong><br>
+          Administrateur-Comptable<br>
+          Projet 4353/GR-HA / OREPA Ouest
+        </td>
+        <td class="sign-cell">
+          <strong>Joseph Pierre LOUIS</strong><br>
+          Directeur Administratif et Financier<br>
+          OREPA Ouest
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="footer"><strong>P.J</strong> Liste annexée</p>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-compta_lettre_brh_pr_certification_dgi');
+    if (!container) return;
+    
+    /* =========================================================
+   LETTRE BRH — 6 CHÈQUES DE DIRECTION DGI — JUILLET 2026
+   Édition + alignement robuste (bloc entier)
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  /* ---------------------------------------------------------
+     Sauvegarde / restauration de la sélection
+     --------------------------------------------------------- */
+  let savedRange = null;
+
+  function saveSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (doc.contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  ['keyup', 'mouseup', 'input', 'focus'].forEach(evt => {
+    doc.addEventListener(evt, saveSelection);
+  });
+
+  function restoreSelection() {
+    if (!savedRange) return false;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    return true;
+  }
+
+  /* =========================================================
+     ALIGNEMENT ROBUSTE
+     ========================================================= */
+  const BLOCK_TAGS = ['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+                      'LI', 'BLOCKQUOTE', 'TD', 'TH'];
+
+  function getClosestBlock(node) {
+    while (node && node !== doc) {
+      if (BLOCK_TAGS.includes(node.tagName)) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function applyAlign(align) {
+    restoreSelection();
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+
+    const range = sel.getRangeAt(0);
+
+    let startNode = range.startContainer;
+    let endNode   = range.endContainer;
+    if (startNode.nodeType === Node.TEXT_NODE) startNode = startNode.parentNode;
+    if (endNode.nodeType   === Node.TEXT_NODE) endNode   = endNode.parentNode;
+
+    const startBlock = getClosestBlock(startNode);
+    const endBlock   = getClosestBlock(endNode);
+
+    if (!startBlock) return;
+
+    if (!endBlock || startBlock === endBlock) {
+      startBlock.style.textAlign = align;
+    } else {
+      let common = range.commonAncestorContainer;
+      if (common.nodeType === Node.TEXT_NODE) common = common.parentNode;
+
+      const candidates = common.querySelectorAll
+        ? common.querySelectorAll(BLOCK_TAGS.join(','))
+        : [];
+
+      candidates.forEach(b => {
+        try {
+          if (range.intersectsNode(b)) b.style.textAlign = align;
+        } catch (_) { /* ignore */ }
+      });
+
+      startBlock.style.textAlign = align;
+      endBlock.style.textAlign   = align;
+    }
+
+    sel.removeAllRanges();
+    sel.addRange(range);
+    saveSelection();
+  }
+
+  /* ---------------------------------------------------------
+     Boutons de la toolbar
+     --------------------------------------------------------- */
+  const alignMap = {
+    justifyLeft:   'left',
+    justifyCenter: 'center',
+    justifyRight:  'right',
+    justifyFull:   'justify'
+  };
+
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+
+    btn.addEventListener('click', () => {
+      const cmd = btn.dataset.cmd;
+
+      if (alignMap[cmd]) {
+        applyAlign(alignMap[cmd]);
+        return;
+      }
+
+      restoreSelection();
+      document.execCommand(cmd, false, null);
+      saveSelection();
+      doc.focus();
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Police
+     --------------------------------------------------------- */
+  const fontFamilySelect = container.querySelector('#fontFamily');
+  if (fontFamilySelect) {
+    fontFamilySelect.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      saveSelection();
+    });
+    fontFamilySelect.addEventListener('change', () => {
+      const family = fontFamilySelect.value;
+      if (!family) return;
+      restoreSelection();
+      document.execCommand('fontName', false, family);
+      saveSelection();
+      fontFamilySelect.value = '';
+      doc.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Taille
+     --------------------------------------------------------- */
+  const fontSizeInput = container.querySelector('#fontSize');
+  if (fontSizeInput) {
+    fontSizeInput.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      saveSelection();
+    });
+    fontSizeInput.addEventListener('change', () => {
+      const size = parseInt(fontSizeInput.value, 10);
+      if (!size) return;
+      restoreSelection();
+      document.execCommand('fontSize', false, '7');
+      doc.querySelectorAll('font[size="7"]').forEach(f => {
+        f.removeAttribute('size');
+        f.style.fontSize = size + 'pt';
+      });
+      saveSelection();
+      doc.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Impression / Réinitialisation
+     --------------------------------------------------------- */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser le document ? Les modifications seront perdues.')) return;
+        doc.innerHTML = initialState;
+        savedRange = null;
+      }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Raccourcis clavier
+     --------------------------------------------------------- */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 'j') { e.preventDefault(); applyAlign('justify'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  /* ---------------------------------------------------------
+     Collage en texte brut
+     --------------------------------------------------------- */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-compta_lettre_brh_pr_certification_dgi:', err);
+  }
+})();
+
+</script>

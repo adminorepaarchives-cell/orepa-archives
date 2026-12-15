@@ -1,0 +1,13 @@
+Django>=5.2,<5.3
+django-storages[s3]>=1.14.6,<2.0
+psycopg2-binary>=2.9.9
+python-dotenv>=1.0.1
+reportlab>=4.1.0
+pypdf>=5.0.0
+PyMuPDF>=1.24.0
+Pillow>=10.2.0
+dj-database-url>=2.2.0
+gunicorn>=22.0.0; sys_platform != "win32"
+whitenoise>=6.7.0
+waitress>=3.0,<4.0; sys_platform == "win32"
+cryptography>=43.0.0,<47.0.0

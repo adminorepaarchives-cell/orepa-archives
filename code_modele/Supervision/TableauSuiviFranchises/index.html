@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de suivi des franchises — H2O-B</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= BARRE D'OUTILS (non imprimée) ================= -->
+<div class="toolbar no-print">
+
+  <!-- Ligne 1 : mise en forme du texte -->
+  <div class="tb-row">
+    <span class="tb-title">Suivi des franchises — H2O-B</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline" title="Police">
+      Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+        <option value="'Courier New', monospace">Courier New</option>
+      </select>
+    </label>
+
+    <label class="tb-inline" title="Taille de police">
+      Taille
+      <input type="number" id="fontSize" min="6" max="48" step="1" value="9">
+    </label>
+
+    <label class="tb-color" title="Couleur de l'écriture">
+      Écriture
+      <input type="color" id="textColor" value="#000000">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+  </div>
+
+  <!-- Ligne 2 : couleurs de cases / lignes / colonnes -->
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Couleur de fond :</span>
+
+    <label class="tb-color" title="Couleur de remplissage">
+      Couleur
+      <input type="color" id="fillColor" value="#FFF2CC">
+    </label>
+
+    <button type="button" id="btnColorCell" class="tb-primary">Appliquer à la cellule</button>
+    <button type="button" id="btnColorRow" class="tb-secondary">Appliquer à la ligne</button>
+    <button type="button" id="btnColorCol" class="tb-secondary">Appliquer à la colonne</button>
+    <button type="button" id="btnColorClear" class="tb-danger">Effacer la couleur</button>
+  </div>
+
+  <!-- Ligne 3 : opérations sur le tableau -->
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+    <button type="button" id="btnAddRowAbove" class="tb-secondary">+ Ligne au-dessus</button>
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne en dessous</button>
+    <button type="button" id="btnDelRow" class="tb-danger">− Ligne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddColLeft" class="tb-secondary">+ Colonne à gauche</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne à droite</button>
+    <button type="button" id="btnDelCol" class="tb-danger">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeSelection" class="tb-merge">▣ Fusionner</button>
+    <button type="button" id="btnSplitCell" class="tb-merge">▢ Fractionner</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+    <button type="button" id="btnNewTable" class="tb-primary">+ Nouveau tableau</button>
+  </div>
+
+  <!-- Ligne 4 : divers -->
+  <div class="tb-row tb-row-2">
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF (paysage)</button>
+
+    <span class="tb-sep"></span>
+    <span class="tb-hint-inline">
+      Cliquez dans une cellule pour la sélectionner. Utilisez les boutons ci-dessus pour
+      colorer, fusionner, ajouter/supprimer des lignes/colonnes.
+    </span>
+  </div>
+
+  <div class="tb-hint">
+    <b>Sélection multiple :</b> cliquez dans une cellule puis faites glisser la souris pour sélectionner plusieurs cellules,
+    puis cliquez <b>▣ Fusionner</b>.
+  </div>
+</div>
+
+<!-- ================= DOCUMENT (tout est éditable) ================= -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <h1 class="doc-title">
+    B-AOI-No. 01-01/21 : ACQUISITION ET LIVRAISON DE MATERIELS ET D'ACCESSOIRES HYDRAULIQUES POUR 26 000 BRANCHEMENTS
+  </h1>
+
+  <p class="doc-line"><span class="meta-label">FOURNISSEUR :</span> GROUPEMENT H2O - B METERS</p>
+  <p class="doc-line"><span class="meta-label">Mise à jour :</span> Franchise #12 - 28/06/2023</p>
+
+  <table class="suivi tbl-editable" id="mainTable">
+    <thead>
+      <tr>
+        <th rowspan="2">FOURNITURES / MATERIELS<br>(prévus dans le contrat)</th>
+        <th rowspan="2">Quantité<br>(pc)</th>
+        <th rowspan="2">LOT / Code</th>
+        <th colspan="3">FRANCHISES / LIVRAISONS</th>
+        <th rowspan="2">BALANCE</th>
+      </tr>
+      <tr>
+        <th>#1 à #11</th>
+        <th>#12</th>
+        <th>TOTAL</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="section"><td colspan="7">Conduites PEHD</td></tr>
+      <tr><td>Tuyau Polyéthylène PE100 PN16 20 mm - 1/2"</td><td>199000 ml</td><td>LOT 1 1.20</td><td>199000</td><td></td><td>199000</td><td>0</td></tr>
+      <tr><td>Tuyau Polyéthylène PE100 PN16 25 mm - 3/4"</td><td>18560 ml</td><td>LOT 1 1.52</td><td>18600</td><td></td><td>18600</td><td>0</td></tr>
+      <tr><td>Tuyau Polyéthylène PE100 PN16 50 mm - 1.1/2"</td><td>3360 ml</td><td>LOT 1 1.72</td><td>3400</td><td></td><td>3400</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Colliers de prise et Accessoires plastiques</td></tr>
+      <tr><td>Collier de prise PP 1.1/2" 50 mm x 1/2" PN16</td><td>5438 u</td><td>LOT 1 1.07</td><td>5438</td><td></td><td>5438</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 2" 63 mm x 1/2" PN16</td><td>4307 u</td><td>LOT 1 1.08</td><td>4307</td><td></td><td>4307</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 4" 110 mm x 1/2" PN16</td><td>4543 u</td><td>LOT 1 1.09</td><td>4543</td><td></td><td>4543</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 6" 160 mm x 1" PN10</td><td>1783 u</td><td>LOT 1 1.10</td><td>1783</td><td></td><td>1783</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 200 mm x 1" PN6</td><td>287 u</td><td>LOT 1 1.11</td><td>287</td><td></td><td>287</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 8" 225 mm x 1" PN6</td><td>325 u</td><td>LOT 1 1.12</td><td>325</td><td></td><td>325</td><td>0</td></tr>
+      <tr><td>Réducteur fileté (bushing) M 1" x F 1/2" pour colliers 1.10 à 1.12</td><td>2395 u</td><td>LOT 1 1.13</td><td>2395</td><td></td><td>2395</td><td>0</td></tr>
+      <tr><td>Adaptateur compression 20 mm x 1/2" mâle PN16</td><td>41146 u</td><td>LOT 1 1.134</td><td>41146</td><td></td><td>41146</td><td>0</td></tr>
+      <tr><td>Coude 90° compression 20x20 mm PN16</td><td>82292 u</td><td>LOT 1 1.14</td><td>82292</td><td></td><td>82292</td><td>0</td></tr>
+      <tr><td>Adaptateur compression 20 mm x 1/2" femelle PN16</td><td>41146 u</td><td>LOT 1 1.15</td><td>41146</td><td></td><td>41146</td><td>0</td></tr>
+      <tr><td>Rouleau Tefon 1/2" x 12 x 0.076</td><td>5800 roul.</td><td>LOT 1 1.18</td><td>5800</td><td></td><td>5800</td><td>0</td></tr>
+      <tr><td>Adaptateur compression 20 mm x 1/2" mâle PN16</td><td>41146 u</td><td>LOT 1 1.19</td><td>41146</td><td></td><td>41146</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 1.1/2" 50 mm x 3/4" PN16</td><td>257 u</td><td>LOT 1 1.37</td><td>257</td><td></td><td>257</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 2" 63 mm x 3/4" PN16</td><td>755 u</td><td>LOT 1 1.38</td><td>755</td><td></td><td>755</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 3" 90 mm x 3/4" PN16</td><td>40 u</td><td>LOT 1 1.39</td><td>40</td><td></td><td>40</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 4" 110 mm x 3/4" PN16</td><td>794 u</td><td>LOT 1 1.40</td><td>794</td><td></td><td>794</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 125 mm x 3/4" PN10</td><td>50 u</td><td>LOT 1 1.41</td><td>50</td><td></td><td>50</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 6" 160 mm x 1" PN10</td><td>333 u</td><td>LOT 1 1.42</td><td>333</td><td></td><td>333</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 200 mm x 1" PN6</td><td>83 u</td><td>LOT 1 1.43</td><td>83</td><td></td><td>83</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 8" 225 mm x 1" PN6</td><td>80 u</td><td>LOT 1 1.44</td><td>80</td><td></td><td>80</td><td>0</td></tr>
+      <tr><td>Réducteur fileté (bushing) M 1" x F 3/4" pour colliers 1.42 à 1.44</td><td>496 u</td><td>LOT 1 1.45</td><td>496</td><td></td><td>496</td><td>0</td></tr>
+      <tr><td>Adaptateur compression 25 mm x 3/4" mâle PN16</td><td>11960 u</td><td>LOT 1 1.45</td><td>11960</td><td></td><td>11960</td><td>0</td></tr>
+      <tr><td>Coude 90° compression 25x25 mm PN16</td><td>11690 u</td><td>LOT 1 1.46</td><td>11690</td><td></td><td>11690</td><td>0</td></tr>
+      <tr><td>Adaptateur compression 25 mm x 3/4" femelle PN16</td><td>6460 u</td><td>LOT 1 1.47</td><td>6460</td><td></td><td>6460</td><td>0</td></tr>
+      <tr><td>Manchon compression 25 mm PN16</td><td>2640 u</td><td>LOT 1 1.50</td><td>2640</td><td></td><td>2640</td><td>0</td></tr>
+      <tr><td>Réducteur compression 25 x 20 mm PN16</td><td>1500 u</td><td>LOT 1 1.51</td><td>1500</td><td></td><td>1500</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 4" 110 mm x 1.1/2" PN10</td><td>63 u</td><td>LOT 1 1.60</td><td>63</td><td></td><td>63</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 6" 160 mm x 1.1/2" PN10</td><td>23 u</td><td>LOT 1 1.61</td><td>23</td><td></td><td>23</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 200 mm x 1"1/2 PN6</td><td>5 u</td><td>LOT 1 1.62</td><td>5</td><td></td><td>5</td><td>0</td></tr>
+      <tr><td>Collier de prise PP 8" 225 mm x 1"1/2 PN6</td><td>6 u</td><td>LOT 1 1.63</td><td>0</td><td>0</td><td>6</td><td>6</td></tr>
+      <tr><td>Adaptateur compression 50 mm x 1.1/2" femelle PN16</td><td>147 u</td><td>LOT 1 1.65</td><td>55</td><td>5</td><td>59</td><td>88</td></tr>
+      <tr><td>Coude 90° compression 50 mm x F 1.1/2" PN16</td><td>441 u</td><td>LOT 1 1.66</td><td>441</td><td></td><td>441</td><td>0</td></tr>
+      <tr><td>Réducteur fileté (bushing) M 1"1/2 x F 3/4"</td><td>147 u</td><td>LOT 1 1.67</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+      <tr><td>Manchon compression 50 mm PN16</td><td>294 u</td><td>LOT 1 1.71</td><td>294</td><td></td><td>294</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Colliers de prise fonte</td></tr>
+      <tr><td>Collier de prise fonte DN50 x PB M40 tol. 63-74 mm</td><td>180 u</td><td>LOT 1 1.01</td><td>180</td><td></td><td>180</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x PB M40 tol. 110-135 mm</td><td>51 u</td><td>LOT 1 1.02</td><td>51</td><td></td><td>51</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN60 x PB M40 tol. 75-89 mm</td><td>8 u</td><td>LOT 1 1.03</td><td>8</td><td></td><td>8</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x PB M40 tol. 110-135 mm</td><td>83 u</td><td>LOT 1 1.04</td><td>83</td><td></td><td>83</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN150 x PB M40 tol. 160-175 mm</td><td>180 u</td><td>LOT 1 1.05</td><td>180</td><td></td><td>180</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN200 x PB M40 tol. 212-233 mm</td><td>165 u</td><td>LOT 1 1.06</td><td>165</td><td></td><td>165</td><td>0</td></tr>
+      <tr><td>Réducteur laiton M40 x 1/2" pour colliers 1.01 à 1.06</td><td>667 u</td><td>LOT 1 1.07</td><td>667</td><td></td><td>667</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN50 x PB M40 tol. 63-74 mm</td><td>23 u</td><td>LOT 1 1.24</td><td>23</td><td></td><td>23</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x PB M40 tol. 110-135 mm</td><td>6 u</td><td>LOT 1 1.25</td><td>6</td><td></td><td>6</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN60 x PB M40 tol. 75-89 mm</td><td>1 u</td><td>LOT 1 1.26</td><td>1</td><td></td><td>1</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x PB M40 tol. 110-135 mm</td><td>10 u</td><td>LOT 1 1.27</td><td>10</td><td></td><td>10</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN150 x PB M40 tol. 160-175 mm</td><td>22 u</td><td>LOT 1 1.28</td><td>22</td><td></td><td>22</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN200 x PB M40 tol. 212-233 mm</td><td>21 u</td><td>LOT 1 1.29</td><td>21</td><td></td><td>21</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 50 mm ISO x PB M40</td><td>2878 u</td><td>LOT 1 1.30</td><td>2878</td><td></td><td>2878</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 200 mm ISO x PB M40</td><td>99 u</td><td>LOT 1 1.31</td><td>99</td><td></td><td>99</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 63 mm ISO x PB M40</td><td>883 u</td><td>LOT 1 1.32</td><td>883</td><td></td><td>883</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 110 mm ISO x PB M40</td><td>1490 u</td><td>LOT 1 1.33</td><td>1490</td><td></td><td>1490</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 125 mm ISO x PB M40</td><td>40 u</td><td>LOT 1 1.34</td><td>40</td><td></td><td>40</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 160 mm ISO x PB M40</td><td>520 u</td><td>LOT 1 1.35</td><td>520</td><td></td><td>520</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN200 x PB M40 tol. 212-233 mm</td><td>40 u</td><td>LOT 1 1.36</td><td>40</td><td></td><td>40</td><td>0</td></tr>
+      <tr><td>Réducteur laiton M40 x 1/2" pour colliers 1.24 à 1.36</td><td>6033 u</td><td>LOT 1 1.60</td><td>33</td><td>6003</td><td>6033</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x GB M55 tol. 110-135 mm</td><td>1 u</td><td>LOT 1 1.53</td><td>1</td><td></td><td>1</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN100 x GB M55 tol. 110-135 mm</td><td>2 u</td><td>LOT 1 1.54</td><td>2</td><td></td><td>2</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN150 x GB M55 tol. 160-175 mm</td><td>4 u</td><td>LOT 1 1.55</td><td>4</td><td></td><td>4</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte DN200 x GB M55 tol. 212-233 mm</td><td>3 u</td><td>LOT 1 1.56</td><td>3</td><td></td><td>3</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 110 mm ISO x GB M55</td><td>6 u</td><td>LOT 1 1.57</td><td>6</td><td></td><td>6</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 160 mm ISO x GB M55</td><td>6 u</td><td>LOT 1 1.58</td><td>6</td><td></td><td>6</td><td>0</td></tr>
+      <tr><td>Collier de prise fonte 200 mm ISO x GB M55</td><td>106 u</td><td>LOT 1 1.59</td><td>106</td><td></td><td>106</td><td>0</td></tr>
+      <tr><td>Réducteur laiton M55 x 1"/1/2 pour colliers 1.53 à 1.59</td><td>128 u</td><td>LOT 1 1.60</td><td>128</td><td></td><td>128</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Bagues antifraude</td></tr>
+      <tr><td>Bague plastique antifraude p/ compteur DN15 1/2"</td><td>24573 u</td><td>LOT 2 1.01</td><td>24573</td><td></td><td>24573</td><td>0</td></tr>
+      <tr><td>Bague plastique antifraude p/ compteur DN20 3/4"</td><td>1280 u</td><td>LOT 2 1.08</td><td>1280</td><td></td><td>1280</td><td>0</td></tr>
+      <tr><td>Bague plastique antifraude p/ compteur DN40 1"/1/2</td><td>147 u</td><td>LOT 2 1.15</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Boîtiers compteurs</td></tr>
+      <tr><td>Boîte compteur plastique pour DN15 et DN 20</td><td>24350 u</td><td>LOT 2 1.06</td><td>24350</td><td></td><td>24350</td><td>0</td></tr>
+      <tr><td>Boîte compteur plastique pour DN15 et DN 20</td><td>1200 u</td><td>LOT 2 1.13</td><td>1200</td><td></td><td>1200</td><td>0</td></tr>
+      <tr><td>Clé en té pour boîte compteur plastique pour DN15 et DN 20</td><td>270 u</td><td>LOT 3 1.13</td><td>270</td><td></td><td>270</td><td>0</td></tr>
+      <tr><td>Boîte compteur plastique pour DN40</td><td>100 u</td><td>LOT 2 1.20</td><td>100</td><td></td><td>100</td><td>0</td></tr>
+      <tr><td>Boîtier compteur fonte 17.5/8" x 11.1/2" x 9.1/2"</td><td>23 u</td><td>LOT 2 1.05</td><td>0</td><td>23</td><td>23</td><td>0</td></tr>
+      <tr><td>Boîtier compteur fonte 17.5/8" x 11.1/2" x 9.1/2"</td><td>30 u</td><td>LOT 2 1.12</td><td>0</td><td>30</td><td>30</td><td>0</td></tr>
+      <tr><td>Boîtier compteur fonte 20.1/8" x 10.1/2" x 12"</td><td>20 u</td><td>LOT 2 1.19</td><td>0</td><td>20</td><td>20</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Compteurs, joints, raccords</td></tr>
+      <tr><td>Joint caoutchouc EPDM pour compteur DN15</td><td>24573 u</td><td>LOT 2 1.02</td><td>24574</td><td></td><td>24574</td><td>0</td></tr>
+      <tr><td>Compteur vit. multijets dry BM GMDM-I 1/2" DN15 MID R100H</td><td>24573 u</td><td>LOT 2 1.03</td><td>24573</td><td></td><td>24573</td><td>0</td></tr>
+      <tr><td>Raccord p/ compteur DN15 - 3/4" x 1/2"</td><td>24573 u</td><td>LOT 2 1.04</td><td>24574</td><td></td><td>24574</td><td>0</td></tr>
+      <tr><td>Joint caoutchouc EPDM pour compteur DN20</td><td>1280 u</td><td>LOT 2 1.09</td><td>1280</td><td></td><td>1280</td><td>0</td></tr>
+      <tr><td>Compteur vit. multijets dry BM GMDM-I 3/4" DN20 MID R100H</td><td>1280 u</td><td>LOT 2 1.10</td><td>1280</td><td></td><td>1280</td><td>0</td></tr>
+      <tr><td>Raccord p/ compteur DN20 - 1" x 3/4"</td><td>1280 u</td><td>LOT 2 1.11</td><td>1280</td><td></td><td>1280</td><td>0</td></tr>
+      <tr><td>Compteur vit. multijets dry BM GMDM-I 1"1/2 DN40 MID R100H</td><td>147 u</td><td>LOT 2 1.16</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+      <tr><td>Joint caoutchouc EPDM pour compteur DN40</td><td>147 u</td><td>LOT 2 1.18</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Robinetterie et accessoires compteurs</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN15 1/2" M x 3/4" PN40</td><td>24573 u</td><td>LOT 1 1.16</td><td>24573</td><td></td><td>24573</td><td>0</td></tr>
+      <tr><td>Robinet de puisage à boule 1/2" NPT</td><td>20573 u</td><td>LOT 1 1.17</td><td>20573</td><td></td><td>20573</td><td>0</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN20 3/4" M x 1" PN40</td><td>1230 u</td><td>LOT 1 1.48</td><td>1230</td><td></td><td>1230</td><td>0</td></tr>
+      <tr><td>Robinet de puisage à boule 3/4" NPT</td><td>1230 u</td><td>LOT 1 1.49</td><td>1230</td><td></td><td>1230</td><td>0</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN40 M 1"/1/2</td><td>147 u</td><td>LOT 1 1.64</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+      <tr><td>Rail inox p/compteur DN15</td><td>200 u</td><td>LOT 2 1.07</td><td>200</td><td></td><td>200</td><td>0</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN15 pour item 1.07</td><td>200 u</td><td>LOT 2</td><td>0</td><td>200</td><td>200</td><td>0</td></tr>
+      <tr><td>Coupling télescopique 35mm p/compteur DN15 pour item 1.07</td><td>200 u</td><td>LOT 2</td><td>0</td><td>200</td><td>200</td><td>0</td></tr>
+      <tr><td>Rail inox p/compteur DN20</td><td>50 u</td><td>LOT 2 1.14</td><td>0</td><td>50</td><td>50</td><td>0</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN20 pour item 1.14</td><td>50 u</td><td>LOT 2</td><td>0</td><td>50</td><td>50</td><td>0</td></tr>
+      <tr><td>Coupling télescopique 35mm p/compteur DN20 pour item 1.14</td><td>50 u</td><td>LOT 2</td><td>0</td><td>50</td><td>50</td><td>0</td></tr>
+      <tr><td>Clapet antipollution p/compteur DN40 M 1"/1/2</td><td>147 u</td><td>LOT 2 1.17</td><td>0</td><td>147</td><td>147</td><td>0</td></tr>
+      <tr><td>Rail inox p/compteur DN40</td><td>27 u</td><td>LOT 2 1.21</td><td>0</td><td>27</td><td>27</td><td>0</td></tr>
+      <tr><td>Robinet antifraude p/ compteur DN40 pour item 1.21</td><td>27 u</td><td>LOT 2</td><td>0</td><td>27</td><td>27</td><td>0</td></tr>
+      <tr><td>Clapet antipollution p/compteur DN40 pour item 1.21</td><td>27 u</td><td>LOT 2</td><td>0</td><td>27</td><td>27</td><td>0</td></tr>
+      <tr><td>Clé de manœuvre pour robinet sécurisé antifraude</td><td>127 u</td><td>LOT 3 1.12</td><td>0</td><td>127</td><td>127</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Vannes plastiques</td></tr>
+      <tr><td>Vanne à boule PE x PE 20 mm tête carrée</td><td>14000 u</td><td>LOT 1 1.21</td><td>14000</td><td></td><td>14000</td><td>0</td></tr>
+      <tr><td>Vanne à boule PE 50 mm x M 1.1/2" tête carrée</td><td>147 u</td><td>LOT 1 1.68</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Bouches à clé et tubes allonges</td></tr>
+      <tr><td>Tête bouche à clé fonte p/branchement tampon polyamide DI95mm</td><td>14000 u</td><td>LOT 1 1.22</td><td>14000</td><td></td><td>14000</td><td>0</td></tr>
+      <tr><td>Tête bouche à clé fonte p/branchement tampon polyamide DI95mm</td><td>147 u</td><td>LOT 1 1.69</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+      <tr><td>Tube allonge PVC DE 90 mm L 800 mm pour bouche à clé</td><td>14000 u</td><td>LOT 1 1.23</td><td>14000</td><td></td><td>14000</td><td>0</td></tr>
+      <tr><td>Tube allonge PVC DE 90 mm L 800 mm pour bouche à clé</td><td>147 u</td><td>LOT 1 1.70</td><td>147</td><td></td><td>147</td><td>0</td></tr>
+
+      <tr class="section"><td colspan="7">Outillage</td></tr>
+      <tr><td>Machine à percer en charge</td><td>57 u</td><td>LOT 3 1.01</td><td>57</td><td></td><td>57</td><td>0</td></tr>
+      <tr><td>Clé pour raccords Connecto® 16 à 75 mm</td><td>90 u</td><td>LOT 3 1.02</td><td>90</td><td></td><td>90</td><td>0</td></tr>
+      <tr><td>Clé pour raccords Connecto® 16 à 75 mm</td><td>10 u</td><td>LOT 3 1.03</td><td>10</td><td></td><td>10</td><td>0</td></tr>
+      <tr><td>Grattoir manuel p/tuyaux PEHD</td><td>90 u</td><td>LOT 3 1.04</td><td>90</td><td></td><td>90</td><td>0</td></tr>
+      <tr><td>Ciseau coupe-tuyaux max 42 mm</td><td>90 u</td><td>LOT 3 1.05</td><td>90</td><td></td><td>90</td><td>0</td></tr>
+      <tr><td>Ciseau coupe-tuyaux max 63 mm</td><td>24 u</td><td>LOT 3 1.06</td><td>24</td><td></td><td>24</td><td>0</td></tr>
+      <tr><td>Chamfrein p/ tuyaux 20 mm</td><td>72 u</td><td>LOT 3 1.07</td><td>72</td><td></td><td>72</td><td>0</td></tr>
+      <tr><td>Chamfrein p/ tuyaux 25 mm</td><td>28 u</td><td>LOT 3 1.08</td><td>28</td><td></td><td>28</td><td>0</td></tr>
+      <tr><td>Chamfrein p/ tuyaux 20-63 mm</td><td>18 u</td><td>LOT 3 1.09</td><td>18</td><td></td><td>18</td><td>0</td></tr>
+      <tr><td>Clé de fontainier en T carre 30 x 30 L=1,5 m</td><td>127 u</td><td>LOT 3 1.10</td><td>127</td><td></td><td>127</td><td>0</td></tr>
+      <tr><td>Clé de fontainier en T carre 30 x 30 L=1,5 m</td><td>15 u</td><td>LOT 3 1.11</td><td>15</td><td></td><td>15</td><td>0</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

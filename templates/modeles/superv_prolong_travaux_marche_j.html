@@ -1,0 +1,972 @@
+<style>
+/* =========================================================
+   ORDRE DE SERVICE 010 — PROLONGATION DÉLAI
+   ========================================================= */
+#model-holder-superv_prolong_travaux_marche_j {
+--border:       #000;
+  --gray-bar:     #d0d0d0;
+  --gray-bar-2:   #c8c8c8;
+  --muted:        #555;
+  --page-bg:      #ffffff;
+  --body-bg:      #e9eef3;
+  --font-serif:   "Cambria", "Georgia", "Times New Roman", serif;
+  --font-sans:    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+#model-holder-superv_prolong_travaux_marche_j * {
+box-sizing: border-box;
+}
+#model-holder-superv_prolong_travaux_marche_j, #model-holder-superv_prolong_travaux_marche_j {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: var(--font-serif);
+  color: #111;
+}
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+#model-holder-superv_prolong_travaux_marche_j .toolbar {
+position: sticky; top: 0; z-index: 1000;
+  background: #fff;
+  border-bottom: 1px solid #c9c9c9;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+  font-family: var(--font-sans);
+}
+#model-holder-superv_prolong_travaux_marche_j .tb-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#model-holder-superv_prolong_travaux_marche_j .tb-row-2 {
+margin-top: 8px;
+}
+#model-holder-superv_prolong_travaux_marche_j .tb-title {
+font-weight: 700; color: #1a3a6e; margin-right: 6px; font-size: 14px;
+}
+#model-holder-superv_prolong_travaux_marche_j .tb-label {
+font-size: 12.5px; color: #333; font-weight: 600;
+}
+#model-holder-superv_prolong_travaux_marche_j .tb-sep {
+display: inline-block; width: 1px; height: 22px;
+  background: #c9c9c9; margin: 0 6px;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar button {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+  transition: background 0.15s, border-color 0.15s;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar button:hover {
+background: #eaf1fb; border-color: #9bb4d6;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar .tb-print {
+background: #1a3a6e; color: #fff; border-color: #1a3a6e;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar .tb-print:hover {
+background: #102a52;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar .tb-primary {
+background: #1a3a6e; color: #fff; border-color: #1a3a6e;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar .tb-primary:hover {
+background: #102a52;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar .tb-secondary {
+background: #eef3fa; border-color: #9bb4d6; color: #1a3a6e;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar .tb-merge {
+background: #e9f5ec; border-color: #7fb98a; color: #1f5c2c;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar .tb-merge:hover {
+background: #d8ecdd;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar .tb-danger {
+background: #fdecec; border-color: #e8b5b5; color: #a01c1c;
+}
+#model-holder-superv_prolong_travaux_marche_j .toolbar .tb-danger:hover {
+background: #f9d9d9;
+}
+#model-holder-superv_prolong_travaux_marche_j .tb-inline {
+display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid #c9c9c9;
+  border-radius: 6px; padding: 4px 8px;
+}
+#model-holder-superv_prolong_travaux_marche_j .tb-inline select, #model-holder-superv_prolong_travaux_marche_j .tb-inline input[type="number"] {
+padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid #c9c9c9; border-radius: 4px; background: #fff;
+}
+#model-holder-superv_prolong_travaux_marche_j .tb-inline input[type="number"] {
+width: 50px;
+}
+/* =========================================================
+   DOCUMENT
+   ========================================================= */
+#model-holder-superv_prolong_travaux_marche_j #doc {
+width: 210mm;
+  margin: 24px auto 60px;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #111;
+  outline: none;
+}
+#model-holder-superv_prolong_travaux_marche_j .sheet {
+background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm 20mm 18mm;
+  margin: 0 auto 20px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  page-break-after: always;
+  break-after: page;
+}
+#model-holder-superv_prolong_travaux_marche_j .sheet:last-child {
+page-break-after: auto;
+}
+/* ---------- Titre principal (bandeau gris) ---------- */
+#model-holder-superv_prolong_travaux_marche_j .doc-title {
+font-size: 12.5pt;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 22px;
+  letter-spacing: 0.4px;
+  line-height: 1.4;
+  color: #111;
+  background: var(--gray-bar);
+  padding: 6px 10px;
+}
+/* =========================================================
+   TABLEAUX ADMINISTRATIFS
+   ========================================================= */
+#model-holder-superv_prolong_travaux_marche_j table.os-tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 14px;
+  font-size: 10.5pt;
+  table-layout: fixed;
+  border: 1px solid var(--border);
+}
+/* En-tête de section (bandeau gris) */
+#model-holder-superv_prolong_travaux_marche_j table.os-tbl tr.header-row th {
+background: var(--gray-bar-2);
+  color: #111;
+  font-weight: 700;
+  text-align: left;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  font-size: 10.5pt;
+}
+/* Cellules de contenu */
+#model-holder-superv_prolong_travaux_marche_j table.os-tbl td {
+border: 1px solid var(--border);
+  padding: 8px 12px;
+  vertical-align: top;
+  color: #111;
+  text-align: center;
+  line-height: 1.45;
+  font-size: 10.5pt;
+}
+#model-holder-superv_prolong_travaux_marche_j table.os-tbl td.centered {
+text-align: center;
+}
+#model-holder-superv_prolong_travaux_marche_j table.os-tbl td.half {
+width: 50%;
+  text-align: center;
+  padding: 10px 12px;
+}
+/* =========================================================
+   SECTIONS (A, B, C, ACCUSE DE RECEPTION) — bandeau gris
+   ========================================================= */
+#model-holder-superv_prolong_travaux_marche_j .section-title {
+font-size: 11pt;
+  font-weight: 700;
+  margin: 18px 0 12px;
+  color: #111;
+  background: var(--gray-bar);
+  padding: 5px 10px;
+}
+/* =========================================================
+   PARAGRAPHES ET LISTES
+   ========================================================= */
+#model-holder-superv_prolong_travaux_marche_j p {
+margin: 0 0 10px; text-align: justify; hyphens: auto;
+}
+#model-holder-superv_prolong_travaux_marche_j .os-list {
+margin: 6px 0 10px 22px; padding-left: 10px;
+}
+#model-holder-superv_prolong_travaux_marche_j .os-list li {
+margin-bottom: 4px;
+}
+#model-holder-superv_prolong_travaux_marche_j .os-checks {
+list-style: none; margin: 8px 0 12px 0; padding-left: 0;
+}
+#model-holder-superv_prolong_travaux_marche_j .os-checks li {
+margin-bottom: 6px; padding-left: 4px; text-align: justify;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+#model-holder-superv_prolong_travaux_marche_j .os-checks .checkbox {
+flex-shrink: 0;
+  font-size: 13pt;
+  line-height: 1;
+  color: #111;
+}
+#model-holder-superv_prolong_travaux_marche_j .os-bullets {
+margin: 8px 0 14px 22px; padding-left: 10px;
+}
+#model-holder-superv_prolong_travaux_marche_j .os-bullets li {
+margin-bottom: 8px; text-align: justify;
+}
+#model-holder-superv_prolong_travaux_marche_j .emphasis {
+font-weight: 600;
+  text-align: left;
+  margin: 10px 0;
+}
+#model-holder-superv_prolong_travaux_marche_j .italic {
+font-style: italic;
+}
+/* Petite boîte pour "M. Jean Gérard JEANTY..." sur la page 3 */
+#model-holder-superv_prolong_travaux_marche_j table.name-box {
+border: 1px solid var(--border);
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0 14px;
+}
+#model-holder-superv_prolong_travaux_marche_j table.name-box td.name-box-cell {
+border: 1px solid var(--border);
+  padding: 8px 12px;
+  font-size: 10.5pt;
+  text-align: left;
+  line-height: 1.45;
+}
+/* =========================================================
+   PAGE 4 : boîte "Le :"
+   ========================================================= */
+#model-holder-superv_prolong_travaux_marche_j table.le-tbl {
+width: 100%;
+  border: 1px solid var(--border);
+  border-collapse: collapse;
+  margin: 0 0 22px;
+}
+#model-holder-superv_prolong_travaux_marche_j table.le-tbl td {
+border: 1px dashed #999;
+  padding: 6px 10px;
+  font-size: 11pt;
+  vertical-align: top;
+}
+#model-holder-superv_prolong_travaux_marche_j table.le-tbl .le-lbl {
+width: 12%; font-weight: 700;
+}
+#model-holder-superv_prolong_travaux_marche_j table.le-tbl .le-val {
+height: 60px;
+}
+#model-holder-superv_prolong_travaux_marche_j table.le-tbl td.le-caption {
+text-align: center;
+  font-style: italic;
+  padding: 14px 10px;
+  color: #333;
+  border: 1px solid var(--border);
+  border-top: 1px dashed #999;
+}
+/* =========================================================
+   BAS DE PAGE
+   ========================================================= */
+#model-holder-superv_prolong_travaux_marche_j .os-ref {
+margin: 2px 0;
+}
+#model-holder-superv_prolong_travaux_marche_j .page-number {
+margin-top: 40px;
+  text-align: right;
+  font-size: 10.5pt;
+  color: #333;
+}
+#model-holder-superv_prolong_travaux_marche_j .closing {
+margin-top: 30px;
+  text-align: right;
+  font-weight: 600;
+}
+/* =========================================================
+   SÉLECTION DE CELLULE
+   ========================================================= */
+#model-holder-superv_prolong_travaux_marche_j #doc table td.cell-selected, #model-holder-superv_prolong_travaux_marche_j #doc table th.cell-selected {
+outline: 2px solid #1a7ee0;
+  outline-offset: -2px;
+  background-image: linear-gradient(rgba(26,126,224,0.10), rgba(26,126,224,0.10));
+}
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page {
+size: A4 portrait; margin: 18mm 16mm 18mm 16mm;
+}
+@media print {
+#model-holder-superv_prolong_travaux_marche_j {
+background: #fff;
+}
+#model-holder-superv_prolong_travaux_marche_j .no-print, #model-holder-superv_prolong_travaux_marche_j .toolbar {
+display: none !important;
+}
+#model-holder-superv_prolong_travaux_marche_j #doc {
+width: auto; margin: 0; padding: 0; font-size: 11pt;
+}
+#model-holder-superv_prolong_travaux_marche_j .sheet {
+width: auto; min-height: auto; margin: 0; padding: 0;
+    box-shadow: none; page-break-after: always;
+}
+#model-holder-superv_prolong_travaux_marche_j .sheet:last-child {
+page-break-after: auto;
+}
+/* Forcer l'impression des fonds gris */
+#model-holder-superv_prolong_travaux_marche_j .doc-title, #model-holder-superv_prolong_travaux_marche_j .section-title, #model-holder-superv_prolong_travaux_marche_j table.os-tbl tr.header-row th {
+-webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+#model-holder-superv_prolong_travaux_marche_j #doc table td.cell-selected, #model-holder-superv_prolong_travaux_marche_j #doc table th.cell-selected {
+outline: none; background-image: none;
+}
+
+}
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+#model-holder-superv_prolong_travaux_marche_j #doc {
+width: 100%;
+}
+#model-holder-superv_prolong_travaux_marche_j .sheet {
+width: 100%; min-height: auto; padding: 14px; margin: 12px 0;
+}
+#model-holder-superv_prolong_travaux_marche_j .doc-title {
+font-size: 11pt;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-superv_prolong_travaux_marche_j">
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Ordre de Service 010</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline" title="Police">
+      Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline" title="Taille">
+      Taille
+      <input type="number" id="fontSize" min="6" max="48" step="1" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne</button>
+    <button type="button" id="btnDelRow" class="tb-danger">− Ligne</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne</button>
+    <button type="button" id="btnDelCol" class="tb-danger">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeSelection" class="tb-merge">▣ Fusionner</button>
+    <button type="button" id="btnSplitCell" class="tb-merge">▢ Fractionner</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+    <button type="button" id="btnNewTable" class="tb-primary">+ Nouveau tableau</button>
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===================================================== -->
+  <!-- ==================== PAGE 1 ========================= -->
+  <!-- ===================================================== -->
+  <section class="sheet">
+
+    <h1 class="doc-title">ORDRE DE SERVICE 010<br>PROLONGATION DELAI D'ACHEVEMENT DES TRAVAUX</h1>
+
+    <!-- ===== Identifiants ===== -->
+    <table class="os-tbl">
+      <tbody>
+        <tr class="header-row"><th colspan="2">Identifiants</th></tr>
+        <tr>
+          <td colspan="2" class="centered">
+            OREPA Ouest - DINEPA<br>
+            #9. Delmas 65<br>
+            P-AU-P, Haïti
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===== Objet du marché ===== -->
+    <table class="os-tbl">
+      <tbody>
+        <tr class="header-row"><th colspan="2">Objet du marché :</th></tr>
+        <tr>
+          <td colspan="2" class="centered">
+            <strong>Marché No. : T-AOI-No. 11-03/20</strong><br>
+            <strong>Marché J : Réseau De Distribution</strong><br>
+            Travaux de Renforcement/ Extension complémentaire de la desserte en Eau Potable de la Région Métropolitaine de Port-au-Prince.<br>
+            Vivy-Mitchell/Dos-Morne
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===== Destinataire ===== -->
+    <table class="os-tbl">
+      <tbody>
+        <tr class="header-row"><th colspan="2">Destinataire</th></tr>
+        <tr>
+          <td colspan="2" class="centered">
+            <strong>M. Jean Gérard JEANTY, Ing</strong><br>
+            Représentant du Groupement STP ACUSTER-TEMPO Construction-CANTERAS DE EJEA S.L.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===== Emetteur (grille 2x2) ===== -->
+    <table class="os-tbl">
+      <tbody>
+        <tr class="header-row"><th colspan="2">Emetteur</th></tr>
+        <tr>
+          <td class="half">
+            <strong>Mackenson Calixte CHARLES, Ing</strong><br>
+            Pour la <u>Cellule de supervision des travaux, OREPA Ouest</u>
+          </td>
+          <td class="half">
+            <strong>Pascal ADONIS, Ing</strong><br>
+            Chef de Projet <u>PAP 3 OREPA Ouest</u>
+          </td>
+        </tr>
+        <tr>
+          <td class="half">
+            <strong>Jacquard DESORMEAUX, Ing</strong><br>
+            Directeur Technique et d'exploitation OREPA Ouest
+          </td>
+          <td class="half">
+            <strong>Karl-Eddy THELUSMA, Ing</strong><br>
+            Directeur OREPA Ouest
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- ==================== PAGE 2 ========================= -->
+  <!-- ===================================================== -->
+  <section class="sheet">
+
+    <h2 class="section-title">A. OBJET DE LA NOTIFICATION</h2>
+
+    <p>Le présent OS n°10 concerne :</p>
+
+    <ol class="os-list">
+      <li>La prolongation du délai d'exécution des travaux ;</li>
+    </ol>
+
+    <ul class="os-checks">
+      <li><span class="checkbox">☒</span> Suite à la notification d'attribution du marché ;</li>
+      <li><span class="checkbox">☒</span> Conformément aux dispositions prévues au contrat signé le 22 avril 2021 et autres règlements de la République d'Haïti ;</li>
+      <li><span class="checkbox">☒</span> Le Groupement STP ACUSTER-TEMPO Construction-CANTERAS DE EJEA S.L. se voit notifier les dispositions suivantes :</li>
+    </ul>
+
+    <p class="emphasis">
+      Prolongation du délai d'exécution des travaux jusqu'au <u>28 février 2026</u>.
+    </p>
+
+    <p>
+      Cette démarche fait suite à la demande du groupement <u>STP ACUSTER-TEMPO Construction-
+      CANTERAS DE EJEA S.L.</u> soutenu par les éléments suivant :
+    </p>
+
+    <ul class="os-bullets">
+      <li>Compte tenu de la soumission d'un nouveau chronogramme d'exécution des travaux, qui traduit la fin complète des travaux à cette date ;</li>
+      <li>Considérant que la signature de l'OS 009, prorogeant le délai d'exécution des travaux jusqu'au 31 octobre 2025, n'a pas été respectée, puisque la situation de dédouanement des conduites reste jusqu'à présent inchangée ;</li>
+      <li>Considérant que la soumission d'un nouveau chronogramme, allant du 1<sup>er</sup> novembre 2025 au 28 février 2026, a été jugée acceptable et validée par la <u>Supervision du projet PaP3</u> ;</li>
+      <li>Considérant que les perturbations de la chaîne d'approvisionnement : Les zones de conflit entravent l'acheminement des matériaux depuis aux fournisseurs, occasionnant des retards importants dans l'approvisionnement des chantiers ;</li>
+      <li>Considérant que les restrictions horaires : La limitation des horaires de travail à 16h00, combinée aux contraintes liées aux heures de pointe, a réduit la capacité opérationnelle et journalière ;</li>
+      <li>Considérant que les difficultés liées au travail de nuit : L'insécurité persistante ne permet pas la mise en place d'équipes nocturnes, ce qui affecte directement le planning d'exécution ;</li>
+      <li>Considérant que la rupture de stock de vannes Ø tête carrée de 20 mm et des raccords 15 mm (3/4 x ½) au CTERMPP : L'indisponibilité de cette vanne ne permet pas de finaliser une partie des branchements, ce qui empêche la mise en service complète de certains secteurs ;</li>
+      <li>Considérant que des retards dans la réception des fournitures hydrauliques : L'instabilité et les problèmes sécuritaires et administratifs au niveau de la douane de Port-au-Prince ont engendré des délais considérables dans la livraison des équipements et matériaux nécessaires ;</li>
+      <li>Considérant que la validation des travaux supplémentaires : Les procédures d'autorisation et de validation des travaux additionnels ont contribué au décalage du calendrier contractuel;</li>
+    </ul>
+
+    <p>
+      Au égard de toutes ces considérations, et en raison des problèmes d'ordre sécuritaire et social
+      généralisés ainsi que des difficultés connexes, et également en raison du contexte d'insécurité
+      généralisé et le non fonctionnement des institutions caractérisant l'arrêt systématique des
+      travaux dans la région métropolitaine de Port-au-Prince. La coordination du projet PAP3 en
+      accord avec la supervision la Supervision du projet PaP3, autorise le groupement Tempo et Co
+      à prolonger la date de fin des travaux jusqu'au <strong>28 février 2026</strong>.
+    </p>
+
+    <h2 class="section-title">B. MONTANT ET RÉMUNÉRATION DU GROUPEMENT</h2>
+    <p>Ras...</p>
+
+    <h2 class="section-title">C. DEMARRAGE DES TRAVAUX – CLAUSE DE SAUVEGARDE – PLANIFICATION</h2>
+    <ul class="os-bullets">
+      <li>La date de démarrage des travaux précisé dans l'ordre de Service 001 est restée la mémé. L'application
+          de cet OS est sans incidence aucune sur le délai global de réalisation.</li>
+      <li>Toutes les autres clauses du marché demeurent valides et inchangées.</li>
+      <li>Toutes ces dispositions prises dans cet OS seront notifiées dans le prochain avenant à signer avec
+          le Groupement.</li>
+    </ul>
+
+    <h2 class="section-title">ACCUSE DE RECEPTION</h2>
+    <p class="italic">A retourner au Maître d'Œuvre à réception de l'ordre de service</p>
+
+    <p>Je soussigné :</p>
+
+    <table class="name-box">
+      <tbody>
+        <tr>
+          <td class="name-box-cell">
+            <strong>M. Jean Gérard JEANTY</strong><br>
+            Représentant du Groupement STP<br>
+            ACUSTER-TEMPO Construction-Canteras<br>
+            DE EJEA S.L.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Certifie avoir reçu une copie conforme en daté du mercredi 23 février 2026</p>
+
+    <table class="name-box">
+      <tbody>
+        <tr><td class="name-box-cell">A :</td></tr>
+      </tbody>
+    </table>
+
+    <p class="os-ref">Marchés T AOI No 11-03/20</p>
+    <p class="os-ref">Ordre de service No 10</p>
+
+    <p class="page-number">Page 3 sur 4</p>
+
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- ==================== PAGE 4 ========================= -->
+  <!-- ===================================================== -->
+  <section class="sheet">
+
+    <table class="le-tbl">
+      <tbody>
+        <tr class="le-top">
+          <td class="le-lbl">Le :</td>
+          <td class="le-val">&nbsp;</td>
+        </tr>
+        <tr class="le-bottom">
+          <td colspan="2" class="le-caption">
+            Signature de la personne habilitée et cachet du groupement
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.</p>
+
+    <p class="closing">A Port au Prince, le mercredi 11 février 2026</p>
+
+  </section>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-superv_prolong_travaux_marche_j');
+    if (!container) return;
+    
+    /* =========================================================
+   ORDRE DE SERVICE 010 — PROLONGATION DÉLAI
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  function getSelectionNode() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return null;
+    let node = sel.getRangeAt(0).startContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    return node;
+  }
+
+  function getClosestCell() {
+    let node = getSelectionNode();
+    while (node && node !== doc) {
+      if (node.tagName === 'TD' || node.tagName === 'TH') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function getClosestTable() {
+    let node = getSelectionNode();
+    while (node && node !== doc) {
+      if (node.tagName === 'TABLE') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function getClosestRow() {
+    const cell = getClosestCell();
+    return cell ? cell.parentNode : null;
+  }
+
+  function getCellIndex(cell) {
+    return Array.prototype.indexOf.call(cell.parentNode.children, cell);
+  }
+
+  /* ---------- Mise en forme ---------- */
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      document.execCommand(btn.dataset.cmd, false, null);
+      doc.focus();
+    });
+  });
+
+  /* ---------- Police / Taille ---------- */
+  const fontFamilySelect = container.querySelector('#fontFamily');
+  if (fontFamilySelect) {
+    fontFamilySelect.addEventListener('mousedown', e => e.stopPropagation());
+    fontFamilySelect.addEventListener('change', () => {
+      const family = fontFamilySelect.value;
+      if (!family) return;
+      document.execCommand('fontName', false, family);
+      fontFamilySelect.value = '';
+      doc.focus();
+    });
+  }
+
+  const fontSizeInput = container.querySelector('#fontSize');
+  if (fontSizeInput) {
+    fontSizeInput.addEventListener('mousedown', e => e.stopPropagation());
+    fontSizeInput.addEventListener('change', () => {
+      const size = parseInt(fontSizeInput.value, 10);
+      if (!size) return;
+      document.execCommand('fontSize', false, '7');
+      doc.querySelectorAll('font[size="7"]').forEach(f => {
+        f.removeAttribute('size');
+        f.style.fontSize = size + 'pt';
+      });
+      doc.focus();
+    });
+  }
+
+  /* ---------- Opérations tableau ---------- */
+  function makeCellLike(cell) {
+    const tag = cell.tagName === 'TH' ? 'th' : 'td';
+    const c = document.createElement(tag);
+    c.innerHTML = '&nbsp;';
+    return c;
+  }
+
+  function makeRowLike(row) {
+    const tr = document.createElement('tr');
+    for (let i = 0; i < row.children.length; i++) {
+      tr.appendChild(makeCellLike(row.children[i]));
+    }
+    return tr;
+  }
+
+  container.querySelector('#btnAddRowBelow')?.addEventListener('click', () => {
+    const row = getClosestRow();
+    if (!row) return alert('Placez le curseur dans une cellule.');
+    row.parentNode.insertBefore(makeRowLike(row), row.nextSibling);
+  });
+
+  container.querySelector('#btnDelRow')?.addEventListener('click', () => {
+    const row = getClosestRow();
+    if (!row) return alert('Placez le curseur dans une cellule.');
+    if (row.parentNode.tagName === 'TBODY') {
+      const rows = row.parentNode.querySelectorAll('tr');
+      if (rows.length <= 1) return alert('Impossible de supprimer la dernière ligne.');
+    }
+    row.remove();
+  });
+
+  container.querySelector('#btnAddColRight')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const idx = getCellIndex(cell);
+    table.querySelectorAll('tr').forEach(tr => {
+      const ref = tr.children[idx];
+      if (!ref) return;
+      const tag = ref.tagName === 'TH' ? 'th' : 'td';
+      const newCell = document.createElement(tag);
+      newCell.innerHTML = '&nbsp;';
+      ref.insertAdjacentElement('afterend', newCell);
+    });
+  });
+
+  container.querySelector('#btnDelCol')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const idx = getCellIndex(cell);
+    table.querySelectorAll('tr').forEach(tr => {
+      if (tr.children[idx]) tr.children[idx].remove();
+    });
+  });
+
+  container.querySelector('#btnDeleteTable')?.addEventListener('click', () => {
+    const table = getClosestTable();
+    if (!table) return alert('Placez le curseur dans le tableau à supprimer.');
+    if (!confirm('Supprimer ce tableau ?')) return;
+    table.remove();
+  });
+
+  container.querySelector('#btnNewTable')?.addEventListener('click', () => {
+    const table = document.createElement('table');
+    table.className = 'os-tbl';
+    const tbody = document.createElement('tbody');
+    tbody.innerHTML = `
+      <tr class="header-row"><th colspan="2">Titre</th></tr>
+      <tr><td class="half">&nbsp;</td><td class="half">&nbsp;</td></tr>
+      <tr><td class="half">&nbsp;</td><td class="half">&nbsp;</td></tr>
+    `;
+    table.appendChild(tbody);
+
+    const tables = doc.querySelectorAll('table');
+    if (tables.length) {
+      tables[tables.length - 1].insertAdjacentElement('afterend', table);
+    } else {
+      doc.appendChild(table);
+    }
+    const p = document.createElement('p');
+    p.innerHTML = '<br>';
+    table.insertAdjacentElement('afterend', p);
+  });
+
+  /* ---------- Fusionner / Fractionner ---------- */
+  container.querySelector('#btnMergeSelection')?.addEventListener('click', () => {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return alert('Sélectionnez plusieurs cellules.');
+    const range = sel.getRangeAt(0);
+    const table = getClosestTable();
+    if (!table) return alert('La sélection doit être dans un tableau.');
+
+    const cells = Array.from(table.querySelectorAll('td,th')).filter(c =>
+      range.intersectsNode(c)
+    );
+    if (cells.length < 2) return alert('Sélectionnez au moins deux cellules à fusionner.');
+
+    const grid = buildGrid(table);
+
+    let minR = Infinity, minC = Infinity, maxR = -1, maxC = -1;
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < (grid[r] || []).length; c++) {
+        if (cells.includes(grid[r][c])) {
+          if (r < minR) minR = r;
+          if (c < minC) minC = c;
+          if (r > maxR) maxR = r;
+          if (c > maxC) maxC = c;
+        }
+      }
+    }
+    if (minR === Infinity) return;
+
+    const master = grid[minR][minC];
+    if (!master) return;
+
+    const colspan = maxC - minC + 1;
+    const rowspan = maxR - minR + 1;
+
+    const toRemove = new Set();
+    const texts = [];
+    for (let r = minR; r <= maxR; r++) {
+      for (let c = minC; c <= maxC; c++) {
+        const cell = grid[r] && grid[r][c];
+        if (cell && cell !== master && !toRemove.has(cell)) {
+          toRemove.add(cell);
+          const t = cell.textContent.trim();
+          if (t) texts.push(t);
+        }
+      }
+    }
+    toRemove.forEach(c => c.remove());
+    master.colSpan = colspan;
+    master.rowSpan = rowspan;
+    if (texts.length) {
+      const base = master.textContent.trim();
+      master.innerHTML = (base ? base + ' ' : '') + texts.join(' ');
+    }
+  });
+
+  container.querySelector('#btnSplitCell')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+
+    const colspan = cell.colSpan || 1;
+    const rowspan = cell.rowSpan || 1;
+    if (colspan === 1 && rowspan === 1) return alert("Cette cellule n'est pas fusionnée.");
+
+    const row = cell.parentNode;
+    const colIdx = Array.prototype.indexOf.call(row.children, cell);
+    const tag = cell.tagName === 'TH' ? 'th' : 'td';
+    const content = cell.innerHTML;
+
+    cell.colSpan = 1;
+    cell.rowSpan = 1;
+    cell.innerHTML = content;
+
+    let ref = cell;
+    for (let i = 1; i < colspan; i++) {
+      const newCell = document.createElement(tag);
+      newCell.innerHTML = '&nbsp;';
+      ref.insertAdjacentElement('afterend', newCell);
+      ref = newCell;
+    }
+
+    let rowRef = row;
+    for (let i = 1; i < rowspan; i++) {
+      const newRow = document.createElement('tr');
+      for (let j = 0; j < colIdx; j++) {
+        const filler = document.createElement(tag);
+        filler.innerHTML = '&nbsp;';
+        newRow.appendChild(filler);
+      }
+      for (let j = 0; j < colspan; j++) {
+        const nc = document.createElement(tag);
+        nc.innerHTML = '&nbsp;';
+        newRow.appendChild(nc);
+      }
+      rowRef.insertAdjacentElement('afterend', newRow);
+      rowRef = newRow;
+    }
+  });
+
+  function buildGrid(table) {
+    const grid = [];
+    const rows = Array.from(table.rows);
+    for (let r = 0; r < rows.length; r++) {
+      if (!grid[r]) grid[r] = [];
+      let c = 0;
+      for (const cell of rows[r].cells) {
+        while (grid[r][c] !== undefined) c++;
+        const colspan = cell.colSpan || 1;
+        const rowspan = cell.rowSpan || 1;
+        for (let i = 0; i < rowspan; i++) {
+          if (!grid[r + i]) grid[r + i] = [];
+          for (let j = 0; j < colspan; j++) {
+            grid[r + i][c + j] = cell;
+          }
+        }
+        c += colspan;
+      }
+    }
+    return grid;
+  }
+
+  /* ---------- Surlignage cellule courante ---------- */
+  document.addEventListener('selectionchange', () => {
+    doc.querySelectorAll('td.cell-selected, th.cell-selected').forEach(c =>
+      c.classList.remove('cell-selected')
+    );
+    const cell = getClosestCell();
+    if (cell && doc.contains(cell)) cell.classList.add('cell-selected');
+  });
+
+  /* ---------- Imprimer / Réinitialiser ---------- */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser tout le document ?')) return;
+        doc.innerHTML = initialState;
+      }
+    });
+  });
+
+  /* ---------- Raccourcis ---------- */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  /* ---------- Collage en texte brut ---------- */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-superv_prolong_travaux_marche_j:', err);
+  }
+})();
+
+</script>

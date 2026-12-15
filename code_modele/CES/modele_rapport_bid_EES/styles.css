@@ -1,0 +1,404 @@
+/* ================================================================
+   Rapport semestriel de conformité E&S — Modèle BID
+   Format : US Letter (11 × 8.5 po) — PAYSAGE
+   ================================================================ */
+
+/* --- Impression : conserver les couleurs d'arrière-plan --- */
+* {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #000;
+  font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
+/* --- Variables (couleurs fidèlement extraites du DOCX BID) --- */
+:root {
+  --rouge:       #DC1E28;
+  --bleu-nuit:   #1F3864;
+  --bleu-th:     #b2caf3;
+  --bleu-com:    #E1F5FE;
+  --vert-b:      #548235;
+  --vert-th:     #70AD47;
+  --vert-clair:  #E2EFDA;
+  --jaune-b:     #e0f525;
+  --jaune-th:    #f4f734;
+  --saumon-b:    #C65911;
+  --saumon-th:   #F4B183;
+  --saumon-cl:   #FBE5D6;
+  --rose-b:      #9E480E;
+  --rose-th:     #E6B8B7;
+  --data:        #FFFFCC;
+  --data-surv:   #ddebf1;
+  --noir-blanc:  #FFFFFF;
+}
+
+/* --- Format Letter PAYSAGE --- */
+@page {
+  size: 11in 8.5in;
+  margin: 0;
+}
+
+/* --- Barre d'outils (cachée à l'impression) --- */
+.toolbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--bleu-nuit);
+  color: #fff;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  font-size: 11.5px;
+}
+.toolbar b { font-size: 13px; }
+.toolbar button {
+  background: #fff;
+  color: var(--bleu-nuit);
+  border: 0;
+  padding: 7px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 11px;
+  margin-left: 6px;
+}
+.toolbar button:hover { background: #FFC700; }
+.toolbar .lgnote { font-size: 10.5px; opacity: .9; margin-top: 2px; }
+.toolbar .grp { display: flex; flex-direction: column; }
+.toolbar .right { display: flex; align-items: center; gap: 6px; }
+.spacer { height: 60px; }
+
+/* --- Format Letter PAYSAGE (page) --- */
+.page {
+  background: #fff;
+  width: 11in;
+  min-height: 8.5in;
+  padding: 0.45in 0.55in 0.55in 0.55in;
+  margin: 0 auto 6mm auto;
+  box-shadow: 0 0 6px rgba(0,0,0,.15);
+  page-break-after: always;
+  position: relative;
+  font-size: 9pt;
+}
+.page:last-child { page-break-after: auto; }
+
+/* --- Introduction rouge --- */
+.intro-red {
+  color: var(--rouge);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin: 4px 0 6px 0;
+  text-align: center;
+}
+
+/* --- Logo + numéro d'opération --- */
+.toprow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 6px;
+}
+.toprow img { height: 100px; }
+.opnum-box {
+  margin-top: 40px;
+  transform: scale(0.80);
+  transform-origin: left;
+}
+.opnum-box {
+  --cell-width: 700px;
+  --cell-height: 20px;
+  --cell-padding: 2px 2px;
+
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 45px 90px;
+  width: auto;
+}
+.opnum-box td {
+  border: 1px solid #000;
+  padding: 0 10px;
+  font-size: 9pt;
+  width: 20%;
+}
+.opnum-box tr td:first-child {
+  border: 2px dotted #575758;
+}
+.opnum-box td.lab {
+  background: var(--noir-blanc);
+  font-weight: 700;
+}
+td.editableOp {
+  background: var(--data);
+}
+td.editableOp input {
+  background: transparent;
+  border: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 0 3px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+/* --- Bandeau de section --- */
+.section-band {
+  color: #1F3864;
+  border: 1px dotted #575758;
+  padding: 3px 4px;
+  font-size: 10pt;
+  font-weight: 600;
+  border-radius: 0;
+  margin: 0 0 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.section-band.green    { background: var(--vert-b); }
+.section-band.yellow   { background: var(--jaune-b); }
+.section-band.salmon   { background: var(--saumon-b); }
+.section-band.salmonlight { background: var(--saumon-cl); color: #000; }
+.section-band.rose     { background: var(--rose-b); }
+.section-band .red-note {
+  color: var(--rouge);
+  background: #ffffff;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-weight: 500;
+  font-size: 8.5pt;
+  font-style: italic;
+  margin-left: auto;
+}
+
+/* --- Titre principal du rapport --- */
+.report-title {
+  color: #1F3864;
+  padding: 7px 12px;
+  text-align: center;
+  font-size: 13pt;
+  font-weight: 700;
+  margin: 3px 0 5px 0;
+  border-radius: 2px;
+}
+
+/* --- Tableaux --- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 3px 0 4px 0;
+  font-size: 8.4pt;
+  table-layout: fixed;
+  word-wrap: break-word;
+}
+table, th, td {
+  border: 1px solid #000;
+}
+th, td {
+  padding: 3px 5px;
+  vertical-align: top;
+  text-align: left;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+tr { page-break-inside: avoid; }
+
+/* --- En-têtes par section --- */
+.h-blue   { background: var(--bleu-th);  color: #021552; font-weight: 700; }
+.h-green  { background: var(--vert-th);  color: #fff; font-weight: 700; }
+.h-yellow { background: var(--jaune-th); color: #021552; font-weight: 700; }
+.h-salmon { background: var(--saumon-th);color: #021552; font-weight: 700; }
+.h-salmcl { background: var(--saumon-cl);color: #021552; font-weight: 700; }
+.h-rose   { background: var(--rose-th);  color: #021552; font-weight: 700; }
+
+/* --- Libellés blancs (Spécialiste, EXIGENCE, etc.) --- */
+.lab-white { background: var(--noir-blanc); font-weight: 700; }
+.lab-white.plain { font-weight: 500; }
+
+/* --- Cellules EDITABLES par couleur de section --- */
+.ed       { background: var(--data); }
+.ed-vert  { background: var(--vert-clair); }
+.ed-surv  { background: var(--data-surv); }
+.ed-blue  { background: var(--bleu-com); }
+.ed-white { background: #FFFFFF; }
+
+/* Cellules avec textarea/input : pas de padding pour que le champ remplisse la cellule */
+td.ed, td.ed-vert, td.ed-surv, td.ed-blue, td.ed-white {
+  padding: 0;
+}
+td.ed > textarea, td.ed-vert > textarea, td.ed-surv > textarea,
+td.ed-blue > textarea, td.ed-white > textarea {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  padding: 3px 5px;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: #000;
+  resize: none;
+  box-sizing: border-box;
+  line-height: 1.3;
+  overflow: hidden;
+}
+td.ed > input, td.ed-vert > input, td.ed-surv > input,
+td.ed-blue > input, td.ed-white > input {
+  display: block;
+  width: 100%;
+  padding: 3px 5px;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: #000;
+  box-sizing: border-box;
+}
+td.ed > textarea:focus, td.ed-vert > textarea:focus, td.ed-surv > textarea:focus,
+td.ed-blue > textarea:focus, td.ed-white > textarea:focus,
+td.ed > input:focus, td.ed-vert > input:focus, td.ed-surv > input:focus,
+td.ed-blue > input:focus, td.ed-white > input:focus {
+  background: #FFFEF0;
+}
+
+/* --- Boutons ＋ Ajouter une ligne / ✕ supprimer ligne --- */
+.row-actions {
+  display: flex;
+  gap: 4px;
+  margin: 4px 0;
+  flex-wrap: wrap;
+}
+.btn-action {
+  background: #fff;
+  border: 1px dashed var(--bleu-nuit);
+  color: var(--bleu-nuit);
+  font-size: 9.5pt;
+  padding: 3px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.btn-action:hover { background: var(--data); }
+.btn-action.del {
+  border: 1px solid #c00;
+  color: #c00;
+  font-size: 8.5pt;
+  padding: 2px 7px;
+}
+.btn-action.del:hover { background: #ffe5e5; }
+
+/* --- Pied de page avec pagination --- */
+.footer-page {
+  position: absolute;
+  left: 0.6in;
+  right: 0.6in;
+  bottom: 0.35in;
+  text-align: left;
+  font-size: 8pt;
+  color: #000;
+  border-top: 1px solid #888;
+  padding-top: 3px;
+}
+.footer-page .pn {
+  float: right;
+  font-weight: 700;
+}
+
+/* --- AUTRES COMMENTAIRES --- */
+.autres-com-label {
+  background: #DAEDF4;
+  color: var(--bleu-nuit);
+  border: 1px solid var(--bleu-nuit);
+  padding: 3px 8px;
+  font-weight: 700;
+  font-size: 10pt;
+  margin-top: 8px;
+  border-radius: 2px;
+}
+.autres-com-box {
+  border: 1px solid var(--bleu-nuit);
+  background: var(--bleu-com);
+  padding: 8px 10px;
+  min-height: 50px;
+  font-size: 9pt;
+  border-radius: 2px;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+.parenthese {
+  font-style: italic;
+  font-size: 7pt;
+  color: var(--rouge);
+}
+
+.prep-table { margin-top: 10px; }
+
+/* ================================================================
+   ÉDITABILITÉ — tout le .page est éditable sauf :
+   - boutons (.btn-action)
+   - images
+   - éléments marqués contenteditable="false"
+   ================================================================ */
+.page[contenteditable="true"] {
+  cursor: text;
+}
+.page[contenteditable="true"]:focus {
+  outline: none;
+}
+.page [contenteditable="false"] {
+  cursor: default;
+}
+.page[contenteditable="true"] button,
+.page[contenteditable="true"] .btn-action {
+  cursor: pointer;
+}
+/* Feedback visuel discret sur les cellules éditables */
+.page[contenteditable="true"] td:not([contenteditable="false"]):hover,
+.page[contenteditable="true"] th:not([contenteditable="false"]):hover {
+  box-shadow: inset 0 0 0 1px rgba(184, 160, 0, 0.45);
+}
+.page[contenteditable="true"] td:not([contenteditable="false"]):focus,
+.page[contenteditable="true"] th:not([contenteditable="false"]):focus {
+  outline: 2px dashed #b8a000;
+  outline-offset: -2px;
+}
+
+/* --- Impression --- */
+@media print {
+  .toolbar, .row-actions, .btn-action { display: none !important; }
+  .spacer { height: 0; }
+  .page {
+    box-shadow: none;
+    margin: 0;
+    padding: 0.4in 0.55in 0.55in 0.55in;
+    width: auto;
+    min-height: auto;
+  }
+  .page[contenteditable="true"] td:focus,
+  .page[contenteditable="true"] th:focus,
+  .page[contenteditable="true"] td:hover,
+  .page[contenteditable="true"] th:hover {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  td.ed > textarea:focus, td.ed-vert > textarea:focus, td.ed-surv > textarea:focus,
+  td.ed-blue > textarea:focus, td.ed-white > textarea:focus,
+  td.ed > input:focus, td.ed-vert > input:focus, td.ed-surv > input:focus,
+  td.ed-blue > input:focus, td.ed-white > input:focus {
+    background: transparent !important;
+  }
+  .footer-page { position: fixed; left: 0.55in; right: 0.55in; bottom: 0.3in; }
+}

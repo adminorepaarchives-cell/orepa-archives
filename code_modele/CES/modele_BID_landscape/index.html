@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport semestriel de conformité Environnemental et Social — Modèle BID </title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS (cachée à l'impression) ============ -->
+<div class="toolbar">
+  <div class="grp">
+    <b>Rapport semestriel de conformité Environnemental et Social — Modèle BID</b>
+    <div class="lgnote">Saisissez dans les cellules saumon pâle. Les cases blanches sont fixes. Zone bleue AUTRES COMMENTAIRES.</div>
+  </div>
+  <div class="right">
+    <button onclick="document.querySelectorAll('textarea').forEach(t=>t.blur());window.print()">🖨️ Générer le PDF conforme</button>
+    <button onclick="resetAll()">↺ Réinitialiser</button>
+  </div>
+</div>
+
+<div class="spacer"></div>
+
+<!-- ================================================================
+     PAGE 1 — Emprunteur ou agence d'exécution
+     ================================================================ -->
+<div class="page">
+  <!-- Logo + numéro d'opération -->
+  <p class="intro-red">Cette fiche comprend les aspects relatifs à l'Organisme d'exécution, ainsi que les aspects Environnementaux et Sociaux applicables à l'ensemble de l'Opération. Le spécialiste environnemental et social de la BID pour l'opération adaptera le formulaire aux caractéristiques de l'opération.</p>
+  <div class="toprow">
+    <img src="logo_bid.png" alt="Logo BID">
+    <table class="opnum-box">
+      <tr>
+        <td class="lab">Numéro d'opérations</td>
+        <td class="editableOp"><input type="text" value="HÁ-L1103" class="keep-opnum"></td>
+      </tr>
+    </table>
+  </div>
+
+  <h1 class="report-title">Rapport semestriel de conformité environnementale et sociale</h1>
+
+  <div class="section-band">1. Équipe environnementale et sociale de l'agence d'exécution</div>
+
+  <table id="tbl_team">
+    <colgroup>
+      <col style="width:12%">
+      <col style="width:20%">
+      <col style="width:23%">
+      <col style="width:20%">
+      <col style="width:18%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-blue">Spécialiste</th>
+        <th class="h-blue">Nom, prénom, rôle</th>
+        <th class="h-blue">Profil/exigences du poste sur la base du CGES et/ou du manuel d'exploitation (ROP)</th>
+        <th class="h-blue">Temps consacré à la gestion E&amp;S de l'opération (temps plein / temps partiel)</th>
+        <th class="h-blue">Informations sur les contacts</th>
+        <th class="h-blue no-print-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-blue">Social</td>
+        <td class="ed"><textarea>Jean Claude DONAUS (Responsable ES)
+Chaudeline TRANSTAMAR (agent de terrain ES)
+Adrien Jean Paulson DUPRE (agent de terrain ES et médecin de chantier)
+Guerolde HENRICE (agent de terrain ES)
+Responsible de PGES</textarea></td>
+        <td class="ed"><textarea>En cas d'exigences spécifiques du profil ou de TdR spécifiques dans l'ESMP/ROP (années d'expérience, formation, etc.)</textarea></td>
+        <td class="ed"><textarea>Temps plein : se consacre exclusivement à ce programme. Temps partiel : temps partiel, gestion de plus d'un programme.</textarea></td>
+        <td class="ed"><textarea>+509 36719460
++509 44471538
++509 35046760
++509 42899250</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Environnement</td>
+        <td class="ed"><textarea>Jean Claude DONAUS (Responsible ES)
+Chaudeline TRANSTAMAR (agent de terrain ES)
+Adrien Jean Paulson DUPRE (agent de terrain ES et médecin de chantier)
+Guerolde HENRICE (agent de terrain ES)</textarea></td>
+        <td class="ed"><textarea>DAO</textarea></td>
+        <td class="ed"><textarea>Temps plein</textarea></td>
+        <td class="ed"><textarea>+509 36719460
++509 44471538
++509 35046760
++509 42899250</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Santé et sécurité au travail</td>
+        <td class="ed"><textarea>Gertha NOEL (Infirmière de chantier)
+Adrien Jean Paulson DUPRE (Médecin de chantier)</textarea></td>
+        <td class="ed"><textarea>DAO</textarea></td>
+        <td class="ed"><textarea>Temps plein</textarea></td>
+        <td class="ed"><textarea>+509 4636 3383
++509 35046760</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Communication, GRM, autres</td>
+        <td class="ed"><textarea>Rislet DERAMEAU (Ing PDG IMCO-COTASA)
+Jean Claude DONAUS (Responsible ES)
+Stanley JACQUES (Ing résident)
+Jean Wilner JOSEPH (Ing assistant des travaux)
+Daniel ESTIME (Ing Stagiaire)
+David MYRTIL (Ing des travaux)
+Jean Claude JEAN DENIS (Topographe)
+Tamaelle SEMERVIL (Ing stagiaire)</textarea></td>
+        <td class="ed"><textarea>DAO</textarea></td>
+        <td class="ed"><textarea>Temps plein</textarea></td>
+        <td class="ed"><textarea>+509 33282178
++509 36719460
++509 38089325
++509 47510035
++509 44286705
++509 37130152
++509 36630494
++509 49430533</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Ressources affectées à la gestion environnementale et sociale</td>
+        <td class="ed" colspan="4"><textarea>Ressources humaines : équipe ES du Groupement + CES OREPA-Ouest supervise.
+Ressources matérielles et logistiques : équipements de protection individuel (EPI), kits de premiers secours, moyens logistiques de déplacement sur le terrain.
+Ressources techniques : PGES, MGP, procédures VBG/EAS-HS, plans SST, manuels de formation.</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_team">＋ Ajouter une ligne à la fin</button>
+  </div>
+
+  <div class="section-band">2. Organisme d'exécution — Activités de formation environnementale et sociale</div>
+
+  <table id="tbl_formation">
+    <colgroup>
+      <col style="width:23%">
+      <col style="width:23%">
+      <col style="width:12%">
+      <col style="width:15%">
+      <col style="width:20%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-blue">Thèmes</th>
+        <th class="h-blue">Les participants</th>
+        <th class="h-blue">Date</th>
+        <th class="h-blue">Entité de formation</th>
+        <th class="h-blue">Commentaires / Détails</th>
+        <th class="h-blue no-print-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="ed"><textarea>Sensibilisation sur le Plan de Gestion Environnementale et Sociale (PGES)</textarea></td>
+        <td class="ed"><textarea>Ouvriers, chefs d'équipe, signaleuses, superviseurs</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES</textarea></td>
+        <td class="ed"><textarea>Plan de Gestion Environnementale et Sociale (PGES), Mécanisme de Gestion des Plaintes (MGP) et Prévention des Violences Basées sur le Genre (VBG)</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed"><textarea>Port des EPI et règles SST</textarea></td>
+        <td class="ed"><textarea>Tous les ouvriers et sous-traitants</textarea></td>
+        <td class="ed"><textarea>Hebdomadaire</textarea></td>
+        <td class="ed"><textarea>CES / Groupement IMCO-COTASA</textarea></td>
+        <td class="ed"><textarea>Vérification systématique du port des EPI sur les chantiers</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_formation">＋ Ajouter une formation</button>
+  </div>
+
+  <!-- Bloc Préparé par / Révisé par (Fond Blanc & Éditable) -->
+  <div class="prep-by-box">
+    <table class="tbl-prep">
+      <tr>
+        <td class="lab-white" style="width: 15%;">Préparé par :</td>
+        <td class="ed-white" style="width: 35%;"><input type="text" value="Cellule Environnementale et Sociale (CES)"></td>
+        <td class="lab-white" style="width: 10%;">Date :</td>
+        <td class="ed-white" style="width: 40%;"><input type="text" value="16 juillet 2026"></td>
+      </tr>
+      <tr>
+        <td class="lab-white">Révisé par :</td>
+        <td class="ed-white" colspan="3"><input type="text" value="Nesly GELIN"></td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 2 — Emprunteur ou agence d'exécution (suite)
+     ================================================================ -->
+<div class="page">
+
+  <div class="section-band">3. Respect des conditions environnementales et sociales de l'opération</div>
+
+  <table id="tbl_cond">
+    <colgroup>
+      <col style="width:20%">
+      <col style="width:20%">
+      <col style="width:20%">
+      <col style="width:11%">
+      <col style="width:11%">
+      <col style="width:11%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+    <tr>
+      <th class="h-blue" rowspan="2">EXIGENCE<br>
+        <small style="font-weight:400">(à être détaillée par le spécialiste de la BID conformément au contrat et au POR)</small>
+      </th>
+      <th class="h-blue" rowspan="2">État actuel de conformité</th>
+      <th class="h-blue" colspan="3">Prochaines étapes</th>
+      <th class="h-blue" rowspan="2">Lien vers les documents</th>
+      <th class="h-blue no-print-col" rowspan="2">Actions</th>
+    </tr>
+    <tr>
+      <th class="h-blue">Description</th>
+      <th class="h-blue">Date convenue</th>
+      <th class="h-blue">Personne responsable</th>
+    </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-blue">Conditions de versement des prêts</td>
+        <td class="ed"><textarea>Toutes les conditions de versement sont respectées. Aucun retard ni manquement n'a été constaté au cours du semestre.</textarea></td>
+        <td class="ed"><textarea>Poursuivre le respect du calendrier de versement et produire les rapports d'avancement trimestriels.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / OREPA-Ouest</textarea></td>
+        <td class="ed"><textarea>Rapport d'avancement</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Conditions particulières d'exécution</td>
+        <td class="ed"><textarea>Mise en œuvre conforme aux exigences : PGES appliqué, MGP fonctionnel, suivi SST rigoureux.</textarea></td>
+        <td class="ed"><textarea>Maintenir la mise en œuvre et renforcer les inspections conjointes.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / Groupement</textarea></td>
+        <td class="ed"><textarea>Rapport ES semestriel</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Conditions dans le ROP</td>
+        <td class="ed"><textarea>Conformément aux dispositions du ROP, le Groupement et la CES appliquent les procédures internes définies.</textarea></td>
+        <td class="ed"><textarea>Veiller à l'actualisation des outils de suivi en cohérence avec les évolutions du ROP.</textarea></td>
+        <td class="ed"><textarea>Prochain semestre</textarea></td>
+        <td class="ed"><textarea>CES / OREPA-Ouest</textarea></td>
+        <td class="ed"><textarea>Rapports mensuels</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">(travaux multiples) Nouveaux projets au cours du semestre</td>
+        <td class="ed"><textarea>Aucun nouveau projet n'a été ajouté au cours du semestre restant dans le périmètre initial validé.</textarea></td>
+        <td class="ed"><textarea>Évaluer toute demande de nouveaux travaux selon les procédures ES de la BID.</textarea></td>
+        <td class="ed"><textarea>Selon calendrier</textarea></td>
+        <td class="ed"><textarea>UCP / CES</textarea></td>
+        <td class="ed"><textarea>Cadre de gestion ES</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_cond">＋ Ajouter une condition</button>
+  </div>
+
+  <div class="autres-com-label">AUTRES COMMENTAIRES</div>
+  <div class="autres-com-box" contenteditable="true">Au cours du semestre, les activités de suivi environnemental et social ont été réalisées de manière régulière. Des visites de terrain, des séances de sensibilisation des ouvriers, le contrôle du port des EPI, le suivi du balisage des chantiers, la gestion des plaintes ainsi que la vérification de la mise en œuvre des mesures d'atténuation ont été effectués. Les non-conformités observées ont été communiquées aux entreprises pour correction, et leur mise en conformité fait l'objet d'un suivi continu par la Cellule Environnementale et Sociale (CES).</div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 3 — Informations au niveau du projet
+     ================================================================ -->
+<div class="page">
+  <div class="toprow">
+    <img src="logo_bid.png" alt="Logo BID">
+    <table class="opnum-box">
+      <tr>
+        <td class="lab">Numéro d'opération</td>
+        <td class="editableOp"><input type="text" value="LH-1103" class="keep-opnum"></td>
+      </tr>
+    </table>
+  </div>
+
+  <p class="intro-red">Cette fiche comprend les aspects E&amp;S d'un projet (sous-projet) spécifique. Le spécialiste de la BID pour l'opération adaptera le formulaire aux projets de l'opération.</p>
+
+  <h1 class="report-title">Rapport semestriel de conformité environnementale et sociale</h1>
+
+  <div class="section-band">1. Informations sur le projet</div>
+
+  <table id="tbl_infos">
+    <colgroup><col style="width:17%"><col style="width:13%"><col style="width:25%"><col style="width:10%"><col style="width:25%"><col style="width:10%"></colgroup>
+    <tbody>
+      <tr>
+        <td class="h-blue">Nom des travaux et numéro de l'appel d'offres</td>
+        <td class="ed" colspan="5"><textarea>RENFORCEMENT / EXTENSION COMPLÉMENTAIRE DE LA DESSERTE EN EAU POTABLE DE LA RÉGION MÉTROPOLITAINE DE PORT-AU-PRINCE — Don 4353/GRHA — Marché M</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue" rowspan="4">Société d'entrepreneurs</td>
+        <td class="h-blue">Nom :</td>
+        <td class="ed"><textarea>IMCO-COTASA — Marché M</textarea></td>
+        <td class="h-blue" colspan="2">Date de la dernière visite de supervision par l'organisme d'exécution :</td>
+        <td class="ed"><textarea>14 Juillet 2026</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Spécialiste de l'environnement :</td>
+        <td class="ed"><textarea>Chaudeline TRANSTAMAR
+Adrien Jean Paulson DUPRE
+Guerolde HENRICE</textarea></td>
+        <td class="h-blue" rowspan="3">Société de surveillance</td>
+        <td class="ed"><textarea>Spécialiste de l'environnement : Nesly GELIN
+Steve Wilny DIOGENE</textarea></td>
+        <td class="ed"><textarea>Quotidiennement</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Spécialiste social :</td>
+        <td class="ed"><textarea>Chaudeline TRANSTAMAR
+Adrien Jean Paulson DUPRE</textarea></td>
+        <td class="ed"><textarea>Socialement responsable : CES / OREPA-Ouest</textarea></td>
+        <td class="ed"><textarea>Quotidiennement</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Spécialiste santé-sécurité :</td>
+        <td class="ed"><textarea>Adrien Jean Paulson DUPRE (Médecin de chantier)
+Gertha NOEL (Infirmière de chantier)</textarea></td>
+        <td class="ed"><textarea>Responsable santé-sécurité : CES / IMCO-COTASA</textarea></td>
+        <td class="ed"><textarea>Quotidiennement</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-band">2. Aspects environnementaux</div>
+
+  <table id="tbl_env">
+    <colgroup>
+      <col style="width:8%">
+      <col style="width:14%">
+      <col style="width:18%">
+      <col style="width:18%">
+      <col style="width:9%">
+      <col style="width:12%">
+      <col style="width:14%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-green" colspan="2">EXIGENCES</th>
+        <th class="h-green" rowspan="2">Statut actuel</th>
+        <th class="h-green" colspan="3">Prochaines étapes</th>
+        <th class="h-green" rowspan="2">LIEN VERS LES DOCUMENTS</th>
+        <th class="h-green no-print-col" rowspan="2">Actions</th>
+      </tr>
+      <tr>
+        <th class="h-green" colspan="2">Description</th>
+        <th class="h-green">Description</th>
+        <th class="h-green">Date convenue</th>
+        <th class="h-green">Personne responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-green" colspan="2">Législation et réglementations nationales</td>
+        <td class="ed-vert"><textarea>Le projet respecte la législation haïtienne de protection environnementale (décret du 12 octobre 2005) et les exigences du Ministère de l'Environnement.</textarea></td>
+        <td class="ed-vert"><textarea>Maintenir la veille réglementaire et mettre à jour les autorisations si nécessaires.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>UCP / CES</textarea></td>
+        <td class="ed-vert"><textarea>Rapport de conformité réglementaire</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green" rowspan="8">Évaluations E&amp;S et plans de gestion</td>
+        <td class="h-green">Préparation</td>
+        <td class="ed-vert"><textarea>Le PGES du projet est approuvé et mis en œuvre. Les évaluations E&amp;S ont été conduites conformément aux exigences de la BID.</textarea></td>
+        <td class="ed-vert"><textarea>Mise à jour annuelle du PGES selon l'avancement des travaux.</textarea></td>
+        <td class="ed-vert"><textarea>Prochain semestre</textarea></td>
+        <td class="ed-vert"><textarea>CES / IMCO-COTASA</textarea></td>
+        <td class="ed-vert"><textarea>PGES approuvé</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Impacts transfrontaliers</td>
+        <td class="ed-vert"><textarea>Sans objet. Le projet est strictly local dans la zone métropolitaine de Port-au-Prince.</textarea></td>
+        <td class="ed-vert"><textarea>Aucune mesure requise.</textarea></td>
+        <td class="ed-vert"><textarea>Sans objet</textarea></td>
+        <td class="ed-vert"><textarea>n/a</textarea></td>
+        <td class="ed-vert"><textarea>n/a</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Habitat naturel, sites culturels</td>
+        <td class="ed-vert"><textarea>Aucun habitat naturel critique ni site culturel identifié dans la zone d'emprise du projet. Les travaux sont réalisés dans le domaine public routier.</textarea></td>
+        <td class="ed-vert"><textarea>Maintenir la vigilance en cas de découverte fortuite.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>CES / Mission de contrôle</textarea></td>
+        <td class="ed-vert"><textarea>Rapport de suivi ES</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Matières dangereuses</td>
+        <td class="ed-vert"><textarea>Stockage du carburant et des lubrifiants conforme aux normes. Aucun déversement signalé durant le semestre.</textarea></td>
+        <td class="ed-vert"><textarea>Poursuivre l'application des procédures de stockage et de manipulation.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>IMCO-COTASA / CES</textarea></td>
+        <td class="ed-vert"><textarea>Fiches de stockage</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Prévention et réduction de la pollution</td>
+        <td class="ed-vert"><textarea>Arrosage régulier des voies pour limiter les nuisances de poussière. Tri et collecte des déchets de chantier mis en place.</textarea></td>
+        <td class="ed-vert"><textarea>Maintenir et renforcer les dispositifs anti-poussière et la gestion des déchets.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>CES / IMCO-COTASA</textarea></td>
+        <td class="ed-vert"><textarea>Rapport environnemental mensuel</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Projets en cours de construction</td>
+        <td class="ed-vert"><textarea>Le projet est en cours de construction. Le suivi E&amp;S est intégré aux réunions hebdomadaires de chantier.</textarea></td>
+        <td class="ed-vert"><textarea>Maintenir les inspections conjointes et le reporting hebdomadaire.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>Mission de contrôle / CES</textarea></td>
+        <td class="ed-vert"><textarea>PV de réunion hebdomadaire</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Gestion des risques de catastrophes</td>
+        <td class="ed-vert"><textarea>Le plan d'urgence en cas d'inondation est en place, avec une attention particulière pour la saison cyclonique.</textarea></td>
+        <td class="ed-vert"><textarea>Actualiser le plan avant la saison cyclonique 2026.</textarea></td>
+        <td class="ed-vert"><textarea>Avril 2026</textarea></td>
+        <td class="ed-vert"><textarea>CES / OREPA-Ouest</textarea></td>
+        <td class="ed-vert"><textarea>Plan d'urgence</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Autres risques ou impacts</td>
+        <td class="ed-vert"><textarea>Aucun impact majeur non anticipé n'a été identifié au cours du semestre.</textarea></td>
+        <td class="ed-vert"><textarea>Poursuivre le suivi et adapter le PGES en fonction de l'évolution du chantier.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>CES / Mission de contrôle</textarea></td>
+        <td class="ed-vert"><textarea>Rapports de suivi</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_env">＋ Ajouter une exigence</button>
+  </div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 4 — SST + Accidents + Consultations
+     ================================================================ -->
+<div class="page">
+
+  <div class="section-band">3. Santé et sécurité au travail et dans la communauté (SST)</div>
+
+  <table id="tbl_sst">
+    <colgroup>
+      <col style="width:15%">
+      <col style="width:23%">
+      <col style="width:22%">
+      <col style="width:11%">
+      <col style="width:11%">
+      <col style="width:11%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-yellow" rowspan="2">EXIGENCES</th>
+        <th class="h-yellow" rowspan="2">Description et état de conformité</th>
+        <th class="h-yellow" colspan="3">Prochaines étapes</th>
+        <th class="h-yellow" rowspan="2">LIEN VERS LES DOCUMENTS</th>
+        <th class="h-yellow no-print-col" rowspan="2">Actions</th>
+      </tr>
+      <tr>
+        <th class="h-yellow">Description</th>
+        <th class="h-yellow">Date convenue</th>
+        <th class="h-yellow">Personne responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-yellow" colspan="2">Plan SST</td>
+        <td class="ed"><textarea>Plan SST validé et diffusé à l'ensemble des ouvriers. Sessions d'information réalisées avec le médecin de chantier.</textarea></td>
+        <td class="ed"><textarea>Maintenir les briefings SST quotidiens et l'évaluation continue des risques.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>Médecin de chantier / CES</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-yellow" colspan="2">Plans d'urgence</td>
+        <td class="ed"><textarea>Plans d'urgence incendie et inondation affichés sur les chantiers. Trousse de premiers secours présente.</textarea></td>
+        <td class="ed"><textarea>Vérifier mensuellement le matériel d'urgence et former de nouveaux secouristes.</textarea></td>
+        <td class="ed"><textarea>Mensuel</textarea></td>
+        <td class="ed"><textarea>IMCO-COTASA</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-yellow" colspan="2">Plans communautaires santé-sécurité</td>
+        <td class="ed"><textarea>Sensibilisation des riverains à la sécurité aux abords des chantiers : signalisation et signaleuses déployées.</textarea></td>
+        <td class="ed"><textarea>Poursuivre les actions de sensibilisation communautaire et le balisage des zones à risque.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / IMCO-COTASA</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_sst">＋ Ajouter une exigence SST</button>
+  </div>
+
+  <div class="section-band">Accidents / incidents pendant le semestre</div>
+
+  <table>
+    <colgroup><col style="width:18%"><col style="width:32%"><col style="width:25%"><col style="width:25%"></colgroup>
+    <tbody>
+      <tr>
+        <td class="h-yellow" rowspan="2">Nombre de cas dans le semestre :</td>
+        <td class="ed" rowspan="2"><textarea>3 accidents et 1 incident (mineurs)</textarea></td>
+        <td class="h-yellow">Indice de fréquence :</td>
+        <td class="ed"><textarea>0 accident grave / 100 000 h</textarea></td>
+      </tr>
+      <tr>
+        <td class="h-yellow">Indice de gravité :</td>
+        <td class="ed"><textarea>RAS — aucun arrêt de travail prolongé</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table id="tbl_events" style="margin-top:6px">
+    <colgroup>
+      <col style="width:18%">
+      <col style="width:12%">
+      <col style="width:34%">
+      <col style="width:16%">
+      <col style="width:13%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-yellow">ÉVÉNEMENT</th>
+        <th class="h-yellow">Date d'enregistrement</th>
+        <th class="h-yellow">LES ACTIONS CORRECTIVES, D'ATTÉNUATION, DE PRÉVENTION OU D'INDUCTION</th>
+        <th class="h-yellow">Personne responsable</th>
+        <th class="h-yellow">LIEN VERS LES DOCUMENTS</th>
+        <th class="h-yellow no-print-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="ed"><textarea>Chute d'un ouvrier (sans gravité)</textarea></td>
+        <td class="ed"><textarea>12 mai 2026</textarea></td>
+        <td class="ed"><textarea>Sensibilisation renforcée et rappel sur le port du harnais lors de travaux en hauteur.</textarea></td>
+        <td class="ed"><textarea>Médecin de chantier</textarea></td>
+        <td class="ed"><textarea>Fiche d'incident</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_events">＋ Ajouter un événement</button>
+  </div>
+
+  <div class="section-band">4. Des consultations publiques et des processus d'engagement communautaire significatifs</div>
+
+  <table id="tbl_consult">
+    <colgroup>
+      <col style="width:16%">
+      <col style="width:22%">
+      <col style="width:22%">
+      <col style="width:10%">
+      <col style="width:12%">
+      <col style="width:11%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-blue">EXIGENCES</th>
+        <th class="h-blue">Actions menées au cours du semestre</th>
+        <th class="h-blue">Atténuation, actions correctives et/ou prochaines étapes — Description</th>
+        <th class="h-blue">Date convenue</th>
+        <th class="h-blue">Prochaines étapes</th>
+        <th class="h-blue">LIEN VERS LES DOCUMENTS</th>
+        <th class="h-blue no-print-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-blue">Des consultations utiles</td>
+        <td class="ed"><textarea>Des consultations et séances d'information ont été organisées avec les autorités locales, les riverains et les parties prenantes sur les travaux projetés.</textarea></td>
+        <td class="ed"><textarea>Poursuivre les consultations communautaires et le traitement des préoccupations exprimées par les parties prenantes.</textarea></td>
+        <td class="ed"><textarea>03 juillet 2025</textarea></td>
+        <td class="ed"><textarea>Accord de l'approbation du projet par les bénéficiaires</textarea></td>
+        <td class="ed"><textarea>PV, listes de présence, photos</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Activités d'engagement</td>
+        <td class="ed"><textarea>Activités d'engagement : campagnes de diffusion et d'éducation, communiqués de presse, production de matériel d'information, réunions communautaires.</textarea></td>
+        <td class="ed"><textarea>Maintenir la fréquence des campagnes d'information et élargir aux nouveaux quartiers touchés.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>Élargissement des zones couvertes</textarea></td>
+        <td class="ed"><textarea>Coupures presse, photos</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Suivi participatif (le cas échéant)</td>
+        <td class="ed"><textarea>Prise de contact avec les parties prenantes : autorités locales, policières et religieuses, OCB, responsables scolaires et notables.</textarea></td>
+        <td class="ed"><textarea>Présentation du groupement à la communauté bénéficiaire, présentation du PGES avant, pendant et après, présentation du volet technique du projet aux communautés.</textarea></td>
+        <td class="ed"><textarea>03 juillet 2025</textarea></td>
+        <td class="ed"><textarea>Accord de l'approbation du projet par les bénéficiaires</textarea></td>
+        <td class="ed"><textarea>Courriels / PV</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_consult">＋ Ajouter une action de consultation</button>
+  </div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 5 — GRM
+     ================================================================ -->
+<div class="page">
+  <div class="section-band">5. Mécanisme de règlement des griefs (GRM)<span class="parenthese">(ce tableau peut être remplacé par le rapport ou l'enregistrement généré par le système GRM)</span></div>
+
+  <table>
+    <colgroup><col style="width:32%"><col style="width:68%"></colgroup>
+    <tbody>
+      <tr>
+        <td class="h-blue">Personne en charge du GRM</td>
+        <td class="ed"><textarea>CES / OREPA-Ouest</textarea></td>
+      </tr>
+      <tr>
+        <td class="h-blue">Nº de demandes reçues</td>
+        <td class="ed"><textarea>4 plaintes enregistrées au cours du semestre</textarea></td>
+      </tr>
+      <tr>
+        <td class="h-blue">Temps de réponse moyen :</td>
+        <td class="ed"><textarea>24 à 72 heures</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table id="tbl_grm" style="margin-top:6px">
+    <colgroup>
+      <col style="width:4%">
+      <col style="width:18%">
+      <col style="width:10%">
+      <col style="width:22%">
+      <col style="width:21%">
+      <col style="width:11%">
+      <col style="width:7%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-blue">#</th>
+        <th class="h-blue">Thème de la demande/plainte</th>
+        <th class="h-blue">Moyens d'admission</th>
+        <th class="h-blue">Réponse fournie</th>
+        <th class="h-blue">Actions à mener en fonction du contenu de la demande ou de la plainte</th>
+        <th class="h-blue">Personne responsable</th>
+        <th class="h-blue">LIEN VERS LES DOCUMENTS</th>
+        <th class="h-blue no-print-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="ed"><input type="text" value="1"></td>
+        <td class="ed"><textarea>Plainte pour affouillement interdisant la rentrée des résidents à Vivy-Mitchell, rue P Janvier.</textarea></td>
+        <td class="ed"><textarea>Téléphone</textarea></td>
+        <td class="ed"><textarea>La CES a parlé aux résidents et le Groupement IMCO-COTASA fera le béton de propreté dans les semaines prochaines (3ᵉ semaine de juillet).</textarea></td>
+        <td class="ed"><textarea>Sessions de sensibilisation continue et porte-à-porte réalisées par l'équipe ES du groupement et la CES.</textarea></td>
+        <td class="ed"><textarea>Chaudeline TRANSTAMAR, Eben-Ezer Saint-Roc DUPRE, Ing. Stanley JACQUES</textarea></td>
+        <td class="ed"><textarea>Fiche de plainte, photos</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed"><input type="text" value="2"></td>
+        <td class="ed"><textarea>Plainte pour nuage de poussière et nuisance sonore à la rue Azor de Vivy-Mitchell.</textarea></td>
+        <td class="ed"><textarea>Téléphone</textarea></td>
+        <td class="ed"><textarea>La CES a demandé aux responsables ES du marché d'augmenter la fréquence de l'arrosage.</textarea></td>
+        <td class="ed"><textarea>Mise en place d'eau pour l'arrosage.</textarea></td>
+        <td class="ed"><textarea>Chaudeline TRANSTAMAR, Eben-Ezer Saint-Roc DUPRE</textarea></td>
+        <td class="ed"><textarea>Fiche de plainte, photos</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed"><input type="text" value="3"></td>
+        <td class="ed"><textarea>Plainte pour parterre de fleur endommagé à Village des Fleurs de Vivy-Mitchell.</textarea></td>
+        <td class="ed"><textarea>Téléphone</textarea></td>
+        <td class="ed"><textarea>La CES a répondu par Whatssap au comité de Village des Fleurs. Le Groupement fera la réparation du parterre lors des travaux de béton définitif de la chaussée.</textarea></td>
+        <td class="ed"><textarea>Bonne communication avec les résidents.</textarea></td>
+        <td class="ed"><textarea>Chaudeline TRANSTAMAR, Eben-Ezer Saint-Roc DUPRE, Ing. Jean Wilner JOSEPH</textarea></td>
+        <td class="ed"><textarea>Fiche de plainte, photos</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_grm">＋ Ajouter une plainte</button>
+  </div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 6 — Réinstallation + Peuples autochtones + Aspects sociaux
+     ================================================================ -->
+<div class="page">
+
+  <div class="section-band">6. Mise en œuvre du plan de réinstallation et/ou du plan de rétablissement des moyens de subsistance<span class="parenthese">(le cas échéant. Le contenu doit être adapté par le spécialiste de la BID en fonction des besoins)</span></div>
+
+  <table>
+    <colgroup><col style="width:45%"><col style="width:55%"></colgroup>
+    <tbody>
+      <tr>
+        <td class="h-salmon">Unités familiales (UF) à réinstaller :</td>
+        <td class="ed"><textarea>NA — aucun déplacement physique de ménages.</textarea></td>
+      </tr>
+      <tr>
+        <td class="h-salmon">Pourcentage d'avancement à ce jour (FU réinstallés / FU à réinstaller) :</td>
+        <td class="ed"><textarea>60 % pour pose de conduites et 41 % pour finance et travaux.</textarea></td>
+      </tr>
+      <tr>
+        <td class="h-salmon">Lien vers le plan de réinstallation ou le plan de rétablissement des moyens de subsistance publié :</td>
+        <td class="ed"><textarea>NA</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table id="tbl_reset" style="margin-top:6px">
+    <colgroup>
+      <col style="width:20%">
+      <col style="width:19%">
+      <col style="width:19%">
+      <col style="width:11%">
+      <col style="width:12%">
+      <col style="width:12%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-salmon" rowspan="2">Description <span class="parenthese">(à prendre en compte le cas échéant)</span></th>
+        <th class="h-salmon" rowspan="2">Statut actuel</th>
+        <th class="h-salmon" colspan="3">Atténuation, mesures correctives et prochaines étapes</th>
+        <th class="h-salmon" rowspan="2">LIEN VERS LES DOCUMENTS</th>
+        <th class="h-salmon no-print-col" rowspan="2">Actions</th>
+      </tr>
+      <tr>
+        <th class="h-salmon">Description</th>
+        <th class="h-salmon">Date de l'accord</th>
+        <th class="h-salmon">Personne responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-salmon">Préparation ou mise à jour du recensement</td>
+        <td class="ed"><textarea>Aucun recensement requis. Les travaux sont réalisés dans l'emprise publique et n'ont entraîné aucun déplacement de personnes.</textarea></td>
+        <td class="ed"><textarea>Maintenir la surveillance afin de s'assurer qu'aucune occupation ne soit affectée pendant l'exécution des travaux.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / Groupement / Mission de contrôle</textarea></td>
+        <td class="ed"><textarea>Rapport de suivi ES</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-salmon">Consultations</td>
+        <td class="ed"><textarea>Des consultations et séances d'information ont été organisées avec les autorités locales, les riverains et les parties prenantes.</textarea></td>
+        <td class="ed"><textarea>Poursuivre les consultations communautaires et le traitement des préoccupations exprimées par les parties prenantes.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / OREPA-Ouest / Groupement</textarea></td>
+        <td class="ed"><textarea>PV, listes de présence, photos</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_reset">＋ Ajouter une ligne</button>
+  </div>
+
+  <div class="section-band">7. Peuples autochtones<span class="parenthese">(le cas échéant, le contenu doit être adapté par le spécialiste de la BID)</span></div>
+
+  <table id="tbl_ip">
+    <colgroup>
+      <col style="width:20%">
+      <col style="width:19%">
+      <col style="width:19%">
+      <col style="width:11%">
+      <col style="width:12%">
+      <col style="width:12%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-salmcl">Exigences</th>
+        <th class="h-salmcl" rowspan="2">Statut actuel</th>
+        <th class="h-salmcl" colspan="3">Atténuation, mesures correctives et prochaines étapes</th>
+        <th class="h-salmcl" rowspan="2">LIEN VERS LES DOCUMENTS</th>
+        <th class="h-salmcl no-print-col" rowspan="2">Actions</th>
+      </tr>
+      <tr>
+        <th class="h-salmcl">Description</th>
+        <th class="h-salmcl">Description</th>
+        <th class="h-salmcl">Date de l'accord</th>
+        <th class="h-salmcl">Personne responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-salmcl">Analyse socioculturelle</td>
+        <td class="ed"><textarea>Sans objet. Aucune communauté autochtone n'est présente dans la zone du projet.</textarea></td>
+        <td class="ed"><textarea>Maintenir une veille sociale pendant toute la durée des travaux afin de détecter toute situation nécessitant l'application de la politique relative aux peuples autochtones.</textarea></td>
+        <td class="ed"><textarea>Sans objet</textarea></td>
+        <td class="ed"><textarea>CES / OREPA-Ouest / Groupement</textarea></td>
+        <td class="ed"><textarea>EIES / PGES, Rapports de suivi</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_ip">＋ Ajouter une exigence</button>
+  </div>
+
+  <div class="section-band">8. Autres aspects de la gestion sociale<span class="red-note">(le cas échéant)</span></div>
+
+  <table id="tbl_soc">
+    <colgroup>
+      <col style="width:20%">
+      <col style="width:19%">
+      <col style="width:19%">
+      <col style="width:11%">
+      <col style="width:12%">
+      <col style="width:12%">
+      <col style="width:7%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-rose">Exigences</th>
+        <th class="h-rose" rowspan="2">Statut actuel</th>
+        <th class="h-rose" colspan="3">Atténuation, mesures correctives et prochaines étapes</th>
+        <th class="h-rose" rowspan="2">LIEN VERS LES DOCUMENTS</th>
+        <th class="h-rose no-print-col" rowspan="2">Actions</th>
+      </tr>
+      <tr>
+        <th class="h-rose">Description</th>
+        <th class="h-rose">Description</th>
+        <th class="h-rose">Date de l'accord</th>
+        <th class="h-rose">Personne responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-rose">Aspects liés au genre</td>
+        <td class="ed"><textarea>Participation des femmes assurée sur les chantiers (25 % de la main-d'œuvre : 10 femmes sur 40 ouvriers), notamment comme signaleuses et agents de sensibilisation. Aucune plainte liée à la discrimination ou au harcèlement n'a été enregistrée durant le semestre.</textarea></td>
+        <td class="ed"><textarea>Poursuivre la promotion de l'égalité des chances, maintenir la sensibilisation contre le harcèlement et les VBG/EAS-HS, renforcer la participation des femmes dans les activités communautaires et le suivi des conditions de travail.</textarea></td>
+        <td class="ed"><textarea>Prochain semestre</textarea></td>
+        <td class="ed"><textarea>IMCO-COTASA / CES / OREPA-Ouest</textarea></td>
+        <td class="ed"><textarea>Rapport CES, Registres sensibilisation, liste présence</textarea></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_soc">＋ Ajouter un aspect</button>
+  </div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 7 — Surveillance + AUTRES COMMENTAIRES
+     ================================================================ -->
+<div class="page">
+  <div class="section-band">9. Surveillance de l'environnement effectuée pendant le semestre</div>
+
+  <table id="tbl_surv">
+    <colgroup>
+      <col style="width:9%">
+      <col style="width:14%">
+      <col style="width:10%">
+      <col style="width:18%">
+      <col style="width:10%">
+      <col style="width:8%">
+      <col style="width:14%">
+      <col style="width:10%">
+      <col style="width:7%">
+      <col style="width:5%" class="no-print-col">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="h-blue">Date</th>
+        <th class="h-blue">Point d'échantillonnage</th>
+        <th class="h-blue">Coordonnées</th>
+        <th class="h-blue">Résultats</th>
+        <th class="h-blue">Limite légale / standard</th>
+        <th class="h-blue">Supérieur à la limite ?</th>
+        <th class="h-blue">ACTIONS CORRECTIVES</th>
+        <th class="h-blue">RESPONSABLE</th>
+        <th class="h-blue">DOCUMENTS</th>
+        <th class="h-blue no-print-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="h-green center" colspan="10" style="text-align:center">Eaux souterraines</td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="h-green center" colspan="10" style="text-align:center">Eau de surface</td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="no-print-col cell-actions">
+          <button class="btn-icon add" data-insert-after title="Insérer une ligne après">＋</button>
+          <button class="btn-icon del" data-del-row title="Supprimer cette ligne">✕</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_surv">＋ Ajouter un point de surveillance</button>
+  </div>
+
+  <div class="autres-com-label">AUTRES COMMENTAIRES</div>
+  <div class="autres-com-box" contenteditable="true">Au cours du semestre, les activités de suivi environnemental et social se sont poursuivies de manière régulière à travers des visites de terrain, des séances de sensibilisation, le contrôle du port des EPI, le suivi du balisage, la gestion des plaintes et la vérification des mesures d'atténuation prévues dans le PGES. Les non-conformités identifiées ont été notifiées au Groupement et leur mise en conformité fait l'objet d'un suivi continu par la CES. La coordination entre la CES, l'OREPA-Ouest, la Mission de contrôle et le Groupement reste fluide.</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

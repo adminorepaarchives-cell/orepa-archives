@@ -1,0 +1,623 @@
+<style>
+/* =========================================================
+   TABLEAU DE SUIVI DES BRANCHEMENTS — PAP3
+   Modèle simple — bordures noires, aucune couleur de fond
+   ========================================================= */
+#model-holder-superv_tableau_de_suivi_des_branchements {
+--border:   #000;
+  --body-bg:  #eef1f5;
+  --page-bg:  #ffffff;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements * {
+box-sizing: border-box;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements, #model-holder-superv_tableau_de_suivi_des_branchements {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  color: #111;
+}
+/* ============ BARRE D'OUTILS ============ */
+#model-holder-superv_tableau_de_suivi_des_branchements .toolbar {
+position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid #ccc;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .tb-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .tb-row-2 {
+margin-top: 8px;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .tb-title {
+font-weight: 700; color: #1a3a6e; font-size: 14px;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .tb-label {
+font-size: 12.5px; font-weight: 600; color: #333;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .tb-sep {
+display: inline-block; width: 1px; height: 22px;
+  background: #ccc; margin: 0 6px;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .toolbar button {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .toolbar button:hover {
+background: #eaf1fb; border-color: #9bb4d6;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .toolbar .tb-secondary {
+background: #eef3fa; border-color: #9bb4d6; color: #1a3a6e;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .toolbar .tb-danger {
+background: #fdecec; border-color: #e8b5b5; color: #a01c1c;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .toolbar .tb-print {
+background: #1a3a6e; color: #fff; border-color: #1a3a6e;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .tb-inline {
+display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid #c9c9c9;
+  border-radius: 6px; padding: 4px 8px;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .tb-inline select, #model-holder-superv_tableau_de_suivi_des_branchements .tb-inline input[type="number"] {
+padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid #c9c9c9; border-radius: 4px; background: #fff;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .tb-inline input[type="number"] {
+width: 50px;
+}
+/* ============ DOCUMENT ============ */
+#model-holder-superv_tableau_de_suivi_des_branchements #doc {
+background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 20mm 15mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  outline: none;
+  font-size: 11pt;
+  line-height: 1.35;
+}
+/* ============ EN-TÊTE LOGOS ============ */
+#model-holder-superv_tableau_de_suivi_des_branchements .hdr-logos {
+display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .hdr-logos .logo {
+max-height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .hdr-logos .logo-haiti {
+max-height: 80px;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .hdr-logos .logo-dinepa {
+max-height: 60px;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .hdr-logos .logo-bid {
+max-height: 70px;
+}
+/* ============ BLOC PROJET ============ */
+#model-holder-superv_tableau_de_suivi_des_branchements .project-info {
+margin: 0 0 24px;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .project-info p {
+margin: 0 0 2px;
+  font-size: 10.5pt;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .project-info strong {
+font-weight: 700;
+}
+/* ============ TITRE ============ */
+#model-holder-superv_tableau_de_suivi_des_branchements .doc-title {
+text-align: center;
+  font-size: 12pt;
+  font-weight: 700;
+  text-decoration: underline;
+  margin: 18px 0 14px;
+  letter-spacing: 0.3px;
+}
+/* ============ TABLEAU ============ */
+#model-holder-superv_tableau_de_suivi_des_branchements table.tbl {
+width: 100%;
+  border-collapse: collapse;
+  font-size: 10pt;
+  margin: 0 0 20px;
+  table-layout: fixed;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements table.tbl th, #model-holder-superv_tableau_de_suivi_des_branchements table.tbl td {
+border: 1px solid var(--border);
+  padding: 5px 6px;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements table.tbl thead th {
+font-weight: 700;
+  text-align: center;
+  background: transparent;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements table.tbl tbody td {
+text-align: center;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements table.tbl tbody td:first-child, #model-holder-superv_tableau_de_suivi_des_branchements table.tbl tbody td:nth-child(2) {
+text-align: left;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements table.tbl tr.total-row td {
+font-weight: 700;
+}
+/* Cellule sélectionnée */
+#model-holder-superv_tableau_de_suivi_des_branchements #mainTable td.cell-selected {
+outline: 2px solid #1a7ee0;
+  outline-offset: -2px;
+}
+/* ============ SIGNATURE ============ */
+#model-holder-superv_tableau_de_suivi_des_branchements .signature {
+margin-top: 40px;
+  text-align: right;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .signature strong {
+font-weight: 700;
+}
+/* ============ IMPRESSION ============ */
+@page {
+size: A4 portrait; margin: 15mm;
+}
+@media print {
+#model-holder-superv_tableau_de_suivi_des_branchements {
+background: #fff;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements .no-print, #model-holder-superv_tableau_de_suivi_des_branchements .toolbar {
+display: none !important;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements #doc {
+width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 10.5pt;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements #mainTable td.cell-selected {
+outline: none;
+}
+
+}
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+#model-holder-superv_tableau_de_suivi_des_branchements #doc {
+width: 100%; padding: 12px; margin: 12px 0; font-size: 10pt;
+}
+#model-holder-superv_tableau_de_suivi_des_branchements table.tbl {
+font-size: 9pt;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-superv_tableau_de_suivi_des_branchements">
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Tableau de suivi des branchements — PAP3</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold"><b>B</b></button>
+    <button type="button" data-cmd="italic"><i>I</i></button>
+    <button type="button" data-cmd="underline"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+    <button type="button" id="btnAddRow" class="tb-secondary">+ Ligne en dessous</button>
+    <button type="button" id="btnDelRow" class="tb-danger">− Ligne</button>
+    <button type="button" id="btnAddCol" class="tb-secondary">+ Colonne à droite</button>
+    <button type="button" id="btnDelCol" class="tb-danger">− Colonne</button>
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ---------- En-tête avec logos ---------- -->
+  <header class="hdr-logos">
+    <img src="/static/images/logo-haiti.jpg" alt="Armoiries d'Haïti" class="logo logo-haiti">
+    <img src="/static/images/logo OREPA.png" alt="DINEPA" class="logo logo-dinepa">
+    <img src="/static/images/Logo BID.jpg" alt="BID" class="logo logo-bid">
+  </header>
+
+  <!-- ---------- Bloc projet ---------- -->
+  <div class="project-info">
+    <p><strong>UNITE D'EXECUTION :</strong> OREPA-OUEST / DINEPA</p>
+    <p><strong>NOM DU PROJET :</strong> EAU &amp; ASSAINISSEMENT, PORT-AU-PRINCE III (PAP3)</p>
+    <p><strong>No. DU PROJET :</strong> 4353/GR-HA</p>
+    <p><strong>No. D'OPERATION DU PROJET :</strong> HA-L1103</p>
+    <p><strong>DATE D'ELIGIBILITE :</strong> 18 JUILLET 2018</p>
+  </div>
+
+  <!-- ---------- Titre ---------- -->
+  <h1 class="doc-title">TABLEAU DE SUIVI DES BRANCHEMENTS</h1>
+
+  <!-- ---------- Tableau ---------- -->
+  <table id="mainTable" class="tbl">
+    <colgroup>
+      <col style="width:26%">
+      <col style="width:19%">
+      <col style="width:10%">
+      <col style="width:10%">
+      <col style="width:10%">
+      <col style="width:13%">
+      <col style="width:12%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Entreprises</th>
+        <th>Marchés</th>
+        <th>Quantité<br>Prévue</th>
+        <th>Quantité<br>signée</th>
+        <th>Quantité<br>posée à date</th>
+        <th>Quantité à<br>poser Déc. 24</th>
+        <th>Année 2025</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>TEMPO Constr. / STP ACUSTER / CANTERAS DE EJEA S.L</td>
+        <td>J (T- AOI-No. 11-03/20)</td>
+        <td>3,000.00</td>
+        <td>3,000.00</td>
+        <td>417.00</td>
+        <td>1,360.00</td>
+        <td>1,223.00</td>
+      </tr>
+      <tr>
+        <td>TEMPO Constr. / STP ACUSTER / CANTERAS DE EJEA S.L</td>
+        <td>K (T- AOI-No. 12-03/20)</td>
+        <td>30.00</td>
+        <td>30.00</td>
+        <td>30.00</td>
+        <td>0</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>SOTECH SA</td>
+        <td>L (T-AOI-No. 08-02/20)</td>
+        <td>2,000.00</td>
+        <td>1,175.00</td>
+        <td>1,175.00</td>
+        <td>825.00</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>TEMPO Constr. / STP ACUSTER / CANTERAS DE EJEA S.L</td>
+        <td>B3 (T-AOI-No. 05-02/20)</td>
+        <td>2,000.00</td>
+        <td>2,000.00</td>
+        <td>0</td>
+        <td>2,000.00</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>BUCOTECH Constr. / EF Constr.</td>
+        <td>B4 (T-AON-No. 06-02/20)</td>
+        <td>2,000.00</td>
+        <td>2,000.00</td>
+        <td>0</td>
+        <td>2,000.00</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>BUCOTECH Constr. / EF Constr.</td>
+        <td>B5 (T-AON-No. 07-02/20)</td>
+        <td>2,000.00</td>
+        <td>2,000.00</td>
+        <td>0</td>
+        <td>2,000.00</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>CTE-RMPP</td>
+        <td>En Régie</td>
+        <td>500.00</td>
+        <td>0</td>
+        <td>94.00</td>
+        <td>106.00</td>
+        <td>300.00</td>
+      </tr>
+      <tr>
+        <td>NOUVEAU DAO</td>
+        <td>AON/AOI</td>
+        <td>9,470.00</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>9,470.00</td>
+      </tr>
+      <tr class="total-row">
+        <td>TOTAL</td>
+        <td>&nbsp;</td>
+        <td>21,000.00</td>
+        <td>10,205.00</td>
+        <td>1,716.00</td>
+        <td>8,291.00</td>
+        <td>11,293.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ---------- Signature ---------- -->
+  <p class="signature">
+    <strong>Préparé par :</strong> Pascal ADONIS, Ing./Gest.<br>
+    CP PAP3
+  </p>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-superv_tableau_de_suivi_des_branchements');
+    if (!container) return;
+    
+    /* =========================================================
+   TABLEAU DE SUIVI DES BRANCHMENTS — PAP3
+   Édition : mise en forme, police, tableau, impression
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  /* ---------- Sauvegarde de la sélection ---------- */
+  let savedRange = null;
+
+  function saveSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (doc.contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  document.addEventListener('selectionchange', () => {
+    saveSelection();
+    doc.querySelectorAll('td.cell-selected').forEach(c => c.classList.remove('cell-selected'));
+    const cell = getCell();
+    if (cell && doc.contains(cell)) cell.classList.add('cell-selected');
+  });
+
+  ['keyup', 'mouseup', 'input'].forEach(evt => {
+    doc.addEventListener(evt, saveSelection);
+  });
+
+  function restoreSelection() {
+    if (!savedRange) return false;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    return true;
+  }
+
+  /* ---------- Récupération cellule / ligne ---------- */
+  function getCell() {
+    let node = null;
+    if (savedRange) node = savedRange.startContainer;
+    if (!node) {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount) node = sel.getRangeAt(0).startContainer;
+    }
+    if (!node) return null;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    while (node && node !== doc) {
+      if (node.tagName === 'TD' || node.tagName === 'TH') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function getRow() {
+    const cell = getCell();
+    return cell ? cell.parentNode : null;
+  }
+
+  function getColIndex(cell) {
+    return Array.prototype.indexOf.call(cell.parentNode.children, cell);
+  }
+
+  /* ---------- 1. Mise en forme ---------- */
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      restoreSelection();
+      document.execCommand(btn.dataset.cmd, false, null);
+      saveSelection();
+    });
+  });
+
+  /* ---------- 2. Police ---------- */
+  const fontFamilySelect = container.querySelector('#fontFamily');
+  if (fontFamilySelect) {
+    fontFamilySelect.addEventListener('mousedown', e => e.stopPropagation());
+    fontFamilySelect.addEventListener('change', () => {
+      const family = fontFamilySelect.value;
+      if (!family) return;
+      restoreSelection();
+      document.execCommand('fontName', false, family);
+      fontFamilySelect.value = '';
+      doc.focus();
+    });
+  }
+
+  /* ---------- 3. Taille ---------- */
+  const fontSizeInput = container.querySelector('#fontSize');
+  if (fontSizeInput) {
+    fontSizeInput.addEventListener('mousedown', e => e.stopPropagation());
+    fontSizeInput.addEventListener('change', () => {
+      const size = parseInt(fontSizeInput.value, 10);
+      if (!size) return;
+      restoreSelection();
+      document.execCommand('fontSize', false, '7');
+      doc.querySelectorAll('font[size="7"]').forEach(f => {
+        f.removeAttribute('size');
+        f.style.fontSize = size + 'pt';
+      });
+      doc.focus();
+    });
+  }
+
+  /* ---------- 4. Ajouter / supprimer ligne ---------- */
+  container.querySelector('#btnAddRow')?.addEventListener('click', () => {
+    const row = getRow();
+    if (!row) return alert('Cliquez dans une cellule.');
+    const cols = row.children.length;
+    const newRow = document.createElement('tr');
+    for (let i = 0; i < cols; i++) {
+      const td = document.createElement('td');
+      td.innerHTML = '&nbsp;';
+      newRow.appendChild(td);
+    }
+    row.parentNode.insertBefore(newRow, row.nextSibling);
+  });
+
+  container.querySelector('#btnDelRow')?.addEventListener('click', () => {
+    const row = getRow();
+    if (!row) return alert('Cliquez dans une cellule.');
+    if (row.parentNode.tagName !== 'TBODY') return;
+    const rows = row.parentNode.querySelectorAll('tr');
+    if (rows.length <= 1) return alert('Impossible de supprimer la dernière ligne.');
+    row.remove();
+  });
+
+  /* ---------- 5. Ajouter / supprimer colonne ---------- */
+  container.querySelector('#btnAddCol')?.addEventListener('click', () => {
+    const cell = getCell();
+    const table = cell ? cell.closest('table') : null;
+    if (!cell || !table) return alert('Cliquez dans une cellule.');
+    const idx = getColIndex(cell);
+
+    const theadRow = table.querySelector('thead tr');
+    if (theadRow) {
+      const th = document.createElement('th');
+      th.innerHTML = 'Nouvelle';
+      const ref = theadRow.children[idx + 1];
+      theadRow.insertBefore(th, ref || null);
+    }
+    table.querySelectorAll('tbody tr').forEach(tr => {
+      const td = document.createElement('td');
+      td.innerHTML = '&nbsp;';
+      const ref = tr.children[idx + 1];
+      tr.insertBefore(td, ref || null);
+    });
+  });
+
+  container.querySelector('#btnDelCol')?.addEventListener('click', () => {
+    const cell = getCell();
+    const table = cell ? cell.closest('table') : null;
+    if (!cell || !table) return alert('Cliquez dans une cellule.');
+    const idx = getColIndex(cell);
+
+    const theadRow = table.querySelector('thead tr');
+    if (theadRow && theadRow.children[idx]) theadRow.children[idx].remove();
+
+    table.querySelectorAll('tbody tr').forEach(tr => {
+      if (tr.children[idx]) tr.children[idx].remove();
+    });
+  });
+
+  /* ---------- 6. Impression / Réinitialisation ---------- */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser tout le document ? Les modifications seront perdues.')) return;
+        doc.innerHTML = initialState;
+        savedRange = null;
+      }
+    });
+  });
+
+  /* ---------- 7. Raccourcis clavier ---------- */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  /* ---------- 8. Collage en texte brut ---------- */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-superv_tableau_de_suivi_des_branchements:', err);
+  }
+})();
+
+</script>

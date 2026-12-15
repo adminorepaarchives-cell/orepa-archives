@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+<!--
+  Matrice de permissions inter-bureaux.
+  Cette page définit qui peut consulter les archives d'un autre bureau, en dehors du
+  cas standard où chaque bureau n'accède qu'à ses propres documents.
+-->
+{% block title %}Matrice d'Accès Inter-Bureaux - Super-Admin OREPA{% endblock %}
+{% block breadcrumb %}Super-Administration / Matrice Inter-Bureaux{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- Header Section -->
+    <div>
+        <h2 class="text-2xl font-serif-title font-bold text-slate-900">Matrice d'Accès Et Interactions Inter-Bureaux</h2>
+        <p class="text-xs text-slate-500 mt-1">Configurez les droits de consultation croisés permettant à un bureau spécifique d'accéder aux archives d'un ou plusieurs autres bureaux partenaires.</p>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% if messages %}
+    <div class="space-y-2">
+        {% for message in messages %}
+        <div class="p-4 rounded-xl text-xs font-semibold shadow-sm {% if message.tags == 'success' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% elif message.tags == 'warning' %}bg-amber-50 text-amber-800 border border-amber-200{% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- FORMULAIRE D'ACCORD D'ACCÈS INTER-BUREAUX -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <h3 class="text-sm font-bold font-serif-title text-slate-900 border-b border-slate-100 pb-2">Accorder une nouvelle autorisation inter-bureau</h3>
+        
+        <form method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="ajouter">
+
+            <!-- Bureau Bénéficiaire (Qui demande/reçoit l'accès) -->
+            <div class="space-y-1.5">
+                <label class="block text-xs font-semibold text-slate-700">Bureau Bénéficiaire (Qui recevra l'accès)</label>
+                <select name="bureau_beneficiaire_id" required class="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white">
+                    <option value="">Sélectionner le bureau bénéficiaire...</option>
+                    {% for b in bureaux %}
+                    <option value="{{ b.id }}">{{ b.code }} - {{ b.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Bureau Source (Propriétaire des archives) -->
+            <div class="space-y-1.5">
+                <label class="block text-xs font-semibold text-slate-700">Bureau Propriétaire (Dont les archives seront visibles)</label>
+                <select name="bureau_source_id" required class="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white">
+                    <option value="">Sélectionner le bureau propriétaire...</option>
+                    {% for b in bureaux %}
+                    <option value="{{ b.id }}">{{ b.code }} - {{ b.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs py-2.5 px-4 rounded-lg shadow-sm transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span>Accorder l'accès inter-bureau</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- TABLEAU DES AUTORISATIONS EN VIGUEUR -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden space-y-4">
+        <div class="px-6 py-4 border-b border-slate-200 bg-slate-50/50 flex items-center justify-between">
+            <h3 class="text-sm font-bold font-serif-title text-slate-900">Autorisations d'Accès Inter-Bureaux en Vigueur</h3>
+            <span class="text-xs bg-purple-100 text-purple-800 font-bold px-2.5 py-1 rounded-full">
+                {{ permissions.count }} accord(s) actif(s)
+            </span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider">
+                    <tr>
+                        <th class="px-6 py-3.5">BUREAU BÉNÉFICIAIRE (AUTORISÉ)</th>
+                        <th class="px-6 py-3.5 text-center">DROIT D'ACCÈS</th>
+                        <th class="px-6 py-3.5">BUREAU PROPRIÉTAIRE DES ARCHIVES</th>
+                        <th class="px-6 py-3.5">DATE D'OCTROI</th>
+                        <th class="px-6 py-3.5 text-right">ACTION</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% if permissions %}
+                        {% for p in permissions %}
+                        <tr class="hover:bg-slate-50/70 transition-colors">
+                            <td class="px-6 py-4 font-bold text-purple-700">
+                                <span class="bg-purple-50 px-3 py-1 rounded-lg border border-purple-200">
+                                    {{ p.bureau_beneficiaire.nom }} ({{ p.bureau_beneficiaire.code }})
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <span class="inline-flex items-center gap-1 text-slate-400 font-bold">
+                                    ────────►
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 font-bold text-navy-900">
+                                <span class="bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">
+                                    {{ p.bureau_source.nom }} ({{ p.bureau_source.code }})
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-slate-500">
+                                {{ p.date_accord|date:"d/m/Y H:i" }}
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <form method="POST" class="inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="revoquer">
+                                    <input type="hidden" name="permission_id" value="{{ p.id }}">
+                                    <button type="submit" onclick="return confirm('Révoquer cet accès inter-bureau ?');" class="bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 px-3 py-1.5 rounded-lg font-semibold text-[11px] transition-colors border border-slate-300">
+                                        Révoquer l'accès
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="px-6 py-12 text-center text-slate-400">
+                                <svg class="w-12 h-12 mx-auto text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                                </svg>
+                                <p class="text-sm font-medium text-slate-600">Aucune autorisation d'accès inter-bureau configurée</p>
+                                <p class="text-xs text-slate-400 mt-1">Par défaut, chaque bureau accède strictement à ses propres archives sauf accord explicite ci-dessus.</p>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

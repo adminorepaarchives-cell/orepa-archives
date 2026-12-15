@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rapport de visite de chantier — Cellule Environnementale et Sociale OREPA-Ouest">
+<title>Rapport de visite de chantier — Coordination Cellule de Supervision PAPIII</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS (non imprimée) ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Rapport de visite de chantier</span>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)" aria-label="Gras"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)" aria-label="Italique"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)" aria-label="Souligné"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList" title="Liste à puces">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList" title="Liste numérotée">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft" title="Aligner à gauche">Gauche</button>
+    <button type="button" data-cmd="justifyCenter" title="Centrer">Centre</button>
+    <button type="button" data-cmd="justifyRight" title="Aligner à droite">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="add-row">+ Ajouter une ligne de constatation</button>
+    <button type="button" data-act="add-reco">+ Ajouter une recommandation</button>
+    <button type="button" data-act="add-sign">+ Ajouter un bloc signature</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / Générer le PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Tout le document est modifiable : cliquez et tapez directement. Sélectionnez du texte puis
+    <b>B</b> / <i>I</i> / <u>U</u> pour le gras, l'italique, le souligné.
+    La zone signature accepte un dessin à la souris ou une image importée.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT (tout est éditable) ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ---------- En-tête ---------- -->
+  <header class="hdr-logos">
+    <img src="logo DINEPA.jpg" alt="DINEPA" class="logo-dinepa">
+    <img src="Logo BID.jpg" alt="BID" class="logo-bid">
+    <img src="logo OREPA.png" alt="OREPA" class="logo-orepa">
+  </header>
+
+  <h1 class="doc-title">RAPPORT DE VISITE DE CHANTIER</h1>
+
+  <!-- ---------- Métadonnées ---------- -->
+  <div class="meta">
+    <p><span class="meta-label">Date de la visite :</span> 4/08/2026</p>
+    <p><span class="meta-label">Marchés :</span> Marché J &amp; Marché K</p>
+    <p><span class="meta-label">Entreprise en charge :</span> TEMPO CONSTRUCTION STP ACCUSTER</p>
+  </div>
+
+  <!-- ---------- 1. Objet ---------- -->
+  <h2>1. Objet de la visite</h2>
+  <p>La présente visite avait pour objectif d’inventorier les zones/tranchées dégradées, d'identifier
+     les points de non-conformités sur le chantier et de relever les actions à corriger afin
+     d'assurer la sécurité des usagers, faciliter la circulation et la bonne exécution des travaux.</p>
+
+  <!-- ---------- 2. Situation ---------- -->
+  <h2>2. Situation des Marchés J et K</h2>
+  <p>La Cellule Environnementale et Sociale (CES) a constaté que l’entreprise TEMPO CONSTRUCTION a
+     démobilisé depuis environ quatre (4) jours. Selon l’ingénieur résident Délinois Grégory, cet
+     arrêt d’activité est d’ordre d’approvisionnement, malheureusement la CES n’a pu remarquer
+     qu’aucun point de stockage de matériaux. A ce stade, on vient nous informer que le marché K a
+     remobilisé ce matin mercredi 5 août 2026 pour la reprise des travaux.</p>
+
+  <!-- ---------- 3. Constatations — SEUL TABLEAU DU DOCUMENT ---------- -->
+  <h2>3. Constatations</h2>
+
+  <table class="tbl" id="tblConstatations">
+    <colgroup>
+      <col style="width:14%">
+      <col style="width:20%">
+      <col style="width:46%">
+      <col style="width:20%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Marché</th>
+        <th scope="col">Lieu</th>
+        <th scope="col">Constatations</th>
+        <th scope="col">Localisation (Coordonnées GPS)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td>Marché K</td>
+        <td>Pluits Blain 28</td>
+        <td>Présence de déblais sur la chaussée et sur le trottoir, avec absence de balisage.</td>
+        <td>N 18°32.604' ; W 072°16.397'</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché K</td>
+        <td>Pluits Blain 22</td>
+        <td>Présence de déblais encombrant les trottoirs, gênant la circulation des piétons.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché K</td>
+        <td>Pluits Blain 26</td>
+        <td>Tranchées non finalisées ou partiellement remblayées.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché K</td>
+        <td>Carrefour Pluits Blain 32–34</td>
+        <td>Tranchées non finalisées ou partiellement remblayées, faussées sur les tranchées, béton maigre dégradé.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché J</td>
+        <td>Cassagnol 26</td>
+        <td>Une dizaine de tranchées transversales ainsi qu'une tranchée linéaire ne sont pas finalisées en revêtement asphaltique.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché J</td>
+        <td>Carrefour Albert Jaude</td>
+        <td>Présence de déblais sur le trottoir, avec absence de balisage.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché J</td>
+        <td>Carrefour Albert Jaude</td>
+        <td>Dégradation de certaines tranchées.</td>
+        <td>—</td>
+      </tr>
+      <tr class="data-row">
+        <td>Marché J</td>
+        <td>Carrefour la Grand'Anse</td>
+        <td>Dégradation de certaines tranchées.</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions no-print">
+    <button type="button" data-add="tblConstatations">+ Ajouter une ligne</button>
+    <button type="button" data-del="tblConstatations">− Supprimer la dernière ligne</button>
+  </div>
+
+  <!-- ---------- 4. Recommandations ---------- -->
+  <h2>4. Recommandations</h2>
+  <p>Afin de corriger les irrégularités constatées, la CES recommande de :</p>
+
+  <ul id="recoList">
+    <li>Évacuer les déblais présents sur la chaussée et les trottoirs.</li>
+    <li>Finaliser le remblayage et la stabilisation des tranchées ouvertes.</li>
+    <li>Réparer les tranchées dégradées conformément aux prescriptions techniques.</li>
+    <li>Procéder à la réfection des chaussées et des trottoirs affectés par les travaux.</li>
+    <li>Renforcer la signalisation et les mesures de sécurité sur l'ensemble du chantier.</li>
+    <li>Assurer un nettoyage régulier des zones de travaux afin de limiter les risques pour les usagers.</li>
+  </ul>
+
+  <div class="row-actions no-print">
+    <button type="button" data-act="add-reco">+ Ajouter une recommandation</button>
+    <button type="button" data-act="del-reco">− Supprimer la dernière recommandation</button>
+  </div>
+
+  <!-- ---------- 5. Conclusion ---------- -->
+  <h2>5. Conclusion</h2>
+  <p>La visite a permis d'identifier plusieurs irrégularités nécessitant des interventions
+     correctives. Il est recommandé que l'entreprise, TEMPO CONSTRUCTION STP ACCUSTER prenne les
+     mesures nécessaires dans les meilleurs délais afin de garantir la sécurité des usagers et la
+     conformité des ouvrages aux exigences techniques.</p>
+
+  <!-- ---------- 6. Signature (simple) ---------- -->
+  <h2>6. Signature</h2>
+
+  <div class="sign-block" id="signBlock">
+
+    <p class="sign-label">Préparé par :</p>
+
+    <div class="sign-zone" contenteditable="false">
+      <canvas class="sign-canvas" width="420" height="110"></canvas>
+      <img class="sign-img" alt="Signature" hidden>
+    </div>
+
+    <div class="sign-actions no-print">
+      <label class="btn-file">Importer une image de signature
+        <input type="file" accept="image/*" data-sig-input>
+      </label>
+      <button type="button" data-act="sig-clear">Effacer la signature</button>
+    </div>
+
+    <p class="sign-name">Cellule Environnementale et Sociale (CES)</p>
+  </div>
+
+  <!-- ---------- 7. Annexe — Photos ---------- -->
+  <h2 class="annexe-title">7. Photos en annexe</h2>
+
+  <div class="photo-list" id="photoList">
+    <div class="photo-slot">
+      <div class="photo-box" contenteditable="false">
+        <label class="photo-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-photo-input>
+        </label>
+        <img alt="" hidden>
+      </div>
+      <p class="photo-caption">Légende de la photo</p>
+    </div>
+  </div>
+
+  <div class="row-actions no-print">
+    <button type="button" data-act="add-photo">+ Ajouter une photo</button>
+    <button type="button" data-act="del-photo">− Supprimer la dernière photo</button>
+  </div>
+
+  <!-- ---------- Pied de document ---------- -->
+  <p class="doc-footer">Cellule Environnementale &amp; Sociale Orepa-Ouest</p>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les boutons d'édition, d'import de photos et d'impression.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

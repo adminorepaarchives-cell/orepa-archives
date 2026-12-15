@@ -1,0 +1,577 @@
+<style>
+/* =========================================================
+   LETTRE BID — REQUÊTE 186 — TEMPO MARCHÉ J
+   ========================================================= */
+#model-holder-compta_lettre_bid_pmt_direct_requete {
+--body-bg:  #eef1f5;
+  --page-bg:  #ffffff;
+  --border:   #c9c9c9;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete * {
+box-sizing: border-box;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete, #model-holder-compta_lettre_bid_pmt_direct_requete {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  color: #111;
+}
+/* ============ BARRE D'OUTILS ============ */
+#model-holder-compta_lettre_bid_pmt_direct_requete .toolbar {
+position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .tb-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .tb-title {
+font-weight: 700; color: #1a3a6e; font-size: 14px;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .tb-sep {
+display: inline-block; width: 1px; height: 22px;
+  background: var(--border); margin: 0 6px;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .toolbar button {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .toolbar button:hover {
+background: #eaf1fb; border-color: #9bb4d6;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .toolbar .tb-print {
+background: #1a3a6e; color: #fff; border-color: #1a3a6e;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .toolbar .tb-print:hover {
+background: #102a52;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .toolbar .tb-danger {
+background: #fdecec; border-color: #e8b5b5; color: #a01c1c;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .toolbar .tb-danger:hover {
+background: #f9d9d9;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .tb-inline {
+display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .tb-inline select, #model-holder-compta_lettre_bid_pmt_direct_requete .tb-inline input[type="number"] {
+padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 4px; background: #fff;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .tb-inline input[type="number"] {
+width: 50px;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .tb-hint {
+margin-top: 8px; font-size: 12px; color: #666;
+}
+/* ============ DOCUMENT ============ */
+#model-holder-compta_lettre_bid_pmt_direct_requete #doc {
+background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 22mm 20mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  outline: none;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #111;
+}
+/* ---------- Blocs particuliers ---------- */
+#model-holder-compta_lettre_bid_pmt_direct_requete .ref-top {
+display: flex;
+  justify-content: space-between;
+  margin: 0 0 22px;
+  font-size: 10.5pt;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .dest {
+margin: 0 0 18px;
+  line-height: 1.45;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .via {
+margin: 0 0 18px;
+  line-height: 1.45;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .ref {
+margin: 0 0 20px;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  text-align: justify;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .objet {
+margin: 0 0 8px;
+  text-align: justify;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .op-info {
+margin: 0 0 18px;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+/* ---------- Paragraphes ---------- */
+#model-holder-compta_lettre_bid_pmt_direct_requete #doc p {
+margin: 0 0 12px;
+  text-align: justify;
+  hyphens: auto;
+}
+/* ---------- Listes ---------- */
+#model-holder-compta_lettre_bid_pmt_direct_requete #doc ol.liste, #model-holder-compta_lettre_bid_pmt_direct_requete #doc ul.liste {
+margin: 6px 0 14px 24px;
+  padding-left: 12px;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete #doc ol.liste li, #model-holder-compta_lettre_bid_pmt_direct_requete #doc ul.liste li {
+margin-bottom: 6px;
+  text-align: justify;
+}
+/* ---------- Signature ---------- */
+#model-holder-compta_lettre_bid_pmt_direct_requete .signature {
+margin-top: 40px;
+  text-align: right;
+  line-height: 1.5;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .footer {
+margin: 0 0 2px;
+  font-size: 10.5pt;
+}
+/* =========================================================
+   TEXTE JUSTIFIÉ
+   ========================================================= */
+#model-holder-compta_lettre_bid_pmt_direct_requete #doc [style*="text-align: justify"], #model-holder-compta_lettre_bid_pmt_direct_requete #doc p[align="justify"], #model-holder-compta_lettre_bid_pmt_direct_requete #doc div[align="justify"] {
+text-align: justify;
+  hyphens: auto;
+}
+/* ============ IMPRESSION ============ */
+@page {
+size: A4 portrait; margin: 18mm 16mm;
+}
+@media print {
+#model-holder-compta_lettre_bid_pmt_direct_requete {
+background: #fff;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete .no-print, #model-holder-compta_lettre_bid_pmt_direct_requete .toolbar {
+display: none !important;
+}
+#model-holder-compta_lettre_bid_pmt_direct_requete #doc {
+width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 11pt;
+}
+
+}
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+#model-holder-compta_lettre_bid_pmt_direct_requete #doc {
+width: 100%; padding: 15px; margin: 12px 0; font-size: 11pt;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-compta_lettre_bid_pmt_direct_requete">
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Lettre BID — Requête 186 — Tempo Marché J</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold"><b>B</b></button>
+    <button type="button" data-cmd="italic"><i>I</i></button>
+    <button type="button" data-cmd="underline"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft" title="Aligner à gauche">Gauche</button>
+    <button type="button" data-cmd="justifyCenter" title="Centrer">Centre</button>
+    <button type="button" data-cmd="justifyRight" title="Aligner à droite">Droite</button>
+    <button type="button" data-cmd="justifyFull" title="Justifier">Justifier</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Tout le document est modifiable. Sélectionnez du texte puis <b>B</b>/<b>I</b>/<b>U</b>,
+    changez la police ou la taille.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <p class="ref-top">No.orepa/dg/28-07-26/0259&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pétion Ville, le 28 juillet 2026</p>
+
+  <p class="dest">
+    <strong>Madame Corinne CATHALA</strong><br>
+    Représentante Résidente<br>
+    Banque Interaméricaine de Développement<br>
+    (BID) En ses bureaux
+  </p>
+
+  <p class="via">
+    <strong>Via</strong><br>
+    <strong>Mr Wisly PROSPERE</strong><br>
+    Spécialiste Senior en Eau Potable et<br>
+    Assainissement BID-Haïti
+  </p>
+
+  <p class="ref">
+    <em><strong>Réf Contrat T-AOI-No. 11-03-/20 :</strong> &lt;&lt; Marché J : Travaux de
+    Renforcement/Renouvellement complémentaire de la desserte en Eau Potable de la
+    Région Métropolitaine de Port-au-Prince : Vivy Mitchell-Dos Morne&gt;&gt;</em>
+  </p>
+
+  <p class="objet">
+    <strong>Objet :</strong> Demande de décaissement Requête <strong>No. 186</strong>- Paiement Direct au fournisseur
+  </p>
+
+  <p class="op-info">
+    Opération No.4353/GR-HA<br>
+    Processus ou référence équivalente : APPEL D'OFFRES PUBLIQUE INTERNATIONAL (AOI)
+  </p>
+
+  <p><strong>Madame la Représentante Résidente,</strong></p>
+
+  <p>
+    Par la présente, nous, la DIRECTION NATIONALE de l'EAU POTABLE ET DE
+    L'ASSAINISSEMENT (DINEPA), vous soumettons la demande de décaissement
+    No.186 dans le cadre de la modalité de paiement direct au fournisseur,
+    tel qu'énoncé dans le contrat de don/prêt de référence, pour le montant de
+    <strong>Deux Cent Soixante Dix Neuf Mille Quatre Cent Quatre Vingt Huit &amp; 89/100 Dollars Américains (USD 279,488.89)</strong>
+    correspondant au paiement de la facture no. 40 complément d'avance sur avenant 7 suivant contrat
+    <strong>T-AOI-No. 11-03-/20</strong>.
+  </p>
+
+  <p><em><strong>À cette fin, les éléments suivants sont joints :</strong></em></p>
+
+  <ol class="liste">
+    <li>Formulaire de l'entrepreneur/fournisseur de requête de décaissement, état d'exécution du projet et état des dépenses ou du paiement,</li>
+    <li>Formulaire d'instructions bancaires et déclaration de l'entrepreneur/fournisseur dûment souscrite,</li>
+    <li>Copie du contrat/avenant pour lequel le paiement est généré,</li>
+    <li>Copie de la facture ou de paiement de l'entrepreneur/fournisseur,</li>
+    <li>Copie de la garantie de remboursement anticipé ou garantie de bonne exécution du contrat
+        (si elle n'est pas requise, joindre la déclaration de l'unité d'exécution indiquant qu'elle assume
+        la responsabilité en cas de violation de l'entrepreneur/fournisseur).</li>
+  </ol>
+
+  <p>
+    Également, et en complément de ce qui est indiqué dans le formulaire de requête de décaissement,
+    en ce qui concerne la facture demandant le paiement direct, nous informons la Banque (BID) que :
+  </p>
+
+  <ol class="liste">
+    <li>Nous avons respecté (ou respecterons) les exigences et procédures fiscales qui nous correspondent
+        et qui sont dérivées de la facture susmentionnée).</li>
+    <li>Si des différences apparaissent entre le montant décaissé par la Banque (selon la requête de
+        décaissement et le montant reçu par le fournisseur/entrepreneur pour les fluctuations du taux
+        de change, nous en serons responsables.</li>
+    <li>Nous sommes en accord avec le paiement demandé, à la suite de la vérification de la conformité
+        avec le contrat conclu avec l'entrepreneur/fournisseur.</li>
+    <li>{Pour l'acquisition de marchandises, nous avons adopté les garanties et prévisions nécessaires
+        pour la protection et l'assurance des marchandises, avant, pendant et après la réception,
+        l'expédition, le transfert, l'installation et le bon fonctionnement de ces marchandises.}</li>
+  </ol>
+
+  <p>
+    A cette fin, nous confirmons que, sur la base de l'accord de don/prêt, la BANQUE agira à titre
+    d'agent payeur sur demande, et sur le compte et l'ordre de la
+    <strong>DIRECTION NATIONALE DE l'EAU POTABLE ET DE L'ASSAINISSEMENT (DINEPA)</strong>
+    en sa qualité d'acheteur et d'agence d'exécution des contrats de don/prêt en référence.
+  </p>
+
+  <p>
+    La DINEPA saisit l'occasion pour vous renouveler, <strong>Madame la Représentante Résidente</strong>,
+    l'expression de ses salutations distinguées.
+  </p>
+
+  <p class="signature">
+    <strong>Théophil OSTINVIL, Ing</strong><br>
+    Directeur Général DINEPA
+  </p>
+
+  <p class="footer">PA/dl</p>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-compta_lettre_bid_pmt_direct_requete');
+    if (!container) return;
+    
+    /* =========================================================
+   LETTRE BID — REQUÊTE 186 — TEMPO MARCHÉ J
+   Édition + alignement robuste (paragraphe/bloc)
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  /* ---------------------------------------------------------
+     Sauvegarde / restauration de la sélection
+     --------------------------------------------------------- */
+  let savedRange = null;
+
+  function saveSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (doc.contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  ['keyup', 'mouseup', 'input', 'focus'].forEach(evt => {
+    doc.addEventListener(evt, saveSelection);
+  });
+
+  function restoreSelection() {
+    if (!savedRange) return false;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    return true;
+  }
+
+  /* =========================================================
+     ALIGNEMENT ROBUSTE
+     Applique l'alignement à tous les blocs (paragraphe, cellule,
+     item de liste, titre...) touchés par la sélection.
+     ========================================================= */
+  const BLOCK_TAGS = ['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+                      'LI', 'BLOCKQUOTE', 'TD', 'TH'];
+
+  function getClosestBlock(node) {
+    while (node && node !== doc) {
+      if (BLOCK_TAGS.includes(node.tagName)) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function applyAlign(align) {
+    // 1) Restaure la sélection mémorisée
+    restoreSelection();
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+
+    const range = sel.getRangeAt(0);
+
+    // 2) Trouve le bloc de début et de fin
+    let startNode = range.startContainer;
+    let endNode   = range.endContainer;
+    if (startNode.nodeType === Node.TEXT_NODE) startNode = startNode.parentNode;
+    if (endNode.nodeType   === Node.TEXT_NODE) endNode   = endNode.parentNode;
+
+    const startBlock = getClosestBlock(startNode);
+    const endBlock   = getClosestBlock(endNode);
+
+    if (!startBlock) return;
+
+    // 3) Si curseur seul ou sélection dans un seul bloc → un seul bloc
+    if (!endBlock || startBlock === endBlock) {
+      startBlock.style.textAlign = align;
+    } else {
+      // 4) Sélection sur plusieurs blocs → appliquer à tous les blocs
+      //    qui intersectent la sélection
+      let common = range.commonAncestorContainer;
+      if (common.nodeType === Node.TEXT_NODE) common = common.parentNode;
+
+      // Cherche tous les blocs frères ou descendants touchés
+      const candidates = common.querySelectorAll
+        ? common.querySelectorAll(BLOCK_TAGS.join(','))
+        : [];
+
+      let appliedAny = false;
+      candidates.forEach(b => {
+        try {
+          if (range.intersectsNode(b)) {
+            b.style.textAlign = align;
+            appliedAny = true;
+          }
+        } catch (_) { /* ignore */ }
+      });
+
+      // Toujours couvrir le bloc de début et de fin
+      startBlock.style.textAlign = align;
+      endBlock.style.textAlign = align;
+    }
+
+    // 5) Replace la sélection sur la range d'origine
+    sel.removeAllRanges();
+    sel.addRange(range);
+    saveSelection();
+  }
+
+  /* ---------------------------------------------------------
+     Boutons d'alignement (data-cmd = justify*)
+     On les intercepte AVANT execCommand.
+     --------------------------------------------------------- */
+  const alignMap = {
+    justifyLeft:   'left',
+    justifyCenter: 'center',
+    justifyRight:  'right',
+    justifyFull:   'justify'
+  };
+
+  /* ---------------------------------------------------------
+     Boutons de mise en forme génériques
+     --------------------------------------------------------- */
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+
+    btn.addEventListener('click', () => {
+      const cmd = btn.dataset.cmd;
+
+      // Interception de l'alignement → fonction dédiée
+      if (alignMap[cmd]) {
+        applyAlign(alignMap[cmd]);
+        return;
+      }
+
+      // Autres commandes classiques (bold, italic, listes...)
+      restoreSelection();
+      document.execCommand(cmd, false, null);
+      saveSelection();
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Police
+     --------------------------------------------------------- */
+  const fontFamilySelect = container.querySelector('#fontFamily');
+  if (fontFamilySelect) {
+    fontFamilySelect.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      saveSelection();
+    });
+    fontFamilySelect.addEventListener('change', () => {
+      const family = fontFamilySelect.value;
+      if (!family) return;
+      restoreSelection();
+      document.execCommand('fontName', false, family);
+      saveSelection();
+      fontFamilySelect.value = '';
+      doc.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Taille
+     --------------------------------------------------------- */
+  const fontSizeInput = container.querySelector('#fontSize');
+  if (fontSizeInput) {
+    fontSizeInput.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      saveSelection();
+    });
+    fontSizeInput.addEventListener('change', () => {
+      const size = parseInt(fontSizeInput.value, 10);
+      if (!size) return;
+      restoreSelection();
+      document.execCommand('fontSize', false, '7');
+      doc.querySelectorAll('font[size="7"]').forEach(f => {
+        f.removeAttribute('size');
+        f.style.fontSize = size + 'pt';
+      });
+      saveSelection();
+      doc.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Impression / Réinitialisation
+     --------------------------------------------------------- */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser le document ? Les modifications seront perdues.')) return;
+        doc.innerHTML = initialState;
+        savedRange = null;
+      }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Raccourcis clavier
+     --------------------------------------------------------- */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 'j') { e.preventDefault(); applyAlign('justify'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  /* ---------------------------------------------------------
+     Collage en texte brut
+     --------------------------------------------------------- */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-compta_lettre_bid_pmt_direct_requete:', err);
+  }
+})();
+
+</script>

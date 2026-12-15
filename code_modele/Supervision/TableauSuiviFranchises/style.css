@@ -1,0 +1,336 @@
+/* =========================================================
+   TABLEAU DE SUIVI DES FRANCHISES — H2O-B (mode paysage)
+   ========================================================= */
+
+:root {
+  --title-color: #1a3a6e;
+  --accent:       #1a3a6e;
+  --muted:        #555;
+  --border:       #c9c9c9;
+  --page-bg:      #ffffff;
+  --body-bg:      #e9eef3;
+  --font-sans:    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-serif:   "Cambria", "Georgia", "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: var(--font-sans);
+  color: #111;
+}
+
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+  font-family: var(--font-sans);
+}
+
+.tb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.tb-row-2 { margin-top: 8px; }
+
+.tb-title {
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+.tb-label {
+  font-size: 12.5px;
+  color: #333;
+  font-weight: 600;
+}
+
+.tb-sep {
+  display: inline-block;
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin: 0 6px;
+}
+
+.toolbar button {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+  transition: background 0.15s, border-color 0.15s;
+}
+.toolbar button:hover {
+  background: #eaf1fb;
+  border-color: #9bb4d6;
+}
+
+.toolbar .tb-print {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.toolbar .tb-print:hover { background: #102a52; }
+
+.toolbar .tb-primary {
+  background: #1a3a6e;
+  color: #fff;
+  border-color: #1a3a6e;
+}
+.toolbar .tb-primary:hover { background: #102a52; }
+
+.toolbar .tb-secondary {
+  background: #eef3fa;
+  border-color: #9bb4d6;
+  color: #1a3a6e;
+}
+
+.toolbar .tb-merge {
+  background: #e9f5ec;
+  border-color: #7fb98a;
+  color: #1f5c2c;
+}
+.toolbar .tb-merge:hover { background: #d8ecdd; }
+
+.toolbar .tb-danger {
+  background: #fdecec;
+  border-color: #e8b5b5;
+  color: #a01c1c;
+}
+.toolbar .tb-danger:hover { background: #f9d9d9; }
+
+.tb-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #333;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.tb-color input[type="color"] {
+  width: 26px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.tb-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: #333;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.tb-inline select,
+.tb-inline input[type="number"] {
+  padding: 3px 5px;
+  font-size: 12.5px;
+  font-family: inherit;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+}
+.tb-inline input[type="number"] { width: 50px; }
+
+.tb-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.tb-hint-inline {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* =========================================================
+   DOCUMENT EN MODE PAYSAGE (A4 landscape)
+   ========================================================= */
+#doc {
+  --title-color: #1a3a6e;
+  background: var(--page-bg);
+  width: 297mm;                 /* largeur paysage */
+  min-height: 210mm;            /* hauteur paysage */
+  margin: 24px auto 60px;
+  padding: 12mm 12mm 12mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  font-size: 9pt;
+  line-height: 1.35;
+  outline: none;
+  color: #111;
+}
+
+#doc h1,
+#doc h2,
+#doc h3 { color: var(--title-color); }
+
+.doc-title {
+  font-size: 12pt;
+  text-align: center;
+  margin: 0 0 12px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.doc-line {
+  margin: 2px 0;
+  font-size: 10pt;
+}
+.meta-label { font-weight: 700; color: #111; }
+
+/* =========================================================
+   TABLEAU SUIVI
+   ========================================================= */
+#doc table.suivi {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 8pt;
+  font-family: var(--font-sans);
+}
+
+#doc table.suivi th,
+#doc table.suivi td {
+  border: 1px solid #333;
+  padding: 3px 5px;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+
+#doc table.suivi thead th {
+  background: #1a3a6e;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  font-size: 8pt;
+}
+
+#doc table.suivi tbody td {
+  text-align: left;
+}
+#doc table.suivi tbody td:nth-child(2),
+#doc table.suivi tbody td:nth-child(3) {
+  text-align: center;
+}
+#doc table.suivi tbody td:nth-child(4),
+#doc table.suivi tbody td:nth-child(5),
+#doc table.suivi tbody td:nth-child(6),
+#doc table.suivi tbody td:nth-child(7) {
+  text-align: right;
+}
+
+/* Ligne de section (Conduites PEHD, etc.) */
+#doc table.suivi tbody tr.section td {
+  background: #d9e1f2;
+  color: #1a3a6e;
+  font-weight: 700;
+  text-align: left;
+  font-size: 8.5pt;
+  padding: 4px 6px;
+}
+
+/* Petites cellules vides */
+#doc table.suivi tbody td:empty::after {
+  content: "—";
+  color: #bbb;
+}
+
+/* =========================================================
+   SÉLECTION & CURSEUR
+   ========================================================= */
+#doc table.suivi td.cell-selected,
+#doc table.suivi th.cell-selected {
+  outline: 2px solid #1a7ee0;
+  outline-offset: -2px;
+  background-image:
+    linear-gradient(rgba(26,126,224,0.12), rgba(26,126,224,0.12));
+}
+
+/* =========================================================
+   IMPRESSION — PAYSAGE
+   ========================================================= */
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+@media print {
+  body { background: #fff; }
+  .no-print,
+  .toolbar { display: none !important; }
+
+  #doc {
+    width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 7.5pt;
+  }
+
+  #doc table.suivi {
+    font-size: 7.5pt;
+    page-break-inside: auto;
+  }
+  #doc table.suivi tr {
+    page-break-inside: avoid;
+  }
+  #doc table.suivi thead {
+    display: table-header-group;
+  }
+
+  /* Forcer l'impression des couleurs de fond */
+  #doc table.suivi,
+  #doc table.suivi th,
+  #doc table.suivi td,
+  #doc table.suivi tr.section td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #doc table.suivi td.cell-selected,
+  #doc table.suivi th.cell-selected {
+    outline: none;
+    background-image: none;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1100px) {
+  #doc {
+    width: 100%;
+    padding: 10px;
+    margin: 12px 0 40px;
+  }
+}

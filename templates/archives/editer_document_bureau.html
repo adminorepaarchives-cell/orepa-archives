@@ -1,0 +1,577 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} - OREPA-Archives{% endblock %}
+{% block breadcrumb %}Mon bureau / Édition de document en ligne{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-5xl mx-auto">
+
+    <!-- Header Section -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h2 class="text-2xl font-serif-title font-bold text-slate-900 dark:text-white">
+                {% if doc %}Édition du document : {{ doc.titre }}{% else %}Nouveau Document de Travail{% endif %}
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Rédigez, modifiez ou retranscrivez le contenu textuel de votre document directement sur le système web.
+            </p>
+        </div>
+        <div>
+            <a href="{% url 'mon_bureau' %}" class="bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-semibold text-xs px-4 py-2.5 rounded-xl transition-all">
+                ← Retour au bureau
+            </a>
+        </div>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% if messages %}
+    <div class="space-y-2">
+        {% for message in messages %}
+        <div class="p-4 rounded-xl text-xs font-semibold shadow-sm {% if message.tags == 'success' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- FORMULAIRE D'ÉDITION DIRECTE EN LIGNE SUR LE SYSTÈME -->
+    <div class="bg-white dark:bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+        
+        <form method="POST" enctype="multipart/form-data" class="space-y-6" id="bureauDocForm">
+            {% csrf_token %}
+            <input type="hidden" name="action_type" id="formActionType" value="BROUILLON">
+            <input type="hidden" name="modele_slug" id="editorModeleSlug">
+            <input type="hidden" name="model_image_b64" id="editorModelImageB64">
+            <input type="hidden" name="model_pages_b64_json" id="editorModelPagesB64Json">
+            <input type="hidden" name="model_snapshot_html" id="editorModelSnapshotHtml">
+
+            <!-- SÉLECTEUR DE MODE D'ÉDITION ET CHOIX DE MODÈLE OFFICIEL -->
+            <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <label class="block text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <svg class="w-4 h-4 text-blue-900 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                        <span>Format / Modèle de document utilisé :</span>
+                    </label>
+                    <span id="activeModeBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-300">
+                        Document texte libre
+                    </span>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Choisir un modèle officiel sur la page :</label>
+                        <button type="button" onclick="onEditorModelChange('PLAIN')" class="text-[11px] font-bold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
+                            Retour au texte libre
+                        </button>
+                    </div>
+                    <div id="modelCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+                    <select id="selectModeleEditor" onchange="onEditorModelChange(this.value)" class="hidden w-full px-3.5 py-2.5 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 text-slate-900 dark:text-white font-semibold">
+                        <option value="PLAIN">-- Document Texte Libre / Retranscription --</option>
+                        <!-- Dynamiquement rempli via JS -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Titre du document <span class="text-red-500">*</span></label>
+                <input type="text" name="titre" id="docTitreInput" value="{% if doc %}{{ doc.titre }}{% else %}{{ initial_titre }}{% endif %}" required placeholder="ex. Rapport d'Inspection Technique..." class="w-full px-4 py-3 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all font-bold text-slate-900 dark:text-white">
+            </div>
+
+            <!-- CONTENEUR DU MODÈLE INTERACTIF SÉLECTIONNÉ (AJUSTÉ RESPONSIVE A4) -->
+            <div id="modele-editor-wrapper" class="hidden space-y-2">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                    <span>Canevas interactif du modèle officiel (Ajusté A4) :</span>
+                    <span class="text-[11px] text-blue-900 dark:text-blue-400 font-normal">Modifiez les champs et saisissez les valeurs directement sur la feuille</span>
+                </label>
+                <div class="min-h-[400px] max-w-[297mm] w-full mx-auto border border-slate-200 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-950 p-2 sm:p-6 overflow-x-auto shadow-xl">
+                    {% include "modeles/all_modeles.html" %}
+                </div>
+            </div>
+
+            <!-- CONTENEUR DE L'ÉDITEUR TEXTE SIMPLE / RETRANSCRIPTION -->
+            <div id="plain-editor-container" class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Contenu textuel / Retranscription du document (Modifiable directement en ligne)</label>
+                <textarea name="contenu_texte" id="contenuTexteArea" rows="18" placeholder="Saisissez ou modifiez le contenu du document directement ici..." class="w-full p-5 text-xs font-mono bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all leading-relaxed font-medium">{% if doc %}{{ doc.contenu_texte }}{% else %}{{ initial_contenu }}{% endif %}</textarea>
+            </div>
+
+            <div class="space-y-4 pt-2 border-t border-slate-100 dark:border-slate-700">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Délai de visibilité <span class="text-red-500">*</span></label>
+                        <select name="delai_visibilite" id="delaiVisibilite" class="w-full px-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all font-semibold">
+                            <option value="IMMEDIAT" {% if doc and doc.delai_visibilite == 'IMMEDIAT' or not doc %}selected{% endif %}>Immédiat</option>
+                            <option value="24H" {% if doc and doc.delai_visibilite == '24H' %}selected{% endif %}>24 Heures</option>
+                            <option value="7JOURS" {% if doc and doc.delai_visibilite == '7JOURS' %}selected{% endif %}>7 Jours</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-3 p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-slate-800 dark:text-slate-200">Bureaux autorisés à voir ce document :</label>
+                        <button type="button" onclick="toggleAllBureaux('documentBureauxGrid')" class="text-xs text-blue-900 font-bold hover:underline">
+                            Tout cocher / Tout décocher
+                        </button>
+                    </div>
+                    <div id="documentBureauxGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2">
+                        {% for b in bureaux %}
+                        <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                            <input type="checkbox" name="bureaux_autorises" value="{{ b.id }}" {% if not doc or b.id in selected_bureau_ids %}checked{% endif %} class="bureau-chk rounded border-slate-300">
+                            <span>{{ b.code }} - {{ b.nom }}</span>
+                        </label>
+                        {% empty %}
+                        <p class="text-xs text-slate-400">Aucun autre bureau n'est disponible pour cette diffusion.</p>
+                        {% endfor %}
+                    </div>
+                    {% if is_ccs_coordinator %}
+                    <fieldset class="rounded-xl border border-cyan-200 bg-cyan-50/70 p-4 dark:border-cyan-900 dark:bg-cyan-950/30">
+                        <legend class="px-1 text-xs font-bold text-cyan-950 dark:text-cyan-100">Visibilité dans la Cellule de Supervision (CCS)</legend>
+                        <p class="mb-3 text-xs text-slate-700 dark:text-slate-300">Le réglage est propre à ce document. Par défaut, il reste visible par la CCS. Les bureaux externes autorisés gardent leur accès, quel que soit votre choix pour les collègues de la cellule.</p>
+                        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <label class="flex cursor-pointer items-start gap-2 rounded-lg border border-cyan-200 bg-white p-3 text-xs dark:border-cyan-900 dark:bg-slate-800"><input type="radio" name="visibilite_meme_bureau" value="OUI" {% if not doc or not doc.masquer_pour_meme_bureau %}checked{% endif %} class="mt-0.5 text-cyan-700 focus:ring-cyan-600"><span><strong class="block">Visible par la CCS</strong><span class="text-slate-600 dark:text-slate-300">Les membres de la cellule peuvent consulter le document.</span></span></label>
+                            <label class="flex cursor-pointer items-start gap-2 rounded-lg border border-cyan-200 bg-white p-3 text-xs dark:border-cyan-900 dark:bg-slate-800"><input type="radio" name="visibilite_meme_bureau" value="NON" {% if doc and doc.masquer_pour_meme_bureau %}checked{% endif %} class="mt-0.5 text-cyan-700 focus:ring-cyan-600"><span><strong class="block">Confidentiel dans la CCS</strong><span class="text-slate-600 dark:text-slate-300">Seul le coordonnateur le voit dans la CCS; les bureaux externes autorisés y ont toujours accès.</span></span></label>
+                        </div>
+                    </fieldset>
+                    {% endif %}
+                </div>
+
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Fichier joint optionnel (PDF / Image / Fichier source)</label>
+                {% if doc and doc.fichier %}
+                <div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                    <span class="font-semibold text-slate-700 dark:text-slate-300">Fichier actuel : {{ doc.fichier.name }}</span>
+                    <a href="{{ doc.fichier.url }}" target="_blank" class="text-blue-900 dark:text-blue-400 font-bold hover:underline">Voir / Télécharger</a>
+                </div>
+                {% endif %}
+                <input type="file" name="fichier" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-900 hover:file:bg-blue-100 cursor-pointer border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-900">
+            </div>
+
+            <!-- DEUX BOUTONS D'ACTION : BROUILLON VS PUBLIER -->
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <a href="{% url 'mon_bureau' %}" class="text-xs font-semibold text-slate-500 hover:underline">Annuler</a>
+
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button type="button" data-submit-action="BROUILLON" class="flex-1 sm:flex-none bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-5 py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+                        <span>Enregistrer comme brouillon</span>
+                    </button>
+
+                    <button type="button" data-submit-action="PUBLIER" style="background-color: #38bdf8;" class="flex-1 sm:flex-none text-white font-bold text-xs px-5 py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 hover:opacity-90 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                        <span>Publier vers l'archivage avec PDF</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/model-editor-bridge.js' %}?v=1"></script>
+<script>
+    let editorManifest = [];
+    let currentSlug = "{% if doc and doc.modele_slug %}{{ doc.modele_slug }}{% else %}PLAIN{% endif %}";
+    let savedContenuHtml = `{% if doc and doc.contenu_texte %}{{ doc.contenu_texte|escapejs }}{% endif %}`;
+    let userBureauCode = "{% if user_bureau %}{{ user_bureau.code }}{% else %}ASSIST_ADM{% endif %}";
+    let isSuperUser = {% if user.is_superuser or user.is_admin_archives %}true{% else %}false{% endif %};
+
+    function setActionType(val) {
+        const input = document.getElementById('formActionType');
+        if (input) input.value = val;
+    }
+
+    function toggleAllBureaux(containerId) {
+        const grid = document.getElementById(containerId);
+        if (!grid) return;
+        const boxes = [...grid.querySelectorAll('input[type="checkbox"][name="bureaux_autorises"]')];
+        if (!boxes.length) return;
+        const shouldCheck = !boxes.every(box => box.checked);
+        boxes.forEach(box => box.checked = shouldCheck);
+    }
+
+    async function loadEditorManifest() {
+        const manifestElement = document.getElementById('orepa-model-manifest');
+        if (!manifestElement) {
+            throw new Error('Le catalogue des modèles est absent de la page.');
+        }
+        editorManifest = JSON.parse(manifestElement.textContent);
+        if (!Array.isArray(editorManifest)) {
+            throw new Error('Le catalogue des modèles doit être une liste.');
+        }
+        populateModelSelectOptions();
+
+        const params = new URLSearchParams(window.location.search);
+        const urlSlug = params.get('modele_slug');
+        if (urlSlug) {
+            currentSlug = urlSlug;
+        }
+
+        if (currentSlug && currentSlug !== 'PLAIN') {
+            onEditorModelChange(currentSlug);
+            await restoreSavedModelContent(currentSlug);
+        }
+    }
+
+    async function restoreSavedModelContent(slug) {
+        if (!savedContenuHtml || savedContenuHtml.trim() === '') return;
+        const targetHolder = document.getElementById('model-holder-' + slug);
+        if (!targetHolder) return;
+
+        const sheet = targetHolder.querySelector('#doc') ||
+                  targetHolder.querySelector('.document') ||
+                      targetHolder.querySelector('.a4-sheet') || 
+                      targetHolder.querySelector('#printableArea') || 
+                      targetHolder;
+        if (sheet) {
+            const savedModel = document.createElement('template');
+            savedModel.innerHTML = savedContenuHtml;
+            const savedSignZones = Array.from(savedModel.content.querySelectorAll('.sign-zone'));
+            const currentSignZones = Array.from(sheet.querySelectorAll('.sign-zone'));
+            const pendingSignatureImages = [];
+
+            savedSignZones.forEach((savedZone, index) => {
+                const currentZone = currentSignZones[index];
+                if (!currentZone) return;
+
+                const savedCanvas = savedZone.querySelector('.sign-canvas');
+                const currentCanvas = currentZone.querySelector('.sign-canvas');
+                const signatureData = savedCanvas?.getAttribute('data-draft-canvas');
+                if (savedCanvas && currentCanvas) {
+                    currentCanvas.width = savedCanvas.width;
+                    currentCanvas.height = savedCanvas.height;
+                    currentCanvas.hidden = savedCanvas.hidden;
+                    if (signatureData) {
+                        pendingSignatureImages.push(new Promise(resolve => {
+                            const signatureImage = new Image();
+                            signatureImage.onload = () => {
+                                const context = currentCanvas.getContext('2d');
+                                context.clearRect(0, 0, currentCanvas.width, currentCanvas.height);
+                                context.drawImage(signatureImage, 0, 0, currentCanvas.width, currentCanvas.height);
+                                resolve();
+                            };
+                            signatureImage.onerror = resolve;
+                            signatureImage.src = signatureData;
+                        }));
+                    }
+                }
+
+                const savedImage = savedZone.querySelector('.sign-img');
+                const currentImage = currentZone.querySelector('.sign-img');
+                if (savedImage && currentImage) {
+                    const imageSource = savedImage.getAttribute('src');
+                    if (imageSource) currentImage.setAttribute('src', imageSource);
+                    else currentImage.removeAttribute('src');
+                    currentImage.hidden = savedImage.hidden;
+                }
+
+                const savedClass = savedZone.getAttribute('class');
+                if (savedClass) currentZone.setAttribute('class', savedClass);
+                savedZone.replaceWith(currentZone);
+            });
+
+            await Promise.all(pendingSignatureImages);
+            sheet.replaceChildren(...Array.from(savedModel.content.childNodes));
+            
+            // Re-synchroniser les propriétés JS directes des champs à partir des attributs HTML restaurés
+            sheet.querySelectorAll('input, select, textarea').forEach(el => {
+                if (el.tagName === 'INPUT') {
+                    if (el.type === 'checkbox' || el.type === 'radio') {
+                        el.checked = el.hasAttribute('checked');
+                    } else if (el.hasAttribute('value')) {
+                        el.value = el.getAttribute('value');
+                    }
+                } else if (el.tagName === 'TEXTAREA') {
+                    el.value = el.textContent;
+                } else if (el.tagName === 'SELECT') {
+                    const opt = el.querySelector('option[selected]');
+                    if (opt) el.value = opt.value;
+                }
+            });
+        }
+    }
+
+    function populateModelSelectOptions() {
+        const select = document.getElementById('selectModeleEditor');
+        const cards = document.getElementById('modelCardsGrid');
+        if (!select || !cards || editorManifest.length === 0) return;
+
+        const groups = {};
+        editorManifest.forEach(m => {
+            if (isSuperUser || m.bureau_db_code === userBureauCode) {
+                const bName = m.bureau_name || 'Général';
+                if (!groups[bName]) groups[bName] = [];
+                groups[bName].push(m);
+            }
+        });
+
+        const allModels = Object.entries(groups).flatMap(([bName, items]) => items);
+        allModels.forEach(m => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-900 hover:bg-blue-50 dark:hover:bg-slate-700 transition-all shadow-sm';
+            card.dataset.slug = m.slug;
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wide text-blue-900 dark:text-blue-300">${m.bureau_name || 'Modèle'}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">${m.slug}</span>
+                </div>
+                <div class="text-[11px] font-bold text-slate-900 dark:text-white leading-snug">${m.title}</div>
+            `;
+            card.onclick = () => onEditorModelChange(m.slug);
+            cards.appendChild(card);
+
+            const opt = document.createElement('option');
+            opt.value = m.slug;
+            opt.textContent = m.title;
+            select.appendChild(opt);
+        });
+
+        if (currentSlug && currentSlug !== 'PLAIN') {
+            select.value = currentSlug;
+        }
+    }
+
+    const activeModelOriginalStyles = new WeakMap();
+
+    function fitActiveModelToFrame() {
+        const holders = document.querySelectorAll('#orepa-all-models-container .model-holder-item:not(.hidden)');
+        holders.forEach(holder => {
+            const target = holder.querySelector('#doc, .document, .a4-sheet, .sheet, .page, #printableArea, .printable-area') || holder.firstElementChild;
+            if (!target) return;
+
+            if (!activeModelOriginalStyles.has(target)) {
+                activeModelOriginalStyles.set(target, {
+                    width: target.style.width,
+                    maxWidth: target.style.maxWidth,
+                    height: target.style.height,
+                    minHeight: target.style.minHeight,
+                    transform: target.style.transform,
+                    transformOrigin: target.style.transformOrigin,
+                    marginLeft: target.style.marginLeft,
+                    marginRight: target.style.marginRight,
+                });
+            }
+            const original = activeModelOriginalStyles.get(target);
+            target.style.width = original.width;
+            target.style.maxWidth = original.maxWidth;
+            target.style.height = original.height;
+            target.style.minHeight = original.minHeight;
+            target.style.transform = original.transform;
+            target.style.transformOrigin = original.transformOrigin;
+            target.style.marginLeft = original.marginLeft;
+            target.style.marginRight = original.marginRight;
+
+            if (window.matchMedia('(max-width: 900px)').matches) {
+                holder.style.minHeight = '';
+                return;
+            }
+
+            const frameWidth = Math.max(holder.clientWidth || 0, 1);
+            const naturalWidth = Math.max(target.scrollWidth || target.getBoundingClientRect().width || 0, 1);
+            const naturalHeight = Math.max(target.scrollHeight || target.getBoundingClientRect().height || 0, 1);
+            const scale = naturalWidth > frameWidth ? Math.min(1, frameWidth / naturalWidth) : 1;
+
+            target.style.transform = `scale(${scale})`;
+            target.style.transformOrigin = 'top center';
+            target.style.width = `${naturalWidth}px`;
+            target.style.maxWidth = 'none';
+            target.style.height = `${naturalHeight * scale}px`;
+            target.style.minHeight = `${naturalHeight * scale}px`;
+            target.style.marginLeft = `${Math.max(0, (frameWidth - naturalWidth * scale) / 2)}px`;
+            target.style.marginRight = '0';
+            holder.style.minHeight = `${naturalHeight * scale + 24}px`;
+        });
+    }
+
+    function onEditorModelChange(slug) {
+        currentSlug = slug || 'PLAIN';
+        const select = document.getElementById('selectModeleEditor');
+        if (select) select.value = currentSlug;
+
+        const slugInput = document.getElementById('editorModeleSlug');
+        if (slugInput) slugInput.value = currentSlug;
+
+        const wrapper = document.getElementById('modele-editor-wrapper');
+        const plainContainer = document.getElementById('plain-editor-container');
+        const badge = document.getElementById('activeModeBadge');
+        const titreInput = document.getElementById('docTitreInput');
+
+        if (!currentSlug || currentSlug === 'PLAIN') {
+            wrapper.classList.add('hidden');
+            plainContainer.classList.remove('hidden');
+            badge.textContent = "Document texte libre";
+            badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-300";
+        } else {
+            wrapper.classList.remove('hidden');
+            plainContainer.classList.add('hidden');
+            badge.textContent = "Modèle officiel interactif actif";
+            badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300";
+
+            document.querySelectorAll('#orepa-all-models-container .model-holder-item').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            const targetHolder = document.getElementById('model-holder-' + currentSlug);
+            if (targetHolder) {
+                targetHolder.classList.remove('hidden');
+                requestAnimationFrame(fitActiveModelToFrame);
+                
+                const mTitle = targetHolder.getAttribute('data-title');
+                if (mTitle && (!titreInput.value || titreInput.value.trim() === '' || titreInput.value.startsWith('Brouillon'))) {
+                    titreInput.value = mTitle;
+                }
+            }
+        }
+    }
+
+    let isCapturingEditorCanvas = false;
+
+    async function prepareBureauDocSubmissionAndSubmit(e) {
+        if (isCapturingEditorCanvas) return false;
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        isCapturingEditorCanvas = true;
+
+        try {
+            const slugInput = document.getElementById('editorModeleSlug');
+            if (slugInput) slugInput.value = currentSlug;
+
+            if (currentSlug && currentSlug !== 'PLAIN') {
+                const targetHolder = document.getElementById('model-holder-' + currentSlug);
+                if (targetHolder) {
+                    targetHolder.querySelectorAll('input, select, textarea').forEach(el => {
+                        if (el.tagName === 'INPUT') {
+                            if (el.type === 'checkbox' || el.type === 'radio') {
+                                if (el.checked) el.setAttribute('checked', 'checked');
+                                else el.removeAttribute('checked');
+                            } else {
+                                el.setAttribute('value', el.value);
+                            }
+                        } else if (el.tagName === 'TEXTAREA') {
+                            el.textContent = el.value;
+                        } else if (el.tagName === 'SELECT') {
+                            Array.from(el.options).forEach(opt => {
+                                if (opt.selected) opt.setAttribute('selected', 'selected');
+                                else opt.removeAttribute('selected');
+                            });
+                        }
+                    });
+
+                    const sheet = targetHolder.querySelector('#doc') ||
+                                  targetHolder.querySelector('.document') ||
+                                  targetHolder.querySelector('.a4-sheet') || 
+                                  targetHolder.querySelector('#printableArea') || 
+                                  targetHolder;
+
+                    const savedSheet = sheet ? sheet.cloneNode(true) : targetHolder.cloneNode(true);
+                    const sourceCanvases = sheet ? sheet.querySelectorAll('.sign-canvas') : [];
+                    if (savedSheet && savedSheet.querySelectorAll) {
+                        savedSheet.querySelectorAll('.sign-canvas').forEach((canvas, index) => {
+                            const sourceCanvas = sourceCanvases[index];
+                            if (!sourceCanvas || sourceCanvas.hidden) return;
+                            try {
+                                canvas.setAttribute('data-draft-canvas', sourceCanvas.toDataURL('image/png'));
+                            } catch (error) {
+                                console.warn('Signature canvas could not be saved:', error);
+                            }
+                        });
+                        if (window.orepaCleanSignatureSnapshot) {
+                            window.orepaCleanSignatureSnapshot(savedSheet);
+                        }
+                    }
+                    const area = document.getElementById('contenuTexteArea');
+                    const snapshot = savedSheet ? savedSheet.innerHTML : targetHolder.innerHTML;
+                    if (area) {
+                        area.value = snapshot;
+                    }
+                    const snapshotInput = document.getElementById('editorModelSnapshotHtml');
+                    if (snapshotInput) {
+                        snapshotInput.value = snapshot;
+                    }
+
+                    const pageSelectors = ['.sheet', '.print-sheet', '.a4-sheet', '.page'];
+                    let captureTargets = [];
+                    for (const selector of pageSelectors) {
+                        captureTargets = Array.from(targetHolder.querySelectorAll(selector));
+                        if (captureTargets.length) break;
+                    }
+                    if (!captureTargets.length) captureTargets = [sheet || targetHolder];
+
+                    const capturedPages = [];
+                    if (typeof html2canvas !== 'undefined' && captureTargets.length) {
+                        await document.fonts.ready;
+                        for (const page of captureTargets) {
+                            const restoreSignatureOutput = window.orepaPrepareSignatureOutput
+                                ? window.orepaPrepareSignatureOutput(page)
+                                : function () {};
+                            try {
+                                const canvas = await html2canvas(page, {
+                                    scale: 2,
+                                    useCORS: true,
+                                    logging: false,
+                                    backgroundColor: '#ffffff'
+                                });
+                                capturedPages.push(canvas.toDataURL('image/png'));
+                            } finally {
+                                restoreSignatureOutput();
+                            }
+                        }
+                    }
+
+                    if (!capturedPages.length || capturedPages.length !== captureTargets.length) {
+                        alert("Le modèle n'a pas pu être capturé correctement. Vérifiez-le puis réessayez.");
+                        console.warn('Brouillon sans capture image; le snapshot HTML sera conservé.');
+                    }
+
+                    const pagesInput = document.getElementById('editorModelPagesB64Json');
+                    if (pagesInput) pagesInput.value = JSON.stringify(capturedPages);
+                    const imageInput = document.getElementById('editorModelImageB64');
+                    if (imageInput) imageInput.value = capturedPages.length === 1 ? capturedPages[0] : '';
+                }
+            }
+
+            const form = document.getElementById('bureauDocForm');
+            if (!form) throw new Error('Formulaire de document introuvable.');
+            // Soumission native après la capture : aucun second handler ne doit
+            // relancer la capture ou interrompre l'envoi du brouillon.
+            HTMLFormElement.prototype.submit.call(form);
+            return false;
+        } catch (error) {
+            console.error('Erreur lors de la préparation du document :', error);
+            alert('Le document n’a pas pu être enregistré. Vérifiez le modèle puis réessayez.');
+            return false;
+        } finally {
+            isCapturingEditorCanvas = false;
+        }
+    }
+
+    window.addEventListener('resize', fitActiveModelToFrame);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('[data-submit-action]').forEach(button => {
+            button.addEventListener('click', async (event) => {
+                if (event && typeof event.preventDefault === 'function') event.preventDefault();
+                const action = button.dataset.submitAction;
+                setActionType(action);
+                const form = document.getElementById('bureauDocForm');
+                if (!form) return;
+                await prepareBureauDocSubmissionAndSubmit(event);
+            });
+        });
+
+        loadEditorManifest().then(() => {
+            if (new URLSearchParams(window.location.search).get('publier') !== '1') return;
+            if (currentSlug !== 'PLAIN' && !document.getElementById('model-holder-' + currentSlug)) {
+                alert("Le modèle associé à ce brouillon est introuvable. Il ne peut pas être publié fidèlement.");
+                return;
+            }
+            setActionType('PUBLIER');
+            const submitBtn = document.querySelector('[data-submit-action="PUBLIER"]');
+            if (submitBtn) submitBtn.click();
+        });
+    });
+</script>
+{% endblock %}

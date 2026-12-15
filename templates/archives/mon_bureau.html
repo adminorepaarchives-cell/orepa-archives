@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+
+{% block title %}Mon Bureau - OREPA-Archives{% endblock %}
+{% block breadcrumb %}Mon bureau{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- Header Section -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Mon Bureau - Espace de Travail Personnel</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Espace confidentiel et propre à chaque agent. Créez des brouillons, utilisez des modèles officiels et éditez directement sur le système.
+            </p>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="{% url 'creer_document_bureau' %}" style="background-color: #38bdf8;" class="inline-flex items-center gap-2 text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Nouveau Document de Travail</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% if messages %}
+    <div class="space-y-2">
+        {% for message in messages %}
+        <div class="p-4 rounded-xl text-xs font-semibold shadow-sm {% if message.tags == 'success' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- 1. SÉLECTION ET INTÉGRATION DES MODÈLES OFFICIELS STRUCTURÉS PAR BUREAU -->
+    <section class="signature-pending-card rounded-2xl border border-sky-300 bg-sky-50 p-5 shadow-sm text-slate-900 dark:border-sky-800 dark:bg-sky-100">
+        <h3 class="text-base font-bold text-slate-900">Documents en attente de votre signature ({{ signature_tasks.count }})</h3>
+        <div class="mt-3 space-y-2">
+            {% for task in signature_tasks %}
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-200 bg-white p-3">
+                <div><strong class="text-sm text-slate-900">{{ task.document.titre }}</strong><p class="text-xs text-slate-600">Envoyé par {{ task.assigne_par.get_full_name|default:task.assigne_par.username }}</p></div>
+                <a href="{% url 'signer_document' task.id %}" class="rounded-lg bg-sky-200 px-4 py-2 text-sm font-bold text-slate-900">Ouvrir et signer</a>
+            </div>
+            {% empty %}<p class="mt-2 text-sm text-slate-900">Aucune demande en attente.</p>{% endfor %}
+        </div>
+    </section>
+
+    <div class="space-y-4 bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-900 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 01-2-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Modèles Officiels de Documents de votre bureau :</span>
+            </h3>
+            <span class="text-xs font-semibold text-slate-500">Bureau connecté : {{ user_bureau.nom|default:"Administration" }}</span>
+        </div>
+
+        <!-- ONGLETS PAR BUREAU (FILTRAGE STRICT PAR BUREAU) -->
+        <div class="flex flex-wrap gap-2 text-xs">
+            {% if user.is_superuser or user.is_admin_archives %}
+                <button type="button" onclick="switchBureauModels('ASSIST_ADM')" id="btnBureau_ASSIST_ADM" class="bureau-tab-btn px-4 py-2 rounded-xl font-bold transition-all border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                    Assistante Administrative (12)
+                </button>
+                <button type="button" onclick="switchBureauModels('CELL_ENV_SOC')" id="btnBureau_CELL_ENV_SOC" class="bureau-tab-btn px-4 py-2 rounded-xl font-bold transition-all border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                    Cellule Environnementale & Sociale - CES (5)
+                </button>
+                <button type="button" onclick="switchBureauModels('SVC_COMPTA')" id="btnBureau_SVC_COMPTA" class="bureau-tab-btn px-4 py-2 rounded-xl font-bold transition-all border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                    Service de Comptabilité (9)
+                </button>
+                <button type="button" onclick="switchBureauModels('CELL_SUPERV')" id="btnBureau_CELL_SUPERV" class="bureau-tab-btn px-4 py-2 rounded-xl font-bold transition-all border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                    Cellule de Supervision (6)
+                </button>
+            {% else %}
+                <button type="button" id="btnBureau_{{ user_bureau.code|default:'ASSIST_ADM' }}" style="background-color: #38bdf8;" class="bureau-tab-btn px-4 py-2 rounded-xl font-bold text-white shadow-md cursor-default">
+                    {{ user_bureau.nom|default:"Bureau Affecté" }} (Modèles Autorisés)
+                </button>
+            {% endif %}
+        </div>
+
+        <!-- GRILLE DE CARTE DES MODÈLES DYNAMIQUES -->
+        <div id="monBureauModelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pt-2">
+            <!-- Rempli dynamiquement par JS -->
+        </div>
+    </div>
+
+    <!-- 2. TABLEAU DES DOCUMENTS PERSONNELS -->
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden space-y-4">
+        
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V8zm10 0V4a2 2 0 00-2-2H9a2 2 0 00-2 2v4"/></svg>
+                <span>Mes Documents Personnels / Brouillons en cours ({{ fichiers_prives.count }})</span>
+            </h3>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">
+                    <tr>
+                        <th class="px-6 py-3.5">DOCUMENT</th>
+                        <th class="px-6 py-3.5">DERNIÈRE MODIFICATION</th>
+                        <th class="px-6 py-3.5">STATUT</th>
+                        <th class="px-6 py-3.5 text-right">ACTIONS DE ÉDITION & PUBLICATION</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                    
+                    {% for doc in fichiers_prives %}
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-700/50 transition-colors">
+                        
+                        <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xs flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 01-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900 dark:text-white">{{ doc.titre }}</p>
+                                    <p class="text-[11px] text-slate-400 font-mono mt-0.5">REF-BUREAU-{{ doc.id|stringformat:"05d" }}</p>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-6 py-4 text-slate-500 dark:text-slate-400">
+                            {{ doc.date_modification|date:"d/m/Y H:i" }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                <span>Privé (Brouillon)</span>
+                            </span>
+                        </td>
+
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex items-center justify-end gap-2">
+                                
+                                <a href="{% url 'editer_document_bureau' doc.id %}" style="background-color: #38bdf8;" class="inline-flex items-center gap-1 text-white font-bold px-3 py-1.5 rounded-lg text-[11px] transition-all shadow-sm hover:opacity-90">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 01-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                    <span>Éditer sur le système</span>
+                                </a>
+
+                                {% if request.user.is_coordonnateur_supervision %}
+                                <button type="button" onclick="openPublierModalSupervision({{ doc.id }}, '{{ doc.titre|escapejs }}')" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-[11px] transition-all shadow-sm cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                                    <span>Publier vers l'archivage</span>
+                                </button>
+                                {% else %}
+                                <form method="post" action="{% url 'publier_vers_archivage' doc.id %}" onsubmit="return confirm('Voulez-vous publier officiellement ce document vers l\'archivage public des bureaux ?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-[11px] transition-all shadow-sm">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                                        <span>Publier vers l'archivage</span>
+                                    </button>
+                                </form>
+                                {% endif %}
+
+                                <form method="POST" action="{% url 'supprimer_brouillon' doc.id %}" onsubmit="return confirm('Supprimer définitivement le brouillon {{ doc.titre|escapejs }} ?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="inline-flex items-center gap-1 bg-red-50 dark:bg-red-950/40 hover:bg-red-600 text-red-700 dark:text-red-300 hover:text-white font-bold px-3 py-1.5 rounded-lg text-[11px] transition-all border border-red-200 dark:border-red-900" title="Supprimer le brouillon">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                        <span>Supprimer</span>
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-8 text-center text-slate-400 text-xs">
+                            Aucun document personnel dans votre bureau pour le moment.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% if request.user.is_coordonnateur_supervision %}
+<div id="modalPublierSupervision" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <span>Confidentialité de publication</span>
+            </h3>
+            <button type="button" onclick="closePublierModalSupervision()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white text-lg font-bold">&times;</button>
+        </div>
+
+        <p class="text-xs text-slate-600 dark:text-slate-300">
+            Vous vous apprêtez à publier le document : <strong id="modalPublierDocTitre" class="text-slate-900 dark:text-white"></strong>.
+        </p>
+
+        <form method="POST" id="formPublierSupervision" action="" class="space-y-4">
+            {% csrf_token %}
+            <div class="space-y-2 p-3.5 bg-amber-50/70 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-800">
+                <p class="text-xs font-bold text-amber-900 dark:text-amber-200">
+                    Ce document peut-il être vu par les membres de la Cellule de Supervision ?
+                </p>
+                <div class="space-y-2 pt-1 text-xs">
+                    <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer">
+                        <input type="radio" name="visibilite_meme_bureau" value="OUI" checked class="text-blue-900 focus:ring-blue-900">
+                        <div>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">Oui, visible par mon bureau</span>
+                            <p class="text-[10px] text-slate-400">Accessible aux membres de la Cellule de Supervision.</p>
+                        </div>
+                    </label>
+                    <label class="flex items-center gap-2 p-2.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-800 cursor-pointer">
+                        <input type="radio" name="visibilite_meme_bureau" value="NON" class="text-amber-600 focus:ring-amber-600">
+                        <div>
+                            <span class="font-bold text-amber-800 dark:text-amber-300">Non, confidentiel (masqué)</span>
+                            <p class="text-[10px] text-slate-400">Inconnu des membres de la Cellule de Supervision.</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button type="button" onclick="closePublierModalSupervision()" class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:underline">Annuler</button>
+                <button type="submit" style="background-color: #38bdf8;" class="text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all hover:opacity-90">Confirmer la publication</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+{% include "modeles/manifest_data.html" %}
+<script>
+    function openPublierModalSupervision(docId, titre) {
+        const titleEl = document.getElementById('modalPublierDocTitre');
+        const formEl = document.getElementById('formPublierSupervision');
+        const modalEl = document.getElementById('modalPublierSupervision');
+        if (titleEl) titleEl.textContent = titre;
+        if (formEl) formEl.action = "/mon-bureau/publier/" + docId + "/";
+        if (modalEl) modalEl.classList.remove('hidden');
+    }
+    function closePublierModalSupervision() {
+        const modalEl = document.getElementById('modalPublierSupervision');
+        if (modalEl) modalEl.classList.add('hidden');
+    }
+
+    let userBureauCode = "{% if user_bureau %}{{ user_bureau.code }}{% else %}ASSIST_ADM{% endif %}";
+    let isSuperUser = {% if user.is_superuser or user.is_admin_archives %}true{% else %}false{% endif %};
+    let monBureauManifest = [];
+
+    function initMonBureauModels() {
+        const manifestElement = document.getElementById('orepa-model-manifest');
+        if (!manifestElement) {
+            throw new Error('Le catalogue des modèles est absent de la page.');
+        }
+        monBureauManifest = JSON.parse(manifestElement.textContent);
+        const validCodes = ['ASSIST_ADM', 'CELL_ENV_SOC', 'SVC_COMPTA', 'CELL_SUPERV'];
+        let initialCode = isSuperUser ? (validCodes.includes(userBureauCode) ? userBureauCode : 'ASSIST_ADM') : userBureauCode;
+        switchBureauModels(initialCode);
+    }
+
+    function switchBureauModels(bureauCode) {
+        if (isSuperUser) {
+            document.querySelectorAll('.bureau-tab-btn').forEach(btn => {
+                btn.style.backgroundColor = '';
+                btn.style.color = '';
+                btn.className = "bureau-tab-btn px-4 py-2 rounded-xl font-bold transition-all border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
+            });
+
+            const activeBtn = document.getElementById('btnBureau_' + bureauCode);
+            if (activeBtn) {
+                activeBtn.style.backgroundColor = '#38bdf8';
+                activeBtn.style.color = '#FFFFFF';
+                activeBtn.className = "bureau-tab-btn px-4 py-2 rounded-xl font-bold transition-all text-white shadow-md";
+            }
+        }
+
+        const grid = document.getElementById('monBureauModelsGrid');
+        grid.innerHTML = '';
+
+        const targetCode = isSuperUser ? bureauCode : userBureauCode;
+        const filtered = monBureauManifest.filter(m => m.bureau_db_code === targetCode);
+
+        filtered.forEach(item => {
+            const card = document.createElement('div');
+            card.className = "bg-slate-50 dark:bg-slate-900/70 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm hover:border-blue-900 dark:hover:border-blue-500 transition-all flex flex-col justify-between group";
+
+            card.innerHTML = `
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-300 uppercase">
+                            ${item.bureau_name}
+                        </span>
+                        <span class="text-[10px] text-slate-400 font-mono">MODELE</span>
+                    </div>
+                    <h4 class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-900 transition-colors">${item.title}</h4>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
+                    <a href="{% url 'creer_document_bureau' %}?modele_slug=${item.slug}" class="inline-flex items-center text-[11px] font-bold text-blue-900 dark:text-blue-400 hover:underline gap-1">
+                        <span>Ouvrir l'éditeur ➔</span>
+                    </a>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-4 text-center">Aucun modèle disponible pour ce bureau.</p>';
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        initMonBureauModels();
+    });
+</script>
+{% endblock %}
+{% block extra_head %}{% endblock %}

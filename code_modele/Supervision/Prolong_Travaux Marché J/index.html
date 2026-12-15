@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS 010 — Prolongation délai d'achèvement des travaux</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Ordre de Service 010</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline" title="Police">
+      Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline" title="Taille">
+      Taille
+      <input type="number" id="fontSize" min="6" max="48" step="1" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne</button>
+    <button type="button" id="btnDelRow" class="tb-danger">− Ligne</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne</button>
+    <button type="button" id="btnDelCol" class="tb-danger">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeSelection" class="tb-merge">▣ Fusionner</button>
+    <button type="button" id="btnSplitCell" class="tb-merge">▢ Fractionner</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+    <button type="button" id="btnNewTable" class="tb-primary">+ Nouveau tableau</button>
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===================================================== -->
+  <!-- ==================== PAGE 1 ========================= -->
+  <!-- ===================================================== -->
+  <section class="sheet">
+
+    <h1 class="doc-title">ORDRE DE SERVICE 010<br>PROLONGATION DELAI D'ACHEVEMENT DES TRAVAUX</h1>
+
+    <!-- ===== Identifiants ===== -->
+    <table class="os-tbl">
+      <tbody>
+        <tr class="header-row"><th colspan="2">Identifiants</th></tr>
+        <tr>
+          <td colspan="2" class="centered">
+            OREPA Ouest - DINEPA<br>
+            #9. Delmas 65<br>
+            P-AU-P, Haïti
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===== Objet du marché ===== -->
+    <table class="os-tbl">
+      <tbody>
+        <tr class="header-row"><th colspan="2">Objet du marché :</th></tr>
+        <tr>
+          <td colspan="2" class="centered">
+            <strong>Marché No. : T-AOI-No. 11-03/20</strong><br>
+            <strong>Marché J : Réseau De Distribution</strong><br>
+            Travaux de Renforcement/ Extension complémentaire de la desserte en Eau Potable de la Région Métropolitaine de Port-au-Prince.<br>
+            Vivy-Mitchell/Dos-Morne
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===== Destinataire ===== -->
+    <table class="os-tbl">
+      <tbody>
+        <tr class="header-row"><th colspan="2">Destinataire</th></tr>
+        <tr>
+          <td colspan="2" class="centered">
+            <strong>M. Jean Gérard JEANTY, Ing</strong><br>
+            Représentant du Groupement STP ACUSTER-TEMPO Construction-CANTERAS DE EJEA S.L.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===== Emetteur (grille 2x2) ===== -->
+    <table class="os-tbl">
+      <tbody>
+        <tr class="header-row"><th colspan="2">Emetteur</th></tr>
+        <tr>
+          <td class="half">
+            <strong>Mackenson Calixte CHARLES, Ing</strong><br>
+            Pour la <u>Cellule de supervision des travaux, OREPA Ouest</u>
+          </td>
+          <td class="half">
+            <strong>Pascal ADONIS, Ing</strong><br>
+            Chef de Projet <u>PAP 3 OREPA Ouest</u>
+          </td>
+        </tr>
+        <tr>
+          <td class="half">
+            <strong>Jacquard DESORMEAUX, Ing</strong><br>
+            Directeur Technique et d'exploitation OREPA Ouest
+          </td>
+          <td class="half">
+            <strong>Karl-Eddy THELUSMA, Ing</strong><br>
+            Directeur OREPA Ouest
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- ==================== PAGE 2 ========================= -->
+  <!-- ===================================================== -->
+  <section class="sheet">
+
+    <h2 class="section-title">A. OBJET DE LA NOTIFICATION</h2>
+
+    <p>Le présent OS n°10 concerne :</p>
+
+    <ol class="os-list">
+      <li>La prolongation du délai d'exécution des travaux ;</li>
+    </ol>
+
+    <ul class="os-checks">
+      <li><span class="checkbox">☒</span> Suite à la notification d'attribution du marché ;</li>
+      <li><span class="checkbox">☒</span> Conformément aux dispositions prévues au contrat signé le 22 avril 2021 et autres règlements de la République d'Haïti ;</li>
+      <li><span class="checkbox">☒</span> Le Groupement STP ACUSTER-TEMPO Construction-CANTERAS DE EJEA S.L. se voit notifier les dispositions suivantes :</li>
+    </ul>
+
+    <p class="emphasis">
+      Prolongation du délai d'exécution des travaux jusqu'au <u>28 février 2026</u>.
+    </p>
+
+    <p>
+      Cette démarche fait suite à la demande du groupement <u>STP ACUSTER-TEMPO Construction-
+      CANTERAS DE EJEA S.L.</u> soutenu par les éléments suivant :
+    </p>
+
+    <ul class="os-bullets">
+      <li>Compte tenu de la soumission d'un nouveau chronogramme d'exécution des travaux, qui traduit la fin complète des travaux à cette date ;</li>
+      <li>Considérant que la signature de l'OS 009, prorogeant le délai d'exécution des travaux jusqu'au 31 octobre 2025, n'a pas été respectée, puisque la situation de dédouanement des conduites reste jusqu'à présent inchangée ;</li>
+      <li>Considérant que la soumission d'un nouveau chronogramme, allant du 1<sup>er</sup> novembre 2025 au 28 février 2026, a été jugée acceptable et validée par la <u>Supervision du projet PaP3</u> ;</li>
+      <li>Considérant que les perturbations de la chaîne d'approvisionnement : Les zones de conflit entravent l'acheminement des matériaux depuis aux fournisseurs, occasionnant des retards importants dans l'approvisionnement des chantiers ;</li>
+      <li>Considérant que les restrictions horaires : La limitation des horaires de travail à 16h00, combinée aux contraintes liées aux heures de pointe, a réduit la capacité opérationnelle et journalière ;</li>
+      <li>Considérant que les difficultés liées au travail de nuit : L'insécurité persistante ne permet pas la mise en place d'équipes nocturnes, ce qui affecte directement le planning d'exécution ;</li>
+      <li>Considérant que la rupture de stock de vannes Ø tête carrée de 20 mm et des raccords 15 mm (3/4 x ½) au CTERMPP : L'indisponibilité de cette vanne ne permet pas de finaliser une partie des branchements, ce qui empêche la mise en service complète de certains secteurs ;</li>
+      <li>Considérant que des retards dans la réception des fournitures hydrauliques : L'instabilité et les problèmes sécuritaires et administratifs au niveau de la douane de Port-au-Prince ont engendré des délais considérables dans la livraison des équipements et matériaux nécessaires ;</li>
+      <li>Considérant que la validation des travaux supplémentaires : Les procédures d'autorisation et de validation des travaux additionnels ont contribué au décalage du calendrier contractuel;</li>
+    </ul>
+
+    <p>
+      Au égard de toutes ces considérations, et en raison des problèmes d'ordre sécuritaire et social
+      généralisés ainsi que des difficultés connexes, et également en raison du contexte d'insécurité
+      généralisé et le non fonctionnement des institutions caractérisant l'arrêt systématique des
+      travaux dans la région métropolitaine de Port-au-Prince. La coordination du projet PAP3 en
+      accord avec la supervision la Supervision du projet PaP3, autorise le groupement Tempo et Co
+      à prolonger la date de fin des travaux jusqu'au <strong>28 février 2026</strong>.
+    </p>
+
+    <h2 class="section-title">B. MONTANT ET RÉMUNÉRATION DU GROUPEMENT</h2>
+    <p>Ras...</p>
+
+    <h2 class="section-title">C. DEMARRAGE DES TRAVAUX – CLAUSE DE SAUVEGARDE – PLANIFICATION</h2>
+    <ul class="os-bullets">
+      <li>La date de démarrage des travaux précisé dans l'ordre de Service 001 est restée la mémé. L'application
+          de cet OS est sans incidence aucune sur le délai global de réalisation.</li>
+      <li>Toutes les autres clauses du marché demeurent valides et inchangées.</li>
+      <li>Toutes ces dispositions prises dans cet OS seront notifiées dans le prochain avenant à signer avec
+          le Groupement.</li>
+    </ul>
+
+    <h2 class="section-title">ACCUSE DE RECEPTION</h2>
+    <p class="italic">A retourner au Maître d'Œuvre à réception de l'ordre de service</p>
+
+    <p>Je soussigné :</p>
+
+    <table class="name-box">
+      <tbody>
+        <tr>
+          <td class="name-box-cell">
+            <strong>M. Jean Gérard JEANTY</strong><br>
+            Représentant du Groupement STP<br>
+            ACUSTER-TEMPO Construction-Canteras<br>
+            DE EJEA S.L.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Certifie avoir reçu une copie conforme en daté du mercredi 23 février 2026</p>
+
+    <table class="name-box">
+      <tbody>
+        <tr><td class="name-box-cell">A :</td></tr>
+      </tbody>
+    </table>
+
+    <p class="os-ref">Marchés T AOI No 11-03/20</p>
+    <p class="os-ref">Ordre de service No 10</p>
+
+    <p class="page-number">Page 3 sur 4</p>
+
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- ==================== PAGE 4 ========================= -->
+  <!-- ===================================================== -->
+  <section class="sheet">
+
+    <table class="le-tbl">
+      <tbody>
+        <tr class="le-top">
+          <td class="le-lbl">Le :</td>
+          <td class="le-val">&nbsp;</td>
+        </tr>
+        <tr class="le-bottom">
+          <td colspan="2" class="le-caption">
+            Signature de la personne habilitée et cachet du groupement
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.</p>
+
+    <p class="closing">A Port au Prince, le mercredi 11 février 2026</p>
+
+  </section>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

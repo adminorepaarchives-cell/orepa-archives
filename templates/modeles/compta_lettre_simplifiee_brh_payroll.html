@@ -1,0 +1,563 @@
+<style>
+/* =========================================================
+   LETTRE BRH — TRANSFERT PAYROLL OREPA OUEST — JUILLET 2026
+   ========================================================= */
+#model-holder-compta_lettre_simplifiee_brh_payroll {
+--body-bg: #eef1f5;
+  --page-bg: #ffffff;
+  --border:  #c9c9c9;
+  --line:    #333;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll * {
+box-sizing: border-box;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll, #model-holder-compta_lettre_simplifiee_brh_payroll {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  color: #111;
+}
+/* ============ BARRE D'OUTILS ============ */
+#model-holder-compta_lettre_simplifiee_brh_payroll .toolbar {
+position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .tb-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .tb-title {
+font-weight: 700; color: #1a3a6e; font-size: 14px;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .tb-sep {
+display: inline-block; width: 1px; height: 22px;
+  background: var(--border); margin: 0 6px;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .toolbar button {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .toolbar button:hover {
+background: #eaf1fb; border-color: #9bb4d6;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .toolbar .tb-print {
+background: #1a3a6e; color: #fff; border-color: #1a3a6e;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .toolbar .tb-print:hover {
+background: #102a52;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .toolbar .tb-danger {
+background: #fdecec; border-color: #e8b5b5; color: #a01c1c;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .toolbar .tb-danger:hover {
+background: #f9d9d9;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .tb-inline {
+display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .tb-inline select, #model-holder-compta_lettre_simplifiee_brh_payroll .tb-inline input[type="number"] {
+padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 4px; background: #fff;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .tb-inline input[type="number"] {
+width: 50px;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .tb-hint {
+margin-top: 8px; font-size: 12px; color: #666;
+}
+/* ============ DOCUMENT ============ */
+#model-holder-compta_lettre_simplifiee_brh_payroll #doc {
+background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 22mm 20mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  outline: none;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #111;
+}
+/* ---------- Ligne de référence (haut de page) ---------- */
+#model-holder-compta_lettre_simplifiee_brh_payroll .ref-top {
+display: flex;
+  justify-content: space-between;
+  margin: 0 0 22px;
+  font-size: 10.5pt;
+}
+/* ---------- Tableau destinataire + réf ---------- */
+#model-holder-compta_lettre_simplifiee_brh_payroll table.dest-tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 18px;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll table.dest-tbl td {
+vertical-align: top;
+  padding: 0;
+  border: none;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll table.dest-tbl .dest-cell {
+width: 65%;
+  line-height: 1.45;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll table.dest-tbl .ref-cell {
+width: 35%;
+  text-align: right;
+  line-height: 1.45;
+}
+/* ---------- Objet ---------- */
+#model-holder-compta_lettre_simplifiee_brh_payroll .objet {
+margin: 0 0 16px;
+  text-align: left;
+}
+/* ---------- Paragraphes ---------- */
+#model-holder-compta_lettre_simplifiee_brh_payroll #doc p {
+margin: 0 0 12px;
+  text-align: justify;
+  hyphens: auto;
+}
+/* ---------- Liste des détails ---------- */
+#model-holder-compta_lettre_simplifiee_brh_payroll #doc ul.detail-list {
+margin: 6px 0 14px 24px;
+  padding-left: 12px;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll #doc ul.detail-list li {
+margin-bottom: 6px;
+  text-align: justify;
+}
+/* ---------- Lignes fichier / transactions ---------- */
+#model-holder-compta_lettre_simplifiee_brh_payroll .file-line {
+margin: 2px 0 !important;
+  text-align: left !important;
+}
+/* ---------- Tableau de signature (2 colonnes) ---------- */
+#model-holder-compta_lettre_simplifiee_brh_payroll table.sign-tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 50px 0 0;
+  page-break-inside: avoid;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll table.sign-tbl td.sign-cell {
+width: 70%;
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 12px;
+  line-height: 1.5;
+  border: none;
+}
+/* ============ IMPRESSION ============ */
+@page {
+size: A4 portrait; margin: 18mm 16mm;
+}
+@media print {
+#model-holder-compta_lettre_simplifiee_brh_payroll {
+background: #fff;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .no-print, #model-holder-compta_lettre_simplifiee_brh_payroll .toolbar {
+display: none !important;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll #doc {
+width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 11pt;
+}
+
+}
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+#model-holder-compta_lettre_simplifiee_brh_payroll #doc {
+width: 100%; padding: 15px; margin: 12px 0; font-size: 11pt;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll .ref-top {
+flex-direction: column; gap: 2px;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll table.dest-tbl .dest-cell, #model-holder-compta_lettre_simplifiee_brh_payroll table.dest-tbl .ref-cell {
+display: block;
+    width: 100%;
+    text-align: left;
+}
+#model-holder-compta_lettre_simplifiee_brh_payroll table.sign-tbl td.sign-cell {
+display: block;
+    width: 100%;
+    text-align: left;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-compta_lettre_simplifiee_brh_payroll">
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Lettre BRH — Payroll Juillet 2026</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft"   title="Aligner à gauche">Gauche</button>
+    <button type="button" data-cmd="justifyCenter" title="Centrer">Centre</button>
+    <button type="button" data-cmd="justifyRight"  title="Aligner à droite">Droite</button>
+    <button type="button" data-cmd="justifyFull"   title="Justifier (Ctrl+J)">Justifier</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Tout le document est modifiable. Sélectionnez du texte puis <b>B</b>/<b>I</b>/<b>U</b>,
+    changez la police, la taille, l'alignement ou justifiez le texte.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <p class="ref-top">
+    <span>No.orepa/dg/27-07-26/#033</span>
+    <span>Port-au-Prince, le 27 Juillet 2026</span>
+  </p>
+
+  <!-- ===== Destinataire + Réf (côte à côte) ===== -->
+  <table class="dest-tbl">
+    <tbody>
+      <tr>
+        <td class="dest-cell">
+          <strong>Monsieur Ronald GABRIEL</strong><br>
+          Gouverneur<br>
+          Banque de la République d'Haïti (BRH)<br>
+          En ses bureaux.-
+        </td>
+        <td class="ref-cell">
+          <strong>Réf : Projet 4353/GR-HA</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="objet">
+    <strong>Objet : Transfert Payroll Personnel OREPA OUEST Juillet 2026</strong>
+  </p>
+
+  <p><strong>Monsieur le Gouverneur,</strong></p>
+
+  <p>
+    La Direction de l'Office Régional d'Eau Potable et d'Assainissement de
+    l'OUEST (<strong>OREPA-Ouest</strong>) vous présente ses compliments et vous saurait
+    gré de bien vouloir passer les instructions nécessaires au service
+    concerné pour le transfert par SPIH de la somme de
+    <strong>Six Millions Cent Soixante Six Mille Sept Cent Huit &amp; 64/100 Gourdes
+    (6,166,708.64)</strong> suivant le tableau en annexe dont voici les détails.
+  </p>
+
+  <!-- ===== Détail du transfert (liste à puces) ===== -->
+  <ul class="detail-list">
+    <li>No.orepa/dg/27-07-26/#033A : <strong>Personnel Unité d'Exécution &amp; Topographe ;</strong> 4,366,896.03</li>
+    <li>No.orepa/dg/27-07-26/#033B : <strong>OREPA Ouest &amp; Frais Fixes URD &amp; TEPAC ;</strong> 1,736,168.14</li>
+    <li>No.orepa/dg/27-07-26/#033C : <strong>Personnel Cellule Condominiale ;</strong> 63,644.47</li>
+  </ul>
+
+  <p class="file-line">
+    <strong>Nom du fichier :</strong> DINE_R_17_20260727_HTG.cvs
+  </p>
+  <p class="file-line">
+    <strong>Nombre de Transactions :</strong> 59
+  </p>
+
+  <p>
+    Le Montant ainsi que les frais de transfert seront prélevés sur le
+    compte no.111 272 338 de l'OREPA-Ouest.
+  </p>
+
+  <p>
+    L'OREPA-Ouest vous remercie de la suite que vous accorderez à la
+    présente et vous prie de recevoir, <strong>Monsieur le Gouverneur</strong>,
+    l'expression de ses salutations distinguées.
+  </p>
+
+  <!-- ===== Double signature ===== -->
+  <table class="sign-tbl">
+    <tbody>
+      <tr>
+        <td class="sign-cell">
+          <strong>Joseph Pierre LOUIS</strong><br>
+          Directeur Administratif &amp; Financier
+        </td>
+        <td class="sign-cell">
+          <strong>Karl-Eddy THELUSMA</strong><br>
+          Directeur OREPA OUEST
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-compta_lettre_simplifiee_brh_payroll');
+    if (!container) return;
+    
+    /* =========================================================
+   LETTRE BRH — TRANSFERT PAYROLL OREPA OUEST — JUILLET 2026
+   Édition + alignement robuste (bloc entier)
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  /* ---------------------------------------------------------
+     Sauvegarde / restauration de la sélection
+     --------------------------------------------------------- */
+  let savedRange = null;
+
+  function saveSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (doc.contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  ['keyup', 'mouseup', 'input', 'focus'].forEach(evt => {
+    doc.addEventListener(evt, saveSelection);
+  });
+
+  function restoreSelection() {
+    if (!savedRange) return false;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    return true;
+  }
+
+  /* =========================================================
+     ALIGNEMENT ROBUSTE
+     ========================================================= */
+  const BLOCK_TAGS = ['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+                      'LI', 'BLOCKQUOTE', 'TD', 'TH'];
+
+  function getClosestBlock(node) {
+    while (node && node !== doc) {
+      if (BLOCK_TAGS.includes(node.tagName)) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function applyAlign(align) {
+    restoreSelection();
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+
+    const range = sel.getRangeAt(0);
+
+    let startNode = range.startContainer;
+    let endNode   = range.endContainer;
+    if (startNode.nodeType === Node.TEXT_NODE) startNode = startNode.parentNode;
+    if (endNode.nodeType   === Node.TEXT_NODE) endNode   = endNode.parentNode;
+
+    const startBlock = getClosestBlock(startNode);
+    const endBlock   = getClosestBlock(endNode);
+
+    if (!startBlock) return;
+
+    if (!endBlock || startBlock === endBlock) {
+      startBlock.style.textAlign = align;
+    } else {
+      let common = range.commonAncestorContainer;
+      if (common.nodeType === Node.TEXT_NODE) common = common.parentNode;
+
+      const candidates = common.querySelectorAll
+        ? common.querySelectorAll(BLOCK_TAGS.join(','))
+        : [];
+
+      candidates.forEach(b => {
+        try {
+          if (range.intersectsNode(b)) b.style.textAlign = align;
+        } catch (_) { /* ignore */ }
+      });
+
+      startBlock.style.textAlign = align;
+      endBlock.style.textAlign   = align;
+    }
+
+    sel.removeAllRanges();
+    sel.addRange(range);
+    saveSelection();
+  }
+
+  /* ---------------------------------------------------------
+     Boutons de la toolbar
+     --------------------------------------------------------- */
+  const alignMap = {
+    justifyLeft:   'left',
+    justifyCenter: 'center',
+    justifyRight:  'right',
+    justifyFull:   'justify'
+  };
+
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+
+    btn.addEventListener('click', () => {
+      const cmd = btn.dataset.cmd;
+
+      if (alignMap[cmd]) {
+        applyAlign(alignMap[cmd]);
+        return;
+      }
+
+      restoreSelection();
+      document.execCommand(cmd, false, null);
+      saveSelection();
+      doc.focus();
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Police
+     --------------------------------------------------------- */
+  const fontFamilySelect = container.querySelector('#fontFamily');
+  if (fontFamilySelect) {
+    fontFamilySelect.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      saveSelection();
+    });
+    fontFamilySelect.addEventListener('change', () => {
+      const family = fontFamilySelect.value;
+      if (!family) return;
+      restoreSelection();
+      document.execCommand('fontName', false, family);
+      saveSelection();
+      fontFamilySelect.value = '';
+      doc.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Taille
+     --------------------------------------------------------- */
+  const fontSizeInput = container.querySelector('#fontSize');
+  if (fontSizeInput) {
+    fontSizeInput.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      saveSelection();
+    });
+    fontSizeInput.addEventListener('change', () => {
+      const size = parseInt(fontSizeInput.value, 10);
+      if (!size) return;
+      restoreSelection();
+      document.execCommand('fontSize', false, '7');
+      doc.querySelectorAll('font[size="7"]').forEach(f => {
+        f.removeAttribute('size');
+        f.style.fontSize = size + 'pt';
+      });
+      saveSelection();
+      doc.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Impression / Réinitialisation
+     --------------------------------------------------------- */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser le document ? Les modifications seront perdues.')) return;
+        doc.innerHTML = initialState;
+        savedRange = null;
+      }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Raccourcis clavier
+     --------------------------------------------------------- */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 'j') { e.preventDefault(); applyAlign('justify'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  /* ---------------------------------------------------------
+     Collage en texte brut
+     --------------------------------------------------------- */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-compta_lettre_simplifiee_brh_payroll:', err);
+  }
+})();
+
+</script>

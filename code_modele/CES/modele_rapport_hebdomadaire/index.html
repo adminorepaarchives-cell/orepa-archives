@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport Hebdomadaire CES — OREPA-Ouest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS (non imprimée) ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Rapport Hebdomadaire CES</span>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList" title="Liste à puces">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList" title="Liste numérotée">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft" title="Aligner à gauche">Gauche</button>
+    <button type="button" data-cmd="justifyCenter" title="Centrer">Centre</button>
+    <button type="button" data-cmd="justifyRight" title="Aligner à droite">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-color" title="Couleur des grands titres (H1 / H2 / H3)">
+      Couleur titres
+      <input type="color" id="titleColor" value="#1a3a6e">
+    </label>
+
+    <label class="tb-color" title="Couleur du texte sélectionné">
+      Couleur texte
+      <input type="color" id="textColor" value="#000000">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <!-- Insérer une image simple à l'endroit du curseur -->
+    <label class="btn-file">
+      + Insérer une image
+      <input type="file" accept="image/*" id="inlineImgInput">
+    </label>
+
+    <!-- Ajouter un encadré photo + légende à l'endroit du curseur -->
+    <button type="button" data-act="add-photo">+ Ajouter un encadré photo</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / Générer le PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Tout le document est modifiable : cliquez et tapez directement. Sélectionnez du texte puis
+    <b>B</b> / <i>I</i> / <u>U</u> pour le gras, l'italique, le souligné.
+    Placez le curseur à l'endroit voulu puis cliquez sur <b>+ Insérer une image</b> ou
+    <b>+ Ajouter un encadré photo</b> : l'image apparaîtra exactement à cet endroit.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT (tout est éditable) ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===================================================== -->
+  <!-- =============== PAGE DE GARDE ======================= -->
+  <!-- ===================================================== -->
+  <section class="cover">
+
+    <header class="hdr-logos">
+      <img src="logo DINEPA.jpg" alt="DINEPA" class="logo logo-dinepa">
+      <img src="logo OREPA.png" alt="OREPA-Ouest" class="logo logo-orepa">
+    </header>
+
+    <div class="cover-body">
+      <p class="cover-project">
+        <span class="meta-label">Titre de Projet :</span>
+        EAU ET ASSAINISSEMENT PAP3 — DON : 4353/GRHA (BID)
+      </p>
+
+      <h1 class="doc-title">
+        RAPPORT HEBDOMADAIRE DE SUIVI<br>
+        ENVIRONNEMENTAL ET SOCIAL
+      </h1>
+
+      <p class="cover-by">
+        <span class="meta-label">Réalisé par :</span>
+        CELLULE ENVIRONNEMENTALE ET SOCIALE OREPA-OUEST
+      </p>
+
+      <p class="cover-period">
+        Période du 29 juin au 07 juillet 2026
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- =============== CORPS DU RAPPORT ==================== -->
+  <!-- ===================================================== -->
+  <section class="content">
+
+    <h1 class="doc-title-2">
+      RAPPORT HEBDOMADAIRE DE SUIVI — MARCHÉS J, K ET M
+    </h1>
+
+    <p class="period-line"><em>Période du 29 juin au 07 juillet 2026</em></p>
+
+    <!-- ---------- I. Contexte ---------- -->
+    <h2>I. Contexte</h2>
+    <p>La Cellule Environnementale et Sociale (CES) de l'OREPA-Ouest a mené, durant la période sous
+       revue, des visites d'évaluation portant sur la situation environnementale et sociale des Marchés J,
+       K et M. Chaque marché présente des problématiques particulières, mais certains constats
+       communs se dégagent de l'ensemble des sites visités, notamment en matière de gestion des
+       déblais, de sécurité au travail (équipements de protection individuelle) et de communication
+       entre les équipes de terrain — trois piliers classiques de la gestion des risques environnementaux
+       et sociaux (E&amp;S) dans les projets d'infrastructure.</p>
+
+    <!-- ---------- II. Introduction et cadre conceptuel ---------- -->
+    <h2>II. Introduction et cadre conceptuel</h2>
+    <p>Dans le cadre de son mandat de suivi et de contrôle du respect des dispositions
+       environnementales et sociales applicables aux travaux financés par la DINEPA et la Banque
+       Interaméricaine de Développement (BID), la CES a réalisé des patrouilles et des visites de
+       terrain sur les Marchés J (Groupement TEMPO Construction), K (Groupement TEMPO
+       Construction) et M (Groupement IMCO-COTASA).</p>
+
+    <p>L'approche de la CES s'inscrit dans une logique de gestion adaptative des risques : chaque
+       constat de terrain est traité comme un signal appelant une mesure corrective immédiate, puis une
+       recommandation structurelle destinée à en prévenir la récurrence. Cette démarche mobilise
+       plusieurs concepts clés de l'ingénierie sociale et environnementale contemporaine, conformément
+       au Plan de Gestion Environnementale et Sociale (PGES) et au Cadre de Gestion
+       Environnementale et Sociale (CGES) applicables au projet :</p>
+
+    <ul>
+      <li><strong>Sauvegardes environnementales et sociales (E&amp;S) :</strong> ensemble des mesures préventives et
+          correctives visant à limiter les impacts négatifs des travaux sur le milieu physique et les
+          communautés riveraines.</li>
+      <li><strong>Engagement des parties prenantes :</strong> dialogue continu avec les résidents, comités de
+          quartier et leaders communautaires, condition de l'acceptabilité sociale du projet.</li>
+      <li><strong>Mécanisme de gestion des plaintes (MGP) :</strong> dispositif permettant aux riverains de
+          signaler les nuisances ou dommages subis et d'obtenir un traitement structuré de leurs
+          doléances.</li>
+      <li><strong>Résilience climatique :</strong> intégration des risques liés à la période cyclonique (juin–
+          novembre) dans la planification de l'évacuation des déblais et de la fermeture des
+          tranchées.</li>
+      <li><strong>Capital social et cohésion communautaire :</strong> préservation des relations de confiance entre les
+          Groupements et les populations riveraines, notamment via la sensibilisation préalable aux travaux.</li>
+      <li><strong>Santé et sécurité au travail (SST) :</strong> accès aux besoins fondamentaux (eau potable, pauses
+          réglementaires) comme condition minimale de dignité et de performance de la main-d'œuvre
+          sur chantier.</li>
+    </ul>
+
+    <p>Le présent rapport rend compte, à la lumière de ce cadre et dans le strict respect du PGES et
+       du CGES, des constats effectués, des mesures déjà prises et des recommandations formulées
+       pour la période du 29 juin au 07 juillet 2026.</p>
+
+    <!-- ---------- III. Situation actuelle des travaux ---------- -->
+    <h2>III. Situation actuelle des travaux</h2>
+
+    <h3>3.1 Marché J — Ingénieur résident : M. Gregory DELINOIS — Groupement TEMPO Construction</h3>
+    <p>À Cassagnol 26, la CES a constaté que des tranchées transversales demeurent en mauvais état
+       sur la voie publique, occasionnant des difficultés importantes pour la libre circulation des
+       véhicules et constituant un facteur de risque pour la sécurité routière des riverains.</p>
+
+    <p>Le 30 juin 2026, à Carradeux (Camp Toto), les sites initialement prévus par la CES et le
+       responsable social du Groupement, M. Jean Eddy CHÉRUBIN, présentaient des difficultés
+       empêchant, pour l'heure, la réalisation des travaux prévus. La CES a entamé de nouvelles
+       démarches auprès des leaders des plateaux 3 et 4 afin d'identifier, dans une logique de
+       concertation communautaire, des espaces appropriés pour la construction d'un kiosque destiné à
+       chacun de ces deux plateaux.</p>
+
+    <p>Toujours à Carradeux (Camp Toto), le Groupement, la supervision et la CES ont procédé, le 07
+       juillet 2026 vers 10h00, à l'implantation du kiosque du plateau 04. Cette étape a été accueillie
+       favorablement par la population et ses leaders de zone, illustrant l'effet positif d'un engagement
+       communautaire structuré sur l'acceptabilité sociale du projet.</p>
+
+    <p>La CES a par ailleurs constaté que le temps de pause réglementaire des ouvriers n'était pas
+       respecté sur le site. Face à cette situation, les ouvriers ont sollicité l'intervention de la CES,
+       laquelle a rappelé au responsable environnemental et social du Groupement, l'agronome Jean
+       Eddy CHÉRUBIN, l'obligation de rétablir une pause conforme. Celle-ci se définit comme un
+       temps d'interruption temporaire du travail accordé aux ouvriers afin de leur permettre de se
+       reposer, de s'hydrater, de prendre leur repas et de récupérer physiquement et mentalement. Cette
+       mesure constitue un élément essentiel de santé et de sécurité au travail, conforme aux bonnes
+       pratiques environnementales et sociales promues par la BID et aux exigences du Plan de Gestion
+       Environnementale et Sociale (PGES).</p>
+
+    <h3>3.2 Marché K — Ingénieur résident : M. Joab JULIEN — Groupement TEMPO Construction</h3>
+    <p>À Puits-Blain 04, la CES a constaté un retard persistant dans l'évacuation des déblais, résultant
+       d'une mauvaise gestion de la part du Groupement. Malgré les demandes répétées de la CES
+       exigeant le respect des délais d'évacuation, la zone demeure complètement encombrée après
+       l'exécution des travaux. Le responsable social du Groupement affirme entreprendre des
+       démarches auprès du service logistique de TEMPO Construction pour accélérer l'évacuation ; la
+       CES considère toutefois qu'il s'agit là d'une affirmation sans fondement, les faits sur le terrain
+       démontrant le contraire.</p>
+
+    <p>À Puits-Blain 20, une tranchée demeure ouverte sur la chaussée, avec des déblais entassés le
+       long du trottoir. Malgré les interventions répétées de la CES, aucune solution n'a été apportée à
+       ce jour. Cette tranchée à ciel ouvert sert désormais de lieu de stagnation d'eaux usées, favorisant
+       la prolifération de moustiques et présentant un risque sanitaire lié à l'eau stagnante et insalubre
+       — un impact environnemental et sanitaire direct sur la santé publique riveraine.</p>
+
+    <p>La CES relève également une défaillance dans le port des équipements de protection individuelle
+       (EPI) : les opérateurs de pelles rétrocaveuses (backhoe-loaders) travaillent sur le site de Puits-
+       Blain 04 sans EPI. Par ailleurs, certains ouvriers exécutent les travaux sans consignes claires,
+       révélant un déficit d'encadrement. La CES a déjà entrepris des démarches auprès du responsable
+       social du Groupement pour rétablir l'ordre, la discipline et le leadership dans l'exécution des travaux.</p>
+
+    <p>Toujours à Puits-Blain 04, un résident, M. Daniel MOÏSE, a formulé une plainte concernant sa
+       maison, affectée par un déversement d'eau de pluie causé par des déblais ayant obstrué les
+       canaux d'évacuation de la rue Lamothe. Lors et après un épisode pluvieux, l'eau stagnante au
+       niveau du drain de Puits-Blain 04 a contraint les passants à patienter plus de cinq heures avant
+       de pouvoir regagner leurs demeures respectives. Ce cas illustre concrètement l'importance d'un
+       mécanisme de gestion des plaintes réactif et d'une planification de drainage résiliente face aux
+       aléas climatiques.</p>
+
+    <p>La question du stockage des adoquins à Puits-Blain 04 demeure préoccupante : ceux-ci sont
+       entreposés de manière désordonnée sur le trottoir et dans le caniveau, bloquant la circulation
+       piétonne et générant une pollution visuelle dans ce milieu résidentiel.</p>
+
+    <h3>3.3 Marché M — Ingénieur résident : M. Stanley JACQUES — Groupement IMCO-COTASA</h3>
+    <p>Ce marché affiche une très faible mobilisation. La CES a effectué des constats dans plusieurs
+       rues, notamment la rue Rousseau, Les Collines, Janvier, la rue de l'Étoile, Selena, Jessica,
+       l'avenue Suzanna et le Village des Fleurs. Lors de ses patrouilles sur l'ensemble des sites, la
+       CES a constaté la présence de tranchées transversales sur la rue Les Collines, représentant un
+       danger grave pour les véhicules et suscitant le mécontentement des résidents. Ces tranchées
+       dégradent également l'environnement et l'aspect de la rue, en raison des nuages de poussière
+       qu'elles génèrent. La CES constate en outre un grave problème de port d'EPI sur ce marché,
+       touchant l'ensemble du personnel, du responsable de chantier jusqu'aux ouvriers, ainsi qu'un
+       problème sérieux de communication au sein de l'équipe de terrain du Groupement IMCO-COTASA.</p>
+
+    <h3>3.4 Village des Fleurs — Arbitrage technique cunette / caniveau</h3>
+    <p>Au Village des Fleurs, l'équipe de supervision a engagé une discussion technique portant sur le
+       choix entre une cunette et un caniveau. L'ingénieure Love Valery CIVIL a défendu la solution de
+       la cunette, dans une logique de modernisation routière. Les ingénieurs John Marc FRÉDÉRIQUE
+       (agronome) et Schneider LOUIS ont, quant à eux, privilégié le caniveau, dans le souci de
+       respecter le principe de remise en état initial du site, conformément à sa configuration
+       antérieure — un arbitrage typique entre optimisation technique et respect du principe de
+       moindre perturbation du milieu.</p>
+
+    <p>La CES a par la suite entrepris des démarches de concertation auprès de résidents membres du
+       Comité du Village des Fleurs. Des échanges ont eu lieu par appel téléphonique (WhatsApp) entre
+       l'ingénieur agronome John Marc FRÉDÉRIQUE, M. Stanley JACQUES du Groupement IMCO-
+       COTASA, et l'ingénieur Hérold ANGLADE, résident et membre du Comité du Village des Fleurs.</p>
+
+    <p>Au terme de ces échanges, la résolution finale adoptée est la remise en état du caniveau ;
+       l'option de la cunette n'a pas été retenue. Cette issue illustre le principe de gouvernance
+       participative : la décision technique finale a intégré la voix des parties prenantes riveraines.</p>
+
+    <p>Les travaux progressent de manière notable et, à la date du 07 juillet 2026, le Groupement a
+       achevé les opérations de bétonnage sur le site. La CES a, dans la foulée, ordonné de manière
+       immédiate au responsable environnemental et social du Groupement de procéder au nettoyage
+       complet du site, notamment à l'évacuation des matériaux excédentaires ainsi que des déblais et
+       remblais entreposés depuis près de deux semaines. La CES a également exigé la mise en place
+       d'un balisage complet du béton encore frais, afin d'empêcher le passage des piétons, des
+       véhicules et des animaux durant la phase de séchage.</p>
+
+    <h3>3.5 Accès à l'eau potable — constat transversal aux trois Marchés</h3>
+    <p>La CES relève une problématique transversale d'accès à l'eau potable sur l'ensemble des trois
+       Marchés, affectant tant le personnel ouvrier des Groupements que le personnel de terrain de
+       l'OREPA-Ouest présent sur les sites. Cette carence, qui touche directement aux conditions de
+       dignité et de santé au travail, appelle une action corrective rapide de la part des Groupements
+       concernés.</p>
+
+    <h3>3.6 Constat majeur transversal aux trois Marchés</h3>
+    <p>Le constat le plus préoccupant relevé par la Cellule concerne l'absence totale de sensibilisation
+       des Groupements auprès des résidents riverains des sites d'exécution des travaux. Cette carence,
+       qui traduit un déficit structurel d'engagement des parties prenantes, engendre des plaintes
+       incessantes de la part des résidents, notamment quant à la longueur des journées de travaux et
+       aux nuisances qui en découlent.</p>
+
+    <p class="nb"><strong>NB :</strong> Pour l'ensemble des trois Marchés, la CES constate une défaillance généralisée en
+       matière d'équipements de protection individuelle (EPI). Sont notamment relevés : l'absence de
+       lunettes de protection ; l'absence de cache-nez malgré la présence constante de nuages de
+       poussière ; l'absence de bottes ; des gilets de sécurité épuisés et hors d'usage ; l'absence de
+       casques de protection ; ainsi que l'absence de casques anti-bruit pour les opérateurs de
+       marteaux-piqueurs et les opérateurs de pelles rétrocaveuses (backhoe-loaders). Ce constat relève
+       directement des normes de santé et sécurité au travail (HST) inhérentes à tout plan de gestion
+       environnementale et sociale (PGES).</p>
+
+    <!-- ---------- IV. Mesures prises par la CES ---------- -->
+    <h2>IV. Mesures prises par la CES</h2>
+    <ul>
+      <li><strong>Marché J :</strong> entame de nouvelles démarches auprès des leaders des plateaux 3 et 4 de
+          Carradeux pour l'identification d'espaces alternatifs destinés aux kiosques ; implantation
+          effective du kiosque du plateau 04 ; rappel formel au responsable environnemental et
+          social du Groupement quant au respect du temps de pause réglementaire des ouvriers.</li>
+      <li><strong>Marché K :</strong> interventions répétées auprès de TEMPO Construction pour exiger le respect
+          des délais d'évacuation des déblais ; démarches auprès du responsable social pour le
+          rétablissement de l'ordre sur le chantier.</li>
+      <li><strong>Marché M :</strong> patrouilles menées sur l'ensemble des sites pour documenter les
+          manquements en matière d'EPI et de sécurité routière.</li>
+      <li><strong>Village des Fleurs :</strong> facilitation d'échanges entre les ingénieurs du Groupement IMCO-
+          COTASA et les membres du Comité du Village des Fleurs, ayant abouti à la résolution
+          du différend sur le choix entre cunette et caniveau ; ordre immédiat de nettoyage du site
+          et de balisage complet du béton frais à l'achèvement du bétonnage, le 07 juillet 2026.</li>
+    </ul>
+
+    <!-- ---------- V. Recommandations ---------- -->
+    <h2>V. Recommandations</h2>
+    <ul>
+      <li>Exiger du Groupement TEMPO Construction l'évacuation immédiate des déblais à Puits-
+          Blain 04 et 20, ainsi que la sécurisation de la tranchée ouverte à Puits-Blain 20.</li>
+      <li>Exiger des deux Groupements le respect strict du port des EPI par l'ensemble du
+          personnel, avec rappels formels des responsables sociaux à leurs équipes.</li>
+      <li>Exiger la fermeture ou la signalisation adéquate des tranchées ouvertes à Cassagnol 26 et
+          sur la rue Les Collines.</li>
+      <li>Renforcer l'encadrement et la communication au sein de l'équipe de terrain du
+          Groupement IMCO-COTASA.</li>
+      <li>Accélérer l'identification d'espaces appropriés à Carradeux pour les kiosques des plateaux
+          3 et 4.</li>
+      <li>Exiger de tous les Groupements la mise en place immédiate d'un programme structuré de
+          sensibilisation et d'engagement communautaire auprès des résidents riverains, incluant
+          l'information préalable sur la durée et la nature des travaux.</li>
+      <li>Exiger le renouvellement complet et immédiat des EPI sur les trois Marchés : lunettes de
+          protection, cache-nez, bottes, gilets de sécurité, casques de protection et casques anti-
+          bruit pour les opérateurs de marteaux-piqueurs et de backhoe-loaders.</li>
+      <li>Formaliser un mécanisme de gestion des plaintes (MGP) accessible aux riverains, à
+          l'image du cas de M. Daniel MOÏSE, afin de garantir un traitement traçable et diligent
+          des doléances communautaires.</li>
+      <li>Exiger de tous les Groupements la garantie d'un accès permanent à l'eau potable pour
+          l'ensemble des ouvriers sur chantier, ainsi que pour le personnel de terrain de l'OREPA-
+          Ouest, et le respect systématique des temps de pause réglementaires sur les trois Marchés.</li>
+      <li>Maintenir, sur l'ensemble des zones de bétonnage récemment achevées, un balisage
+          complet et un nettoyage diligent des abords, à l'image des mesures ordonnées au Village
+          des Fleurs.</li>
+    </ul>
+
+    <!-- ---------- VI. Autres points ---------- -->
+    <h2>VI. Autres points</h2>
+
+    <h3>6.1 Rappel sur la période cyclonique</h3>
+    <p>La période allant de juin à novembre est baptisée période cyclonique. La CES tient à faire ce
+       rappel important à l'attention de tous les Groupements travaillant sur les trois Marchés J, K et
+       M. Dans ce contexte, le respect des délais d'évacuation des déblais revêt une importance capitale
+       pour la CES, de même que le respect des délais de fermeture des tranchées, ces éléments
+       constituant des facteurs de risque accrus en cas d'intempéries et relevant directement d'une
+       logique de résilience climatique des chantiers.</p>
+
+    <h3>6.2 Problème de nettoyage au Marché K</h3>
+    <p>La question du nettoyage demeure problématique sur le Marché K, particulièrement à Puits-
+       Blain 04 et à Puits-Blain 20.</p>
+
+    <!-- ---------- VII. Conclusion ---------- -->
+    <h2>VII. Conclusion</h2>
+    <p>Au terme de cette semaine d'évaluation, la CES constate que des manquements significatifs
+       persistent sur les trois Marchés visités, notamment en matière de gestion des déblais, de sécurité
+       (EPI) et de circulation. Ces constats convergent vers un même enjeu : le renforcement de la
+       gouvernance environnementale et sociale des chantiers, articulée autour de trois axes
+       prioritaires — la conformité technique, la sécurité au travail et l'engagement des communautés
+       riveraines. La CES poursuivra son suivi rapproché auprès des Groupements concernés afin que
+       le Plan de Gestion Environnementale et Sociale (PGES) et le Cadre de Gestion
+       Environnementale et Sociale (CGES) soient scrupuleusement respectés, conformément aux
+       dispositions de la DINEPA et de la BID.</p>
+
+    <p class="signature-footer">CES — OREPA-Ouest</p>
+
+  </section>
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les boutons d'édition, d'import de photos et d'impression.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

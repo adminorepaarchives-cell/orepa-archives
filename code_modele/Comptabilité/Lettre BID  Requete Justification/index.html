@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lettre BID — Requête Justification de fonds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Lettre BID — Requête 187</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft"   title="Aligner à gauche">Gauche</button>
+    <button type="button" data-cmd="justifyCenter" title="Centrer">Centre</button>
+    <button type="button" data-cmd="justifyRight"  title="Aligner à droite">Droite</button>
+    <button type="button" data-cmd="justifyFull"   title="Justifier (Ctrl+J)">Justifier</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Tout le document est modifiable. Sélectionnez du texte puis <b>B</b>/<b>I</b>/<b>U</b>,
+    changez la police, la taille, l'alignement ou justifiez le texte.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <p class="ref-top">
+    <span>No.dinepa/dg/12-08-26/xxxx</span>
+    <span>Pétion Ville, le 12 août 2026</span>
+  </p>
+
+  <p class="dest">
+    <strong>Madame Corinne CATHALA</strong><br>
+    Représentante Résidente<br>
+    Banque Interaméricaine de Développement (BID)<br>
+    En ses Bureaux
+  </p>
+
+  <p class="via">
+    <strong>Via</strong><br>
+    <strong>Mr Wisly PROSPERE</strong><br>
+    Spécialiste Senior en Eau Potable et Assainissement<br>
+    BID-Haïti
+  </p>
+
+  <p class="objet">
+    <strong>Objet :</strong> Transmission de requête de justification de fonds
+  </p>
+
+  <p class="ref">
+    <em><strong>Réf :</strong> Accord de don &lt;&lt;DON 4353/HAL1103: Requête No.187<br>
+    Opération No.4353/GR-HA</em>
+  </p>
+
+  <p><strong>Madame la Représentante Résidente,</strong></p>
+
+  <p>
+    La Direction Nationale de l'Eau Potable et de l'Assainissement (DINEPA)
+    vous présente ses compliments, dans le cadre des activités du programme
+    financé par l'Accord de Don Non Remboursable 4353/GR-HA de la BID, a
+    l'honneur de vous transmettre une (1) requête de justification de fonds
+    totalisant un montant de
+    <strong>Cent Trente Huit Mille Neuf Cent Vingt Sept &amp; 73/100 Dollars Américains (USD 138,927.73)</strong>
+    pour le mois de juillet 2026.
+  </p>
+
+  <!-- ===== Tableau récapitulatif ===== -->
+  <table class="info-table">
+    <colgroup>
+      <col style="width:22%">
+      <col style="width:18%">
+      <col style="width:24%">
+      <col style="width:36%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Programme</th>
+        <th>No. Requête</th>
+        <th>Bénéficiaire</th>
+        <th>Montant</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>4353/GR-HA</td>
+        <td>187</td>
+        <td>DINEPA</td>
+        <td>USD 138,927.73</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    La Direction Générale de la DINEPA saisit l'occasion pour vous
+    renouveler, <strong>Madame la Représentante Résidente</strong>,
+    l'expression de ses civilités et de ses salutations distinguées.
+  </p>
+
+  <p class="signature">
+    <strong>Théophil OSTINVIL, Ing</strong><br>
+    Directeur Général DINEPA
+  </p>
+
+  <p class="footer">PA/dl</p>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

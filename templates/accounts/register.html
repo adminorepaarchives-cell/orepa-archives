@@ -1,0 +1,454 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-slate-100 dark:bg-slate-900">
+<!--
+  Formulaire d'inscription central du système.
+  Il sert à enregistrer un nouveau demandeur, à collecter son information de bureau,
+  à capturer sa signature et à soumettre une demande de validation auprès du Super-Admin.
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" href="{% static 'images/logo_orepa.png' %}" type="image/png">
+    <title>Inscription au portail - OREPA-Archives</title>
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+    <script>
+        if (localStorage.getItem('orepa_dark_mode') === 'true') {
+            document.documentElement.classList.add('dark');
+        }
+        const savedFontSize = localStorage.getItem('orepa_font_size') || 'normal';
+        if (savedFontSize === 'small') document.documentElement.style.fontSize = '14px';
+        else if (savedFontSize === 'large') document.documentElement.style.fontSize = '18px';
+        else document.documentElement.style.fontSize = '16px';
+    </script>
+    <style>
+        :root {
+            --orepa-primary: #38bdf8;
+            --orepa-secondary: #0F172A;
+            --orepa-surface: #f8fafc;
+            --orepa-surface-strong: #e2e8f0;
+            --orepa-card: #ffffff;
+            --orepa-border: rgba(15, 23, 42, 0.12);
+            --orepa-text: #0f172a;
+            --orepa-text-soft: #475569;
+            --orepa-ring: rgba(17, 17, 132, 0.18);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--orepa-surface);
+            color: var(--orepa-text);
+        }
+
+        .dark body {
+            background: #020817;
+        }
+
+        .orepa-btn-primary {
+            background: var(--orepa-primary);
+            border-color: var(--orepa-primary);
+            color: #111827;
+            border-radius: 0.8rem;
+            box-shadow: 0 10px 24px rgba(17, 17, 132, 0.18);
+        }
+
+        .orepa-btn-primary:hover {
+            background: #0d0d6b;
+            border-color: #0d0d6b;
+        }
+
+        .orepa-btn-primary:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(17, 17, 132, 0.18);
+        }
+
+        .dark .bg-white,
+        .dark .bg-slate-800,
+        .dark .bg-slate-900,
+        .dark .bg-slate-700 {
+            background-color: #0f172a !important;
+        }
+
+        .dark .text-slate-900,
+        .dark .text-slate-800,
+        .dark .text-slate-700,
+        .dark .text-slate-600,
+        .dark .text-slate-500,
+        .dark .text-slate-400,
+        .dark .text-slate-300 {
+            color: #e2e8f0 !important;
+        }
+
+        .dark input,
+        .dark select,
+        .dark textarea {
+            background-color: #020817 !important;
+            color: #f8fafc !important;
+            border-color: rgba(148, 163, 184, 0.35) !important;
+        }
+
+        .dark .border-slate-200,
+        .dark .border-slate-700 {
+            border-color: rgba(148, 163, 184, 0.35) !important;
+        }
+
+        @media (max-width: 639px) {
+            .auth-page {
+                min-height: 100vh;
+                min-height: 100dvh;
+                padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+            }
+
+            .auth-page input,
+            .auth-page select,
+            .auth-page textarea {
+                min-height: 2.75rem;
+                font-size: 16px;
+            }
+
+            .auth-page button {
+                min-height: 2.75rem;
+                touch-action: manipulation;
+            }
+
+            #regCanvas {
+                width: 100%;
+                max-width: 450px;
+                height: auto;
+                touch-action: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'css/auth-pages.css' %}">
+    {% if recaptcha_enabled %}<script src="https://www.google.com/recaptcha/api.js" async defer></script>{% endif %}
+</head>
+<body class="auth-page min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-100 dark:bg-slate-900 font-sans">
+
+    <main class="auth-stage auth-signup">
+
+        <aside class="auth-welcome">
+            <div class="auth-welcome-inner">
+                <div class="auth-brand-kicker"><img class="auth-brand-mark" src="{% static 'images/logo_orepa.png' %}" alt=""><span>OREPA-Ouest · DINEPA</span></div>
+                <h2>Ouvrons la <em>première page.</em></h2>
+                <p>Créez une demande d’accès nominative. L’administrateur des archives examinera votre inscription et vous informera de sa décision par courriel.</p>
+                <div class="auth-welcome-note">Un compte pour vos outils et archives de bureau</div>
+            </div>
+        </aside>
+        
+        <div class="auth-form-panel bg-white dark:bg-slate-800 p-8 md:p-10 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-xl space-y-6">
+            
+            <!-- Logo Header Officiel OREPA-Ouest -->
+            <div class="text-center space-y-3">
+                <div class="inline-flex items-center justify-center bg-white rounded-xl p-2 shadow-md border border-slate-200 dark:border-slate-700 mx-auto">
+                    <img src="{% static 'images/logo_orepa.png' %}" alt="Logo OREPA-Ouest" class="h-12 w-auto object-contain">
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Inscription au portail</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Création de compte pour l'accès aux archives</p>
+                </div>
+            </div>
+
+            <!-- ENCADRÉ D'INFORMATION -->
+            <div class="bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800 rounded-xl p-4 flex items-start gap-3 text-xs text-sky-900 dark:text-sky-200">
+                <div class="w-5 h-5 rounded-full bg-sky-700 text-white flex items-center justify-center flex-shrink-0 font-bold text-xs mt-0.5">
+                    i
+                </div>
+                <p class="leading-relaxed">
+                    Votre demande d'inscription doit être signée et approuvée par l'Administrateur des Archives. Une fois votre compte validé, vous pourrez vous connecter avec votre identifiant et votre code d'accès.
+                </p>
+            </div>
+
+            <!-- MESSAGES FLASH -->
+            {% if messages %}
+            <div class="space-y-2">
+                {% for message in messages %}
+                <div class="p-3 rounded-xl text-xs font-semibold shadow-sm {% if message.tags == 'error' %}bg-red-50 text-red-800 border border-red-200{% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- FORMULAIRE D'INSCRIPTION -->
+            <form method="POST" enctype="multipart/form-data" class="space-y-5" onsubmit="captureRegistrationSignature()">
+                {% csrf_token %}
+                <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+                    <label for="registration-website">Ne pas remplir</label>
+                    <input id="registration-website" type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <input type="hidden" name="signature_user_b64" id="signature_user_b64">
+                
+                {% if form.non_field_errors %}
+                <div class="p-3 bg-red-50 text-red-700 text-xs rounded-lg border border-red-200">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+                {% if recaptcha_enabled %}
+                <div class="space-y-2">
+                    <div class="g-recaptcha" data-sitekey="{{ recaptcha_site_key }}"></div>
+                </div>
+                {% endif %}
+
+                <!-- Row 1: Nom & Prénoms (POINT 10) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Nom <span class="text-red-600">*</span></label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}
+                        <p class="text-[11px] text-red-600 dark:text-red-400">{{ form.last_name.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Prénoms <span class="text-red-600">*</span></label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}
+                        <p class="text-[11px] text-red-600 dark:text-red-400">{{ form.first_name.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Row 2: Email professionnel & Fonction / Titre -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label for="id_email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Adresse courriel professionnelle <span class="text-red-600">*</span></label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <input type="email" id="id_email" name="email" value="{{ form.email.value|default:'' }}" maxlength="254" autocomplete="email" inputmode="email" required placeholder="nom@organisation.org" class="w-full pl-9 pr-3 py-2.5 text-xs bg-slate-100/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all">
+                        </div>
+                        <p class="text-[10px] text-slate-600">Utilisez une adresse courriel valide à laquelle vous avez accès. Elle doit être unique.</p>
+                        {% if form.email.errors %}
+                        <p class="text-[11px] text-red-600 dark:text-red-400">{{ form.email.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Fonction / Titre <span class="text-red-600">*</span></label>
+                        <input type="text" name="fonction" value="{{ form.fonction.value|default:'' }}" required placeholder="ex. Ingénieur civil" class="w-full px-3 py-2.5 text-xs bg-slate-100/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all">
+                        <p class="text-[10px] text-slate-400">Ex. Avocat(e), Assistant(e), Ingénieur civil...</p>
+                        {% if form.fonction.errors %}
+                        <p class="text-[11px] text-red-600 dark:text-red-400">{{ form.fonction.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Row 3: Date d'affectation & Bureau d'affectation -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Date d'affectation <span class="text-red-600">*</span></label>
+                        {{ form.date_affectation }}
+                        {% if form.date_affectation.errors %}
+                        <p class="text-[11px] text-red-600 dark:text-red-400">{{ form.date_affectation.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Bureau d'affectation <span class="text-red-600">*</span></label>
+                        {{ form.bureau }}
+                        {% if form.bureau.errors %}
+                        <p class="text-[11px] text-red-600 dark:text-red-400">{{ form.bureau.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div id="coordonnateurField" class="hidden rounded-xl border border-cyan-200 bg-cyan-50/70 p-3.5 dark:border-cyan-900 dark:bg-cyan-950/30">
+                    <label for="id_est_coordonnateur" class="flex cursor-pointer items-start gap-3 text-xs text-slate-700 dark:text-slate-200">
+                        {{ form.est_coordonnateur }}
+                        <span>
+                            <span class="block font-bold">Je suis le coordonnateur de la Cellule de Supervision (CCS)</span>
+                            {% if form.est_coordonnateur.errors %}<span class="mt-1 block text-[11px] text-red-600">{{ form.est_coordonnateur.errors.0 }}</span>{% endif %}
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Row 4: Code d'accès -->
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Code d'accès <span class="text-red-600">*</span></label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <input type="password" name="code_acces" required placeholder="••••••••" class="w-full pl-9 pr-3 py-2.5 text-xs bg-slate-100/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all">
+                    </div>
+                    <ul class="mt-1 list-disc list-inside space-y-0.5 font-sans text-[10px] italic leading-relaxed text-red-600 dark:text-red-400">
+                        <li>Votre mot de passe ne peut pas trop ressembler à vos autres informations personnelles.</li>
+                        <li>Votre mot de passe doit contenir au minimum 8 caractères.</li>
+                        <li>Votre mot de passe ne peut pas être un mot de passe couramment utilisé.</li>
+                        <li>Votre mot de passe ne peut pas être entièrement numérique.</li>
+                    </ul>
+                    {% if form.code_acces.errors %}
+                    <p class="font-sans text-[10px] italic text-red-600 dark:text-red-400">{{ form.code_acces.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- SECTION SIGNATURE DU DEMANDEUR -->
+                <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-700">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                            <span>Signature du demandeur</span>
+                        </label>
+                    </div>
+
+                    <!-- Onglets Mode Signature -->
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <button type="button" onclick="setRegSigMode('canvas')" id="btnSigCanvas" style="background-color: #7dd3fc; color: #0c4a6e;" class="px-3 py-1.5 rounded-lg font-bold transition-all">
+                            Dessiner à l'écran
+                        </button>
+                        <button type="button" onclick="setRegSigMode('upload')" id="btnSigUpload" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold transition-all">
+                            Importer une signature
+                        </button>
+                    </div>
+
+                    <!-- Option 1 : Dessin Canvas bleu eau -->
+                    <div id="boxRegCanvas" class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] text-slate-400">Dessinez avec votre souris ou votre doigt :</span>
+                            <button type="button" onclick="clearRegCanvas()" class="text-[10px] text-red-500 font-semibold hover:underline">Effacer</button>
+                        </div>
+                        <div class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-900 p-1 flex justify-center">
+                            <canvas id="regCanvas" width="450" height="110" class="cursor-crosshair bg-white dark:bg-slate-800 rounded-lg shadow-inner"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Option 2 : Téléversement d'image depuis l'ordinateur (POINT 11: Elimination fond sans alterer l'ecriture) -->
+                    <div id="boxRegUpload" class="hidden space-y-1.5">
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                            Sélectionnez une image de votre signature sur votre ordinateur. Le format doit être PNG, JPG ou JPEG. Assurez-vous que l'image est claire et lisible.
+                        </p>
+                        <input type="file" name="signature_user_file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-900 hover:file:bg-blue-100">
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                        <a data-auth-transition href="{% url 'login' %}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-900 dark:text-blue-300 hover:underline transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                        <span>Retour à la connexion</span>
+                    </a>
+
+                    <button type="submit" class="orepa-btn orepa-btn-primary inline-flex items-center gap-2">
+                        <span>Soumettre la demande</span>
+                        <svg class="w-1 h-2" fill="none" ><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+
+            </form>
+
+            <nav class="pt-2 text-center text-xs text-slate-600 dark:text-slate-300" aria-label="Informations légales">
+                <a class="underline" href="{% url 'privacy' %}">Confidentialité</a>
+                <span aria-hidden="true"> · </span>
+                <a class="underline" href="{% url 'terms' %}">Conditions d’utilisation</a>
+            </nav>
+
+        </div>
+
+    </main>
+
+    <script>
+    (() => {
+        const bureauSelect = document.getElementById('id_bureau');
+        const coordinatorOption = document.getElementById('coordonnateurField');
+        const coordinatorCheckbox = document.getElementById('id_est_coordonnateur');
+        if (!bureauSelect || !coordinatorOption || !coordinatorCheckbox) return;
+        const syncCoordinatorOption = () => {
+            const selectedText = bureauSelect.selectedOptions[0]?.textContent || '';
+            const isSupervision = selectedText.toLowerCase().includes('cellule de supervision');
+            coordinatorOption.classList.toggle('hidden', !isSupervision);
+            if (!isSupervision) coordinatorCheckbox.checked = false;
+        };
+        bureauSelect.addEventListener('change', syncCoordinatorOption);
+        syncCoordinatorOption();
+    })();
+
+        let rCanvas, rCtx, rDrawing = false;
+        let activeMode = 'canvas';
+
+        window.onload = function() {
+            rCanvas = document.getElementById('regCanvas');
+            if (rCanvas) {
+                rCtx = rCanvas.getContext('2d');
+                rCtx.strokeStyle = '#0369a1';
+                rCtx.lineWidth = 2.5;
+                rCtx.lineCap = 'round';
+                clearRegCanvas();
+
+                rCanvas.onmousedown = (e) => { rDrawing = true; rCtx.beginPath(); const point = getRegCanvasPoint(e); rCtx.moveTo(point.x, point.y); };
+                rCanvas.onmousemove = (e) => { if (rDrawing) { const point = getRegCanvasPoint(e); rCtx.lineTo(point.x, point.y); rCtx.stroke(); } };
+                rCanvas.onmouseup = () => { rDrawing = false; };
+                rCanvas.onmouseleave = () => { rDrawing = false; };
+
+                rCanvas.ontouchstart = (e) => {
+                    e.preventDefault();
+                    rDrawing = true; rCtx.beginPath();
+                    const point = getRegCanvasPoint(e.touches[0]);
+                    rCtx.moveTo(point.x, point.y);
+                };
+                rCanvas.ontouchmove = (e) => {
+                    if (rDrawing) {
+                        e.preventDefault();
+                        const point = getRegCanvasPoint(e.touches[0]);
+                        rCtx.lineTo(point.x, point.y);
+                        rCtx.stroke();
+                    }
+                };
+                rCanvas.ontouchend = () => { rDrawing = false; };
+            }
+        };
+
+        function getRegCanvasPoint(event) {
+            const rect = rCanvas.getBoundingClientRect();
+            return {
+                x: (event.clientX - rect.left) * rCanvas.width / rect.width,
+                y: (event.clientY - rect.top) * rCanvas.height / rect.height
+            };
+        }
+
+        function setRegSigMode(mode) {
+            activeMode = mode;
+            const bCanvas = document.getElementById('btnSigCanvas');
+            const bUpload = document.getElementById('btnSigUpload');
+            const boxCanvas = document.getElementById('boxRegCanvas');
+            const boxUpload = document.getElementById('boxRegUpload');
+
+            if (mode === 'canvas') {
+                boxCanvas.classList.remove('hidden');
+                boxUpload.classList.add('hidden');
+                bCanvas.style.backgroundColor = "#7dd3fc";
+                bCanvas.style.color = "#0c4a6e";
+                bCanvas.className = "px-3 py-1.5 rounded-lg font-bold transition-all";
+                bUpload.style.backgroundColor = "";
+                bUpload.style.color = "";
+                bUpload.className = "px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold transition-all";
+            } else {
+                boxUpload.classList.remove('hidden');
+                boxCanvas.classList.add('hidden');
+                bUpload.style.backgroundColor = "#7dd3fc";
+                bUpload.style.color = "#0c4a6e";
+                bUpload.className = "px-3 py-1.5 rounded-lg font-bold transition-all";
+                bCanvas.style.backgroundColor = "";
+                bCanvas.style.color = "";
+                bCanvas.className = "px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold transition-all";
+            }
+        }
+
+        function clearRegCanvas() {
+            if (rCtx && rCanvas) {
+                rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
+                rCtx.fillStyle = "#FFFFFF";
+                rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
+                rCtx.strokeStyle = '#0369a1';
+            }
+        }
+
+        function captureRegistrationSignature() {
+            if (activeMode === 'canvas' && rCanvas) {
+                document.getElementById('signature_user_b64').value = rCanvas.toDataURL('image/png');
+            }
+        }
+    </script>
+    <script defer src="{% static 'js/auth-transition.js' %}"></script>
+
+</body>
+</html>

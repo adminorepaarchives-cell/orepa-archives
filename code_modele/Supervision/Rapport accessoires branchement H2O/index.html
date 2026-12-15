@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport de visite — H2O – B METERS — OREPA Ouest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS (non imprimée) ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Rapport de visite — H2O B METERS</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-color" title="Couleur des grands titres">
+      Couleur titres
+      <input type="color" id="titleColor" value="#1a3a6e">
+    </label>
+
+    <label class="tb-color" title="Couleur du texte sélectionné">
+      Couleur texte
+      <input type="color" id="textColor" value="#000000">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+    <label class="tb-inline">
+      Lignes
+      <input type="number" id="tblRows" min="1" max="40" value="3">
+    </label>
+    <label class="tb-inline">
+      Colonnes
+      <input type="number" id="tblCols" min="1" max="15" value="3">
+    </label>
+    <button type="button" id="btnCreateTable" class="tb-primary">+ Créer au curseur</button>
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne</button>
+    <button type="button" id="btnDelRow" class="tb-secondary">− Ligne</button>
+    <button type="button" id="btnDelCol" class="tb-secondary">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeRight" class="tb-merge">⇄ Fusionner droite</button>
+    <button type="button" id="btnMergeDown"  class="tb-merge">⇅ Fusionner bas</button>
+    <button type="button" id="btnMergeSelection" class="tb-merge">▣ Fusionner sélection</button>
+    <button type="button" id="btnSplitCell" class="tb-merge">▢ Fractionner</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Image :</span>
+
+    <label class="btn-file">
+      + Image simple
+      <input type="file" accept="image/*" id="inlineImgInput">
+    </label>
+
+    <button type="button" id="btnInsertFigBlock" class="tb-primary">
+      + Insérer bloc image + légende
+    </button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteImg" class="tb-danger">− Supprimer l'image sélectionnée</button>
+  </div>
+
+  <div class="tb-hint">
+    Placez le curseur à l'endroit voulu puis cliquez <b>+ Créer au curseur</b> ou <b>+ Insérer bloc image + légende</b> :
+    l'élément apparaîtra exactement à cet endroit. La croix rouge d'un bloc supprime tout le bloc.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT (tout est éditable) ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===================================================== -->
+  <!-- =============== PAGE DE GARDE ======================= -->
+  <!-- ===================================================== -->
+  <section class="cover">
+
+    <div class="cover-body">
+
+      <p class="cover-field"><span class="meta-label">Intitulé de l'affaire :</span></p>
+      <p class="cover-title">
+        ACQUISITION ET LIVRAISON DE MATERIELS ET D'ACCESSOIRES
+        HYDRAULIQUES POUR 26 000 BRANCHEMENTS
+      </p>
+
+      <p class="cover-field"><span class="meta-label">Maîtrise d'œuvre Supervision travaux :</span>
+        OREPA OUEST</p>
+
+      <table class="cover-info">
+        <tbody>
+          <tr><td class="ci-lbl">B-AOI-NO.01-01/21 :</td>
+              <td class="ci-val">GROUPEMENT H2O – B METERS</td></tr>
+          <tr><td class="ci-lbl">N° DE PROGRAMME :</td>
+              <td class="ci-val">EAU ET ASSAINISSEMENT A PORT-AU-PRINCE III, DON 4353/GR-HA</td></tr>
+          <tr><td class="ci-lbl">N° CONTRAT :</td>
+              <td class="ci-val">B-AOI-NO.01-01/21</td></tr>
+        </tbody>
+      </table>
+
+      <h1 class="doc-title">RAPPORT DE VISITE</h1>
+
+      <!-- ============ Bandeau : date + petit tableau jaune 4 colonnes ============ -->
+      <table class="cover-dates">
+        <tbody>
+          <tr>
+            <td class="cd-lbl">Date de la visite : Mai 2023</td>
+            <td class="cd-ref-cell">
+              <table class="ref-mini">
+                <tbody>
+                  <tr>
+                    <td class="ref-mini-cell">R</td>
+                    <td class="ref-mini-cell">D</td>
+                    <td class="ref-mini-cell">V</td>
+                    <td class="ref-mini-cell">0001 A</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="ref-mini-label">Référence du document</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="cover-ouvrage">
+        <tbody>
+          <tr>
+            <td class="co-lbl">DESIGNATION DE L'OUVRAGE :</td>
+            <td class="co-val">Acquisition et Livraison de Matériels et d'Accessoires Hydraulique</td>
+          </tr>
+          <tr>
+            <td class="co-lbl">SOUS DETAIL DE L'OUVRAGE :</td>
+            <td class="co-val">Fourniture pour la pose de 26 000 Branchements</td>
+          </tr>
+          <tr>
+            <td class="co-lbl">LIEU DE LA VISITE :</td>
+            <td class="co-val">CTE-RMPP</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- =============== CORPS DU RAPPORT ==================== -->
+  <!-- ===================================================== -->
+  <section class="content">
+
+    <h2>1. CONSTATATIONS</h2>
+
+    <p>Rapport d'acquisition et de livraison de Matériels et d'Accessoires Hydrauliques pour la
+       réalisation de 26 000 branchements.</p>
+
+    <ul class="lot-list">
+      <li><strong>Lot 1 :</strong> Branchement et accessoires</li>
+      <li><strong>Lot 2 :</strong> Compteur et accessoires</li>
+      <li><strong>Lot 3 :</strong> Matériels</li>
+    </ul>
+
+    <p><strong>Début de livraison des fournitures :</strong> le 04 Avril 2023</p>
+
+    <p>L'entreposage des conduites et accessoires en PEHD a été fait de façon non-conforme avec les
+       règles et méthodologie pour le stockage des pièces et accessoires puisqu'elles sont installées
+       et exposées en plein air.</p>
+
+    <p><strong>Caractéristique des conduites :</strong> RENO PE 100 ISO 4427 UNI EN 12201, PN 16 SDR —
+       Marque : SDR 11 ISO, Apolo, B – METERS — Pays de provenance : Italie.</p>
+
+    <!-- ---------- Annexe 1 ---------- -->
+    <p class="annexe-title">Annexe 1</p>
+
+    <!-- Bloc image + légende insérable : le premier est déjà en place -->
+    <div class="fig-block" contenteditable="false">
+      <div class="fig-box">
+        <label class="fig-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-fig-input>
+        </label>
+        <img alt="" hidden>
+        <button type="button" class="fig-delete no-print" title="Supprimer ce bloc image">×</button>
+      </div>
+      <p class="fig-caption" contenteditable="true">Photo 1 à 3 : Démarquation des accessoires</p>
+    </div>
+
+    <!-- ---------- Annexe 2 (page suivante) ---------- -->
+    <p class="cte-title">Centre Technique d'Exploitation (CTE) — Région Métropolitaine de Port-au-Prince</p>
+
+    <div class="fig-block" contenteditable="false">
+      <div class="fig-box">
+        <label class="fig-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-fig-input>
+        </label>
+        <img alt="" hidden>
+        <button type="button" class="fig-delete no-print" title="Supprimer ce bloc image">×</button>
+      </div>
+      <p class="fig-caption" contenteditable="true">Photo 4 à 7 : Entreposage inadéquat des pièces &amp; accessoires par H2O – B – METERS au CTE-RMPP</p>
+    </div>
+
+    <!-- ---------- Actions ---------- -->
+    <h2>Actions</h2>
+    <ul class="actions-list">
+      <li>Les pièces et accessoires en PEHD doivent être stockés dans un endroit fermé afin d'éviter
+          des déformations pouvant être causées par le soleil ;</li>
+      <li>Le Groupement H2O – B – METERS doit remettre les fiches techniques des pièces et accessoires
+          au superviseur du magasin Julio Mahotière pour les suites utiles ;</li>
+      <li>Le Groupement doit s'accélérer avec la livraison des pièces afin de faire un inventaire complet.</li>
+    </ul>
+
+    <p class="annexe-note">
+      <strong>Veuillez trouver en annexe 2 :</strong> La quantité des pièces et accessoires dans les bons de
+      livraison signés et scellés par le CTE-RMPP pour la franchise 01 à 06, le tableau de franchises,
+      le certificat de réception et le contrat signé.
+    </p>
+
+    <!-- ---------- Tableau signatures ---------- -->
+    <table class="tbl sign-tbl">
+      <thead>
+        <tr>
+          <th>OREPA Ouest</th>
+          <th>NOM</th>
+          <th>VISA</th>
+          <th>Date : 25/05/2023</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sign-role">Supervision</td>
+          <td>Charles Mackenson Calixte, Ing. Sénior</td>
+          <td></td>
+          <td>25/05/2023</td>
+        </tr>
+        <tr>
+          <td class="sign-role">Supervision</td>
+          <td>Thélusma Karl-Eddy, Ing. Coordonnateur Cellule Supervision</td>
+          <td></td>
+          <td>25/05/2023</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

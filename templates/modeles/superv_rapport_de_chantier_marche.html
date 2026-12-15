@@ -1,0 +1,1566 @@
+<style>
+/* =========================================================
+   RAPPORT DE CHANTIER — MARCHÉ J — OREPA OUEST
+   ========================================================= */
+#model-holder-superv_rapport_de_chantier_marche {
+--title-color: #1a3a6e;
+  --accent:       #1a3a6e;
+  --muted:        #555;
+  --border:       #c9c9c9;
+  --page-bg:      #ffffff;
+  --body-bg:      #e9eef3;
+  --font-serif:   "Cambria", "Georgia", "Times New Roman", serif;
+  --font-sans:    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+#model-holder-superv_rapport_de_chantier_marche * {
+box-sizing: border-box;
+}
+#model-holder-superv_rapport_de_chantier_marche, #model-holder-superv_rapport_de_chantier_marche {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: var(--font-serif);
+  color: #111;
+}
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+#model-holder-superv_rapport_de_chantier_marche .toolbar {
+position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+  font-family: var(--font-sans);
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-row {
+display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-row-2 {
+margin-top: 8px;
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-title {
+font-weight: 700;
+  color: var(--accent);
+  margin-right: 6px;
+  font-size: 14px;
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-label {
+font-size: 12.5px;
+  color: #333;
+  font-weight: 600;
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-sep {
+display: inline-block;
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin: 0 6px;
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar button, #model-holder-superv_rapport_de_chantier_marche .toolbar .btn-file {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+  transition: background 0.15s, border-color 0.15s;
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar button:hover, #model-holder-superv_rapport_de_chantier_marche .toolbar .btn-file:hover {
+background: #eaf1fb;
+  border-color: #9bb4d6;
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar .tb-print {
+background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar .tb-print:hover {
+background: #102a52;
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar .tb-primary {
+background: #1a3a6e;
+  color: #fff;
+  border-color: #1a3a6e;
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar .tb-primary:hover {
+background: #102a52;
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar .tb-secondary {
+background: #eef3fa;
+  border-color: #9bb4d6;
+  color: #1a3a6e;
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar .tb-merge {
+background: #e9f5ec;
+  border-color: #7fb98a;
+  color: #1f5c2c;
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar .tb-merge:hover {
+background: #d8ecdd;
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar .tb-danger {
+background: #fdecec;
+  border-color: #e8b5b5;
+  color: #a01c1c;
+}
+#model-holder-superv_rapport_de_chantier_marche .toolbar .tb-danger:hover {
+background: #f9d9d9;
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-color {
+display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #333;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-color input[type="color"] {
+width: 26px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-inline {
+display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: #333;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-inline input[type="number"] {
+width: 46px;
+  padding: 3px 5px;
+  font-size: 12.5px;
+  font-family: inherit;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+}
+#model-holder-superv_rapport_de_chantier_marche .btn-file {
+position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+#model-holder-superv_rapport_de_chantier_marche .btn-file input[type="file"] {
+position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-hint {
+margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+#model-holder-superv_rapport_de_chantier_marche .tb-hint-inline {
+font-size: 11.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+/* =========================================================
+   DOCUMENT
+   ========================================================= */
+#model-holder-superv_rapport_de_chantier_marche #doc {
+--title-color: #1a3a6e;
+  background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 22mm 18mm 20mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  font-size: 12pt;
+  line-height: 1.55;
+  outline: none;
+}
+#model-holder-superv_rapport_de_chantier_marche #doc h1, #model-holder-superv_rapport_de_chantier_marche #doc h2, #model-holder-superv_rapport_de_chantier_marche #doc h3 {
+color: var(--title-color);
+}
+/* =========================================================
+   PAGE DE GARDE
+   ========================================================= */
+#model-holder-superv_rapport_de_chantier_marche .cover {
+page-break-after: always;
+  break-after: page;
+  min-height: 253mm;
+  display: flex;
+  flex-direction: column;
+}
+#model-holder-superv_rapport_de_chantier_marche .hdr-logos {
+display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+}
+#model-holder-superv_rapport_de_chantier_marche .hdr-logos .logo {
+max-height: 90px;
+  width: auto;
+  object-fit: contain;
+}
+#model-holder-superv_rapport_de_chantier_marche .hdr-logos .logo-dinepa {
+max-height: 95px;
+}
+#model-holder-superv_rapport_de_chantier_marche .hdr-logos .logo-orepa {
+max-height: 85px;
+}
+#model-holder-superv_rapport_de_chantier_marche .cover-#model-holder-superv_rapport_de_chantier_marche {
+flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 0 0;
+}
+#model-holder-superv_rapport_de_chantier_marche .cover-field {
+font-size: 12pt;
+  margin: 6px 0;
+  color: #222;
+}
+#model-holder-superv_rapport_de_chantier_marche .meta-label {
+font-weight: 700; color: #111;
+}
+#model-holder-superv_rapport_de_chantier_marche .cover-title {
+font-size: 14pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.45;
+  color: #1a3a6e;
+  margin: 6px 20px 12px;
+}
+#model-holder-superv_rapport_de_chantier_marche .cover-info, #model-holder-superv_rapport_de_chantier_marche .cover-dates, #model-holder-superv_rapport_de_chantier_marche .cover-ouvrage {
+width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 12px;
+  font-size: 11.5pt;
+}
+#model-holder-superv_rapport_de_chantier_marche .cover-info td, #model-holder-superv_rapport_de_chantier_marche .cover-dates td, #model-holder-superv_rapport_de_chantier_marche .cover-ouvrage td {
+border: 1px solid #333;
+  padding: 6px 10px;
+  vertical-align: middle;
+}
+#model-holder-superv_rapport_de_chantier_marche .cover-info .ci-lbl, #model-holder-superv_rapport_de_chantier_marche .cover-ouvrage .co-lbl {
+width: 38%;
+  font-weight: 700;
+  background: #f2f5fa;
+}
+/* ---------- Bandeau date (gauche) + référence (droite) ---------- */
+#model-holder-superv_rapport_de_chantier_marche .cover-dates .cd-lbl {
+width: 55%;
+  font-weight: 700;
+  font-size: 12pt;
+  text-align: center;
+  background: #f2f5fa;
+  color: #111;
+}
+#model-holder-superv_rapport_de_chantier_marche .cover-dates .cd-ref-cell {
+padding: 4px 6px;
+  text-align: center;
+  background: #ffffff;
+}
+/* ---------- Petit tableau jaune : 4 colonnes, 1 ligne ---------- */
+#model-holder-superv_rapport_de_chantier_marche .ref-mini {
+width: 100%;
+  border-collapse: collapse;
+  background: #FFE999;
+  font-size: 10.5pt;
+  font-family: var(--font-sans);
+}
+#model-holder-superv_rapport_de_chantier_marche .ref-mini td.ref-mini-cell {
+border: 1px solid #b8962e;
+  padding: 5px 6px;
+  text-align: center;
+  background: #FFE999;
+  color: #1a1a1a;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#model-holder-superv_rapport_de_chantier_marche .ref-mini td.ref-mini-value {
+font-weight: 700;
+  font-size: 11pt;
+  color: #1a3a6e;
+  letter-spacing: 1px;
+  background: #FFE999;
+}
+#model-holder-superv_rapport_de_chantier_marche .doc-title {
+font-size: 26pt;
+  text-align: center;
+  letter-spacing: 2px;
+  margin: 28px 0;
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding: 20px 8px;
+  color: var(--title-color);
+}
+/* =========================================================
+   CORPS DU RAPPORT
+   ========================================================= */
+#model-holder-superv_rapport_de_chantier_marche .content {
+padding-top: 4mm;
+}
+#model-holder-superv_rapport_de_chantier_marche .content h2 {
+font-size: 14pt;
+  margin: 26px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(26,58,110,0.25);
+  page-break-after: avoid;
+}
+#model-holder-superv_rapport_de_chantier_marche .content h3 {
+font-size: 12.5pt;
+  margin: 20px 0 8px;
+  page-break-after: avoid;
+}
+#model-holder-superv_rapport_de_chantier_marche .content p {
+margin: 0 0 10px;
+  text-align: justify;
+  hyphens: auto;
+}
+#model-holder-superv_rapport_de_chantier_marche .content ul, #model-holder-superv_rapport_de_chantier_marche .content ol {
+margin: 8px 0 14px 22px;
+  padding-left: 12px;
+}
+#model-holder-superv_rapport_de_chantier_marche .content li {
+margin-bottom: 6px; text-align: justify;
+}
+#model-holder-superv_rapport_de_chantier_marche .avancement li {
+list-style: none;
+}
+#model-holder-superv_rapport_de_chantier_marche .avancement {
+margin-left: 0; padding-left: 0;
+}
+#model-holder-superv_rapport_de_chantier_marche .total-line {
+margin: 10px 0 18px;
+  font-weight: 600;
+  color: #1a3a6e;
+}
+#model-holder-superv_rapport_de_chantier_marche .cte-title {
+text-align: center;
+  font-size: 13pt;
+  margin: 30px 0 14px;
+  padding: 8px;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+/* ---------- Tableaux génériques ---------- */
+#model-holder-superv_rapport_de_chantier_marche #doc table.tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 18px;
+  font-size: 11pt;
+  page-break-inside: avoid;
+}
+#model-holder-superv_rapport_de_chantier_marche #doc table.tbl th, #model-holder-superv_rapport_de_chantier_marche #doc table.tbl td {
+border: 1px solid #333;
+  padding: 6px 8px;
+  text-align: center;
+  vertical-align: middle;
+  min-width: 40px;
+}
+#model-holder-superv_rapport_de_chantier_marche #doc table.tbl thead th {
+background: #e7eef7;
+  font-weight: 700;
+  color: #1a3a6e;
+}
+#model-holder-superv_rapport_de_chantier_marche #doc table.tbl tbody tr:nth-child(even) td {
+background: #fafbfd;
+}
+#model-holder-superv_rapport_de_chantier_marche .sign-tbl .sign-role {
+background: #f2f5fa;
+  font-weight: 600;
+  color: #1a3a6e;
+  width: 18%;
+}
+#model-holder-superv_rapport_de_chantier_marche .sign-tbl td {
+height: 46px;
+}
+/* =========================================================
+   BLOCS IMAGE + LÉGENDE
+   ========================================================= */
+#model-holder-superv_rapport_de_chantier_marche .fig-block {
+margin: 20px auto;
+  max-width: 92%;
+  text-align: center;
+  page-break-inside: avoid;
+  position: relative;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-box {
+position: relative;
+  border: 1px dashed #b8c4d4;
+  border-radius: 6px;
+  background: #fafbfd;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-box img {
+max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-box img[hidden] {
+display: none;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-pick {
+display: inline-block;
+  padding: 10px 16px;
+  background: #eef3fa;
+  border: 1px solid #b8c4d4;
+  border-radius: 6px;
+  color: #1a3a6e;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-pick input[type="file"] {
+position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-delete {
+position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #d32f2f;
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.15s, transform 0.15s;
+  opacity: 1;
+  pointer-events: auto;
+  font-family: Arial, sans-serif;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-delete:hover {
+background: #a01c1c;
+  transform: scale(1.1);
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-delete:active {
+transform: scale(0.95);
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-caption {
+margin-top: 8px;
+  font-size: 11pt;
+  font-style: italic;
+  color: #333;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  min-height: 22px;
+  outline: none;
+  transition: background 0.15s;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-caption:hover, #model-holder-superv_rapport_de_chantier_marche .fig-caption:focus {
+background: #f0f4fa;
+  outline: 1px dashed #9bb4d6;
+}
+/* ---------- Images insérées au curseur ---------- */
+#model-holder-superv_rapport_de_chantier_marche #doc img.inline-img {
+max-width: 90%;
+  height: auto;
+  display: block;
+  margin: 14px auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+#model-holder-superv_rapport_de_chantier_marche #doc img.img-selected {
+outline: 3px solid #1a7ee0;
+  outline-offset: 2px;
+}
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page {
+size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+}
+@media print {
+#model-holder-superv_rapport_de_chantier_marche {
+background: #fff;
+}
+#model-holder-superv_rapport_de_chantier_marche .no-print, #model-holder-superv_rapport_de_chantier_marche .toolbar, #model-holder-superv_rapport_de_chantier_marche .fig-pick, #model-holder-superv_rapport_de_chantier_marche .fig-delete {
+display: none !important;
+}
+#model-holder-superv_rapport_de_chantier_marche #doc {
+width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 11.5pt;
+}
+#model-holder-superv_rapport_de_chantier_marche .cover {
+min-height: auto; page-break-after: always;
+}
+#model-holder-superv_rapport_de_chantier_marche .content h2, #model-holder-superv_rapport_de_chantier_marche .content h3 {
+page-break-after: avoid;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-block, #model-holder-superv_rapport_de_chantier_marche #doc table.tbl {
+page-break-inside: avoid;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-box {
+border: 1px solid #999; min-height: 180px;
+}
+#model-holder-superv_rapport_de_chantier_marche #doc img.img-selected {
+outline: none;
+}
+#model-holder-superv_rapport_de_chantier_marche .fig-caption {
+background: transparent; outline: none;
+}
+/* Conserver le fond jaune du petit tableau de référence à l'impression */
+#model-holder-superv_rapport_de_chantier_marche .ref-mini, #model-holder-superv_rapport_de_chantier_marche .ref-mini td.ref-mini-cell, #model-holder-superv_rapport_de_chantier_marche .ref-mini td.ref-mini-value {
+-webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+}
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+#model-holder-superv_rapport_de_chantier_marche #doc {
+width: 100%;
+    padding: 14px;
+    margin: 12px 0 40px;
+    font-size: 11.5pt;
+}
+#model-holder-superv_rapport_de_chantier_marche .doc-title {
+font-size: 20pt;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-superv_rapport_de_chantier_marche">
+<!-- ============ BARRE D'OUTILS (non imprimée) ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Rapport de chantier — Marché J</span>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-color" title="Couleur des grands titres">
+      Couleur titres
+      <input type="color" id="titleColor" value="#1a3a6e">
+    </label>
+
+    <label class="tb-color" title="Couleur du texte sélectionné">
+      Couleur texte
+      <input type="color" id="textColor" value="#000000">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+    <label class="tb-inline">
+      Lignes
+      <input type="number" id="tblRows" min="1" max="40" value="3">
+    </label>
+    <label class="tb-inline">
+      Colonnes
+      <input type="number" id="tblCols" min="1" max="15" value="3">
+    </label>
+    <button type="button" id="btnCreateTable" class="tb-primary">+ Créer au curseur</button>
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne</button>
+    <button type="button" id="btnDelRow" class="tb-secondary">− Ligne</button>
+    <button type="button" id="btnDelCol" class="tb-secondary">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeRight" class="tb-merge" title="Fusionner avec la cellule de droite">⇄ Fusionner droite</button>
+    <button type="button" id="btnMergeDown"  class="tb-merge" title="Fusionner avec la cellule du dessous">⇅ Fusionner bas</button>
+    <button type="button" id="btnMergeSelection" class="tb-merge" title="Fusionner toutes les cellules sélectionnées">▣ Fusionner sélection</button>
+    <button type="button" id="btnSplitCell" class="tb-merge" title="Fractionner la cellule fusionnée">▢ Fractionner</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Image :</span>
+
+    <label class="btn-file">
+      + Image simple
+      <input type="file" accept="image/*" id="inlineImgInput">
+    </label>
+
+    <button type="button" id="btnInsertFigBlock" class="tb-primary">
+      + Insérer bloc image + légende
+    </button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteImg" class="tb-danger">− Supprimer l'image sélectionnée</button>
+
+    <span class="tb-sep"></span>
+    <span class="tb-hint-inline">
+      Astuce : cliquez sur une image → contour bleu, puis « Supprimer l'image sélectionnée ».
+      La légende d'un bloc image se modifie en cliquant dessus. La croix rouge d'un bloc supprime tout le bloc.
+    </span>
+  </div>
+
+  <div class="tb-hint">
+    <b>Tableaux :</b> placez le curseur dans une cellule, puis utilisez les boutons de fusion/fractionnement.
+    <br>
+    <b>Bloc image :</b> placez le curseur dans le texte à l'endroit voulu, puis cliquez
+    <b>+ Insérer bloc image + légende</b> : un bloc apparaît avec un bouton « Choisir une photo » et une légende modifiable.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT (tout est éditable) ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===================================================== -->
+  <!-- =============== PAGE DE GARDE ======================= -->
+  <!-- ===================================================== -->
+  <section class="cover">
+    <div class="cover-body">
+
+      <p class="cover-field"><span class="meta-label">Intitulé de l'affaire :</span></p>
+      <p class="cover-title">
+        RENFORCEMENT / EXTENSION COMPLEMENTAIRES DE LA DESSERTE EN EAU POTABLE
+        DE LA REGION METROPOLITAINE DE PORT-AU-PRINCE
+      </p>
+
+      <p class="cover-field"><span class="meta-label">Maîtrise d'œuvre Supervision travaux :</span>
+        OREPA OUEST</p>
+
+      <table class="cover-info">
+        <tbody>
+          <tr><td class="ci-lbl">LOT 1 :</td><td class="ci-val"></td></tr>
+          <tr><td class="ci-lbl">LOT 2 :</td><td class="ci-val"></td></tr>
+          <tr><td class="ci-lbl">N° DE PROGRAMME :</td>
+              <td class="ci-val">EAU ET ASSAINISSEMENT A PORT-AU-PRINCE III, DON 4353/GR-HA</td></tr>
+          <tr><td class="ci-lbl">N° DE MARCHÉ DE TRAVAUX :</td>
+              <td class="ci-val">T-AOI-NO.11-03/20</td></tr>
+        </tbody>
+      </table>
+
+      <h1 class="doc-title">RAPPORT DE CHANTIER</h1>
+
+      <!-- ============ Bandeau : date à gauche + petit tableau jaune à droite ============ -->
+      <table class="cover-dates">
+        <tbody>
+          <tr>
+            <td class="cd-lbl">
+              Du 27 Mai au 27 Juin 2024
+            </td>
+            <td class="cd-ref-cell">
+              Référence du document
+              <!-- Petit tableau jaune : 4 colonnes / 1 ligne, chaque case éditable -->
+              <table class="ref-mini">
+                <tbody>
+                  <tr>
+                    <td class="ref-mini-cell">R D V</td>
+                    <td class="ref-mini-cell">00</td>
+                    <td class="ref-mini-cell">19</td>
+                    <td class="ref-mini-cell">A</td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="cover-ouvrage">
+        <tbody>
+          <tr>
+            <td class="co-lbl">DESIGNATION DE L'OUVRAGE :</td>
+            <td class="co-val">Pose de conduites d'eau potable</td>
+          </tr>
+          <tr>
+            <td class="co-lbl">SOUS DETAIL DE L'OUVRAGE :</td>
+            <td class="co-val">Pose de conduites, Réfection de la chaussée et Sciage béton bituminé ou hydraulique des routes</td>
+          </tr>
+          <tr>
+            <td class="co-lbl">LIEU DE CHANTIER :</td>
+            <td class="co-val">Siloe — Puits Blain — Vivy-Mit</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- =============== CORPS DU RAPPORT ==================== -->
+  <!-- ===================================================== -->
+  <section class="content">
+
+    <h2>Introduction</h2>
+    <p>Le rapport suivant présente un état d'avancement des travaux réalisés pour la période du
+       27 Mai au 27 Juin 2024 par le groupement TEMPO CONSTRUCTION – STP ACUSTER –
+       CANTERAS DE EJEA dans le cadre des travaux de Renforcement/Extension complémentaires de
+       la desserte en Eau Potable de la Région Métropolitaine de Port-au-Prince :
+       Bellevue/Chardonnière (Marché J : Réseau structurant).</p>
+
+    <p>Les travaux effectués durant cette période se résument principalement à la mise en place des
+       colliers pour installations des compteurs et test de pression comme principales activités de
+       ce marché.</p>
+
+    <h2>1) État d'avancement des travaux de 27 Mai jusqu'au 27 Juin 2024</h2>
+
+    <ul class="avancement">
+      <li><strong>État d'avancement des Travaux :</strong> 66 %</li>
+      <li><strong>Pose de conduites :</strong> Pas de conduites posées pour cette période.</li>
+    </ul>
+
+    <p>Les quantités totales de ml de conduites DN63, DN110, DN160 et DN225 posées sont présentées
+       dans le tableau suivant :</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>DN (mm)</th>
+          <th>Total Projet</th>
+          <th>Qtité avant cette période (ml)</th>
+          <th>Quantité pour la période (ml)</th>
+          <th>Quantité cumulée (ml)</th>
+          <th>Pourcentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>63</td><td>13800</td><td>10862.70</td><td>0</td><td>10862.70</td><td>78.72 %</td></tr>
+        <tr><td>110</td><td>3998</td><td>3811.12</td><td>0</td><td>3811.12</td><td>95.33 %</td></tr>
+        <tr><td>160</td><td>1027</td><td>1013.70</td><td>0</td><td>1013.70</td><td>98.70 %</td></tr>
+        <tr><td>225</td><td>2156</td><td>2127.30</td><td>0</td><td>2127.30</td><td>98.67 %</td></tr>
+        <tr><td>250</td><td>259</td><td>259</td><td>0</td><td>259</td><td>100 %</td></tr>
+      </tbody>
+    </table>
+
+    <p class="total-line">Le pourcentage global des poses de conduites pour tous les diamètres est :
+       <strong>85.09 %</strong> (18073.82 ml sur 21240 ml).</p>
+
+    <h3>Réfection provisoire de la chaussée en une couche mince de béton</h3>
+    <p>Pas de réfection provisoire.</p>
+    <p>La quantité totale de m³ de béton réalisée est présentée dans le tableau suivant :</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Quantité avant cette période (m³)</th>
+          <th>Quantité pour la période (m³)</th>
+          <th>Quantité cumulée (m³)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>295.54</td><td>0</td><td>295.54</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Essai de pression</h3>
+    <p>Pas d'essai de pression réalisé pour cette période.</p>
+    <p>La quantité totale de ml réalisée pour cette période est présentée dans le tableau suivant :</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Quantité avant cette période (ml)</th>
+          <th>Quantité pour la période (ml)</th>
+          <th>Quantité cumulée (ml)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>5484.43</td><td>993</td><td>6477.43</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Branchement</h3>
+    <p>Le groupement a entamé des travaux de poses de colliers et de conduites pour l'installation
+       des compteurs.</p>
+    <p>La quantité totale de branchement domiciliaire réalisée pour cette période est présentée dans
+       le tableau suivant :</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Quantité avant cette période (U)</th>
+          <th>Quantité pour la période (U)</th>
+          <th>Quantité cumulée (U)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>417</td><td>146</td><td>563</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Autres travaux</h3>
+    <p>Les autres travaux réalisés sont présentés dans le tableau suivant :</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Autres</th>
+          <th>Quantité avant cette période</th>
+          <th>Quantité pour la période</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Constructions Regards</td>
+          <td>1</td>
+          <td>10</td>
+        </tr>
+        <tr>
+          <td>Constructions Kiosques</td>
+          <td>—</td>
+          <td>2 — Deux autres en cours de construction.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2) La situation des décomptes</h2>
+    <p>Les décomptes #20 pour les travaux de marché J et #4 pour les branchements validés et signés
+       par la supervision sont en souffrance au niveau de la comptabilité pour manque de fond.</p>
+
+    <p><strong>Avenant #6 :</strong> En perspective pour les surplus de conduites posées et de plusieurs
+       autres impasses de plus de 50 ml pour faciliter l'installation des branchements domiciliaires.</p>
+
+    <h2>3) Illustrations</h2>
+
+    <div class="fig-block" contenteditable="false">
+      <div class="fig-box">
+        <label class="fig-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-fig-input>
+        </label>
+        <img alt="" hidden>
+        <button type="button" class="fig-delete no-print" title="Supprimer ce bloc image" aria-label="Supprimer le bloc image">×</button>
+      </div>
+      <p class="fig-caption" contenteditable="true">Branchement</p>
+    </div>
+
+    <div class="fig-block" contenteditable="false">
+      <div class="fig-box">
+        <label class="fig-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-fig-input>
+        </label>
+        <img alt="" hidden>
+        <button type="button" class="fig-delete no-print" title="Supprimer ce bloc image" aria-label="Supprimer le bloc image">×</button>
+      </div>
+      <p class="fig-caption" contenteditable="true">Test Pression — Formulaire d'essai canalisations Eau Potable en PE — Secteur 3-A</p>
+    </div>
+
+    <h3 class="cte-title">Centre Technique d'Exploitation (CTE) — Région Métropolitaine de Port-au-Prince</h3>
+
+    <table class="tbl sign-tbl">
+      <thead>
+        <tr>
+          <th>OREPA Ouest</th>
+          <th>NOM</th>
+          <th>VISA</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sign-role">Supervision</td>
+          <td>Christina SYLVESTRE, Ing.</td>
+          <td></td>
+          <td>27/06/2024</td>
+        </tr>
+        <tr>
+          <td class="sign-role">Supervision</td>
+          <td>Karl Eddy THELUSMA, Ing.</td>
+          <td></td>
+          <td>27/06/2024</td>
+        </tr>
+        <tr>
+          <td class="sign-role">Supervision</td>
+          <td>Love Valery CIVIL, Ing.</td>
+          <td></td>
+          <td>27/06/2024</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les boutons d'édition, de création de tableaux et d'insertion d'images.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-superv_rapport_de_chantier_marche');
+    if (!container) return;
+    
+    /* =========================================================
+   RAPPORT DE CHANTIER — MARCHÉ J — OREPA OUEST
+   Script : édition, tableaux, blocs image + légende
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  /* =========================================================
+     1. GESTION DU CURSEUR
+     ========================================================= */
+  let savedRange = null;
+
+  function saveRange() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (doc.contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  ['keyup', 'mouseup', 'input', 'focus'].forEach(evt =>
+    doc.addEventListener(evt, saveRange)
+  );
+
+  container.querySelectorAll('.toolbar button, .toolbar .btn-file, .toolbar .tb-color, .toolbar .tb-inline').forEach(el => {
+    el.addEventListener('mousedown', () => saveRange());
+  });
+
+  function restoreRange() {
+    doc.focus();
+    if (!savedRange) {
+      const range = document.createRange();
+      range.selectNodeContents(doc);
+      range.collapse(false);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      savedRange = range.cloneRange();
+      return;
+    }
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+  }
+
+  function insertNodeAtCursor(node) {
+    restoreRange();
+    if (savedRange) {
+      savedRange.deleteContents();
+      savedRange.insertNode(node);
+      const newRange = document.createRange();
+      newRange.setStartAfter(node);
+      newRange.collapse(true);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(newRange);
+      savedRange = newRange.cloneRange();
+    } else {
+      doc.appendChild(node);
+    }
+  }
+
+  /* =========================================================
+     2. HELPERS TABLEAU
+     ========================================================= */
+  function getClosestTable() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return null;
+    let node = sel.getRangeAt(0).startContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    while (node && node !== doc) {
+      if (node.tagName === 'TABLE') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function getClosestCell() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return null;
+    let node = sel.getRangeAt(0).startContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    while (node && node !== doc) {
+      if (node.tagName === 'TD' || node.tagName === 'TH') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function buildGrid(table) {
+    const grid = [];
+    const rows = Array.from(table.rows);
+    for (let r = 0; r < rows.length; r++) {
+      if (!grid[r]) grid[r] = [];
+      let c = 0;
+      for (const cell of rows[r].cells) {
+        while (grid[r][c] !== undefined) c++;
+        const colspan = cell.colSpan || 1;
+        const rowspan = cell.rowSpan || 1;
+        for (let i = 0; i < rowspan; i++) {
+          if (!grid[r + i]) grid[r + i] = [];
+          for (let j = 0; j < colspan; j++) {
+            grid[r + i][c + j] = cell;
+          }
+        }
+        c += colspan;
+      }
+    }
+    return grid;
+  }
+
+  function findCellCoords(grid, target) {
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < grid[r].length; c++) {
+        if (grid[r][c] === target) return { r, c };
+      }
+    }
+    return null;
+  }
+
+  function mergeContent(target, source) {
+    const t = target.textContent.trim();
+    const s = source.textContent.trim();
+    if (!s) return;
+    if (t) target.innerHTML = target.innerHTML + ' ' + source.innerHTML;
+    else target.innerHTML = source.innerHTML;
+  }
+
+  /* =========================================================
+     3. COMMANDES DE MISE EN FORME
+     ========================================================= */
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      document.execCommand(btn.dataset.cmd, false, null);
+      doc.focus();
+    });
+  });
+
+  /* =========================================================
+     4. COULEURS
+     ========================================================= */
+  const titleColorInput = container.querySelector('#titleColor');
+  if (titleColorInput) {
+    titleColorInput.addEventListener('input', e => {
+      doc.style.setProperty('--title-color', e.target.value);
+    });
+  }
+
+  const textColorInput = container.querySelector('#textColor');
+  if (textColorInput) {
+    textColorInput.addEventListener('mousedown', e => e.stopPropagation());
+    textColorInput.addEventListener('input', e => {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount && !sel.isCollapsed) {
+        document.execCommand('foreColor', false, e.target.value);
+      }
+    });
+  }
+
+  /* =========================================================
+     5. IMAGE SIMPLE (sans légende)
+     ========================================================= */
+  const inlineImgInput = container.querySelector('#inlineImgInput');
+  if (inlineImgInput) {
+    inlineImgInput.addEventListener('mousedown', e => e.stopPropagation());
+    inlineImgInput.addEventListener('click', () => saveRange());
+    inlineImgInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.createElement('img');
+        img.src = ev.target.result;
+        img.className = 'inline-img';
+        img.alt = '';
+        insertNodeAtCursor(img);
+        inlineImgInput.value = '';
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* =========================================================
+     6. CRÉATION D'UN BLOC IMAGE + LÉGENDE AU CURSEUR
+     ========================================================= */
+  function createFigBlock() {
+    const block = document.createElement('div');
+    block.className = 'fig-block';
+    block.setAttribute('contenteditable', 'false');
+    block.innerHTML = `
+      <div class="fig-box">
+        <label class="fig-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-fig-input>
+        </label>
+        <img alt="" hidden>
+        <button type="button" class="fig-delete no-print" title="Supprimer ce bloc image" aria-label="Supprimer le bloc image">×</button>
+      </div>
+      <p class="fig-caption" contenteditable="true">Légende de la photo</p>
+    `;
+    return block;
+  }
+
+  const btnInsertFigBlock = container.querySelector('#btnInsertFigBlock');
+  if (btnInsertFigBlock) {
+    btnInsertFigBlock.addEventListener('click', () => {
+      const block = createFigBlock();
+      insertNodeAtCursor(block);
+      // Saut de ligne après pour continuer à écrire
+      const p = document.createElement('p');
+      p.innerHTML = '<br>';
+      block.parentNode.insertBefore(p, block.nextSibling);
+    });
+  }
+
+  /* =========================================================
+     7. CRÉATION DE TABLEAU
+     ========================================================= */
+  const tblRowsInput = container.querySelector('#tblRows');
+  const tblColsInput = container.querySelector('#tblCols');
+  const btnCreateTable = container.querySelector('#btnCreateTable');
+
+  function buildTable(rows, cols) {
+    const table = document.createElement('table');
+    table.className = 'tbl';
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    for (let c = 0; c < cols; c++) {
+      const th = document.createElement('th');
+      th.textContent = 'Colonne ' + (c + 1);
+      headRow.appendChild(th);
+    }
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    const bodyRows = Math.max(1, rows - 1);
+    for (let r = 0; r < bodyRows; r++) {
+      const tr = document.createElement('tr');
+      for (let c = 0; c < cols; c++) {
+        const td = document.createElement('td');
+        td.innerHTML = '&nbsp;';
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    return table;
+  }
+
+  if (btnCreateTable) {
+    btnCreateTable.addEventListener('click', () => {
+      const rows = Math.max(1, Math.min(40, parseInt(tblRowsInput.value, 10) || 1));
+      const cols = Math.max(1, Math.min(15, parseInt(tblColsInput.value, 10) || 1));
+      const table = buildTable(rows, cols);
+
+      const parentTable = getClosestTable();
+      if (parentTable) {
+        parentTable.parentNode.insertBefore(table, parentTable.nextSibling);
+      } else {
+        insertNodeAtCursor(table);
+      }
+      const p = document.createElement('p');
+      p.innerHTML = '<br>';
+      table.parentNode.insertBefore(p, table.nextSibling);
+    });
+  }
+
+  /* =========================================================
+     8. SUPPRIMER TABLEAU
+     ========================================================= */
+  container.querySelector('#btnDeleteTable')?.addEventListener('click', () => {
+    const table = getClosestTable();
+    if (!table) return alert("Placez d'abord le curseur à l'intérieur du tableau à supprimer.");
+    if (!confirm('Supprimer ce tableau ?')) return;
+    table.remove();
+  });
+
+  /* =========================================================
+     9. AJOUTER LIGNE / COLONNE
+     ========================================================= */
+  container.querySelector('#btnAddRowBelow')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    if (!cell) return alert('Placez le curseur dans une cellule.');
+    const row = cell.parentNode;
+    const cols = row.children.length;
+    const newRow = document.createElement('tr');
+    for (let c = 0; c < cols; c++) {
+      const td = document.createElement('td');
+      td.innerHTML = '&nbsp;';
+      newRow.appendChild(td);
+    }
+    row.parentNode.insertBefore(newRow, row.nextSibling);
+  });
+
+  container.querySelector('#btnAddColRight')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const colIndex = Array.prototype.indexOf.call(cell.parentNode.children, cell);
+
+    const theadRow = table.querySelector('thead tr');
+    if (theadRow) {
+      const th = document.createElement('th');
+      th.textContent = 'Colonne ' + (theadRow.children.length + 1);
+      theadRow.insertBefore(th, theadRow.children[colIndex + 1] || null);
+    }
+    table.querySelectorAll('tbody tr').forEach(tr => {
+      const td = document.createElement('td');
+      td.innerHTML = '&nbsp;';
+      tr.insertBefore(td, tr.children[colIndex + 1] || null);
+    });
+  });
+
+  /* =========================================================
+     10. SUPPRIMER LIGNE / COLONNE
+     ========================================================= */
+  container.querySelector('#btnDelRow')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    if (!cell) return alert('Placez le curseur dans une cellule.');
+    const row = cell.parentNode;
+    const table = getClosestTable();
+    if (table && row.parentNode.tagName === 'TBODY') {
+      const bodyRows = row.parentNode.querySelectorAll('tr');
+      if (bodyRows.length <= 1) return alert('Impossible de supprimer la dernière ligne du tableau.');
+    }
+    row.remove();
+  });
+
+  container.querySelector('#btnDelCol')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const colIndex = Array.prototype.indexOf.call(cell.parentNode.children, cell);
+    table.querySelectorAll('thead tr').forEach(tr => {
+      if (tr.children[colIndex]) tr.children[colIndex].remove();
+    });
+    table.querySelectorAll('tbody tr').forEach(tr => {
+      if (tr.children[colIndex]) tr.children[colIndex].remove();
+    });
+  });
+
+  /* =========================================================
+     11. FUSIONNER À DROITE
+     ========================================================= */
+  container.querySelector('#btnMergeRight')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    if (!cell) return alert('Placez le curseur dans une cellule.');
+    const row = cell.parentNode;
+    const idx = Array.prototype.indexOf.call(row.children, cell);
+    const next = row.children[idx + 1];
+    if (!next) return alert("Aucune cellule à droite.");
+    cell.colSpan = (cell.colSpan || 1) + (next.colSpan || 1);
+    mergeContent(cell, next);
+    next.remove();
+  });
+
+  /* =========================================================
+     12. FUSIONNER EN BAS
+     ========================================================= */
+  container.querySelector('#btnMergeDown')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const row = cell.parentNode;
+    const rowIdx = Array.prototype.indexOf.call(table.rows, row);
+    const nextRow = table.rows[rowIdx + 1];
+    if (!nextRow) return alert("Aucune ligne en dessous.");
+    const grid = buildGrid(table);
+    const coords = findCellCoords(grid, cell);
+    if (!coords) return;
+    const below = grid[coords.r + 1] && grid[coords.r + 1][coords.c];
+    if (!below || below === cell) return alert("Aucune cellule à fusionner en dessous.");
+    if (below.parentNode !== nextRow) return alert("Structure trop complexe pour une fusion automatique.");
+    cell.rowSpan = (cell.rowSpan || 1) + (below.rowSpan || 1);
+    mergeContent(cell, below);
+    below.remove();
+  });
+
+  /* =========================================================
+     13. FUSIONNER LA SÉLECTION
+     ========================================================= */
+  container.querySelector('#btnMergeSelection')?.addEventListener('click', () => {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return alert('Sélectionnez plusieurs cellules.');
+    const range = sel.getRangeAt(0);
+    const table = getClosestTable();
+    if (!table) return alert('La sélection doit être dans un tableau.');
+    const cells = Array.from(table.querySelectorAll('td,th')).filter(c => range.intersectsNode(c));
+    if (cells.length < 2) return alert('Sélectionnez au moins deux cellules.');
+    const grid = buildGrid(table);
+
+    let minR = Infinity, minC = Infinity, maxR = -1, maxC = -1;
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < (grid[r] || []).length; c++) {
+        if (cells.includes(grid[r][c])) {
+          if (r < minR) minR = r;
+          if (c < minC) minC = c;
+          if (r > maxR) maxR = r;
+          if (c > maxC) maxC = c;
+        }
+      }
+    }
+    if (minR === Infinity) return;
+
+    const master = grid[minR][minC];
+    if (!master) return alert("Impossible d'identifier la cellule maître.");
+
+    const colspan = maxC - minC + 1;
+    const rowspan = maxR - minR + 1;
+
+    const toRemove = new Set();
+    const texts = [];
+    for (let r = minR; r <= maxR; r++) {
+      for (let c = minC; c <= maxC; c++) {
+        const cell = grid[r] && grid[r][c];
+        if (cell && cell !== master && !toRemove.has(cell)) {
+          toRemove.add(cell);
+          const t = cell.textContent.trim();
+          if (t) texts.push(t);
+        }
+      }
+    }
+    toRemove.forEach(c => c.remove());
+    master.colSpan = colspan;
+    master.rowSpan = rowspan;
+    if (texts.length) {
+      const baseText = master.textContent.trim();
+      master.innerHTML = (baseText ? baseText + ' ' : '') + texts.join(' ');
+    }
+  });
+
+  /* =========================================================
+     14. FRACTIONNER UNE CELLULE
+     ========================================================= */
+  container.querySelector('#btnSplitCell')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const colspan = cell.colSpan || 1;
+    const rowspan = cell.rowSpan || 1;
+    if (colspan === 1 && rowspan === 1) {
+      return alert("Cette cellule n'est pas fusionnée.");
+    }
+    const row = cell.parentNode;
+    const rowIdx = Array.prototype.indexOf.call(table.rows, row);
+    const colIdx = Array.prototype.indexOf.call(row.children, cell);
+    const tag = cell.tagName === 'TH' ? 'th' : 'td';
+    const content = cell.innerHTML;
+
+    cell.colSpan = 1;
+    cell.rowSpan = 1;
+    cell.innerHTML = content;
+
+    let insertRef = cell;
+    for (let i = 1; i < colspan; i++) {
+      const newCell = document.createElement(tag);
+      newCell.innerHTML = '&nbsp;';
+      insertRef.insertAdjacentElement('afterend', newCell);
+      insertRef = newCell;
+    }
+
+    let insertRowRef = row;
+    for (let i = 1; i < rowspan; i++) {
+      const newRow = document.createElement('tr');
+      for (let j = 0; j < colIdx; j++) {
+        const filler = document.createElement('td');
+        filler.innerHTML = '&nbsp;';
+        newRow.appendChild(filler);
+      }
+      for (let j = 0; j < colspan; j++) {
+        const newCell = document.createElement('td');
+        newCell.innerHTML = '&nbsp;';
+        newRow.appendChild(newCell);
+      }
+      insertRowRef.insertAdjacentElement('afterend', newRow);
+      insertRowRef = newRow;
+    }
+  });
+
+  /* =========================================================
+     15. SUPPRESSION D'UN BLOC IMAGE (croix rouge)
+     Utilise la phase de CAPTURE pour être sûr d'être exécuté
+     avant tout autre gestionnaire de clic dans le doc.
+     ========================================================= */
+  function handleFigDelete(btn) {
+    const block = btn.closest('.fig-block');
+    if (!block) return;
+    if (!confirm('Supprimer ce bloc image ?')) return;
+    block.remove();
+  }
+
+  // Empêche tout effet secondaire lors de l'appui sur la croix
+  doc.addEventListener('mousedown', e => {
+    if (e.target.classList && e.target.classList.contains('fig-delete')) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  // Détection du clic sur la croix rouge — phase de capture
+  doc.addEventListener('click', e => {
+    const target = e.target;
+    if (target && target.classList && target.classList.contains('fig-delete')) {
+      e.preventDefault();
+      e.stopPropagation();
+      handleFigDelete(target);
+    }
+  }, true);
+
+  /* =========================================================
+     16. SÉLECTION ET SUPPRESSION D'IMAGE SIMPLE
+     ========================================================= */
+  let lastClickedImg = null;
+
+  doc.addEventListener('click', e => {
+    if (e.target.tagName === 'IMG' && !e.target.classList.contains('logo')) {
+      // Ignore les images dans un .fig-box (gérées par le bloc)
+      if (e.target.closest('.fig-box')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      doc.querySelectorAll('img.img-selected').forEach(i => i.classList.remove('img-selected'));
+      e.target.classList.add('img-selected');
+      lastClickedImg = e.target;
+    }
+  }, true);
+
+  container.querySelector('#btnDeleteImg')?.addEventListener('click', () => {
+    if (!lastClickedImg || !doc.contains(lastClickedImg)) {
+      return alert("Cliquez d'abord sur une image pour la sélectionner, puis cliquez sur Supprimer.");
+    }
+    if (!confirm("Supprimer cette image ?")) return;
+    lastClickedImg.remove();
+    lastClickedImg = null;
+  });
+
+  /* =========================================================
+     17. CHARGEMENT DES PHOTOS DANS LES BLOCS
+     ========================================================= */
+  doc.addEventListener('change', e => {
+    if (e.target.matches('[data-fig-input]')) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const box = e.target.closest('.fig-box');
+        const img = box.querySelector('img');
+        img.src = ev.target.result;
+        img.hidden = false;
+        const label = box.querySelector('.fig-pick');
+        if (label) label.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  /* =========================================================
+     18. IMPRIMER / RÉINITIALISER
+     ========================================================= */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser tout le document ? Les modifications non enregistrées seront perdues.')) return;
+        doc.innerHTML = initialState;
+        doc.style.removeProperty('--title-color');
+        if (titleColorInput) titleColorInput.value = '#1a3a6e';
+        if (textColorInput)  textColorInput.value  = '#000000';
+        savedRange = null;
+        lastClickedImg = null;
+      }
+    });
+  });
+
+  /* =========================================================
+     19. RACCOURCIS CLAVIER
+     ========================================================= */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  /* =========================================================
+     20. COLLAGE EN TEXTE BRUT UNIQUEMENT
+     ========================================================= */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-superv_rapport_de_chantier_marche:', err);
+  }
+})();
+
+</script>

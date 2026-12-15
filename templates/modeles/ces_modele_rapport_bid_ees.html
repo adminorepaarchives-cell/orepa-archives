@@ -1,0 +1,1666 @@
+<style>
+/* ================================================================
+   Rapport semestriel de conformité E&S — Modèle BID
+   Format : US Letter (11 × 8.5 po) — PAYSAGE
+   ================================================================ */
+/* --- Impression : conserver les couleurs d'arrière-plan --- */
+#model-holder-ces_modele_rapport_bid_ees * {
+-webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  box-sizing: border-box;
+}
+#model-holder-ces_modele_rapport_bid_ees, #model-holder-ces_modele_rapport_bid_ees {
+margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #000;
+  font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+/* --- Variables (couleurs fidèlement extraites du DOCX BID) --- */
+#model-holder-ces_modele_rapport_bid_ees {
+--rouge:       #DC1E28;
+  --bleu-nuit:   #1F3864;
+  --bleu-th:     #b2caf3;
+  --bleu-com:    #E1F5FE;
+  --vert-b:      #548235;
+  --vert-th:     #70AD47;
+  --vert-clair:  #E2EFDA;
+  --jaune-b:     #e0f525;
+  --jaune-th:    #f4f734;
+  --saumon-b:    #C65911;
+  --saumon-th:   #F4B183;
+  --saumon-cl:   #FBE5D6;
+  --rose-b:      #9E480E;
+  --rose-th:     #E6B8B7;
+  --data:        #FFFFCC;
+  --data-surv:   #ddebf1;
+  --noir-blanc:  #FFFFFF;
+}
+/* --- Format Letter PAYSAGE --- */
+@page {
+size: 11in 8.5in;
+  margin: 0;
+}
+/* --- Barre d'outils (cachée à l'impression) --- */
+#model-holder-ces_modele_rapport_bid_ees .toolbar {
+position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--bleu-nuit);
+  color: #fff;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  font-size: 11.5px;
+}
+#model-holder-ces_modele_rapport_bid_ees .toolbar b {
+font-size: 13px;
+}
+#model-holder-ces_modele_rapport_bid_ees .toolbar button {
+background: #fff;
+  color: var(--bleu-nuit);
+  border: 0;
+  padding: 7px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 11px;
+  margin-left: 6px;
+}
+#model-holder-ces_modele_rapport_bid_ees .toolbar button:hover {
+background: #FFC700;
+}
+#model-holder-ces_modele_rapport_bid_ees .toolbar .lgnote {
+font-size: 10.5px; opacity: .9; margin-top: 2px;
+}
+#model-holder-ces_modele_rapport_bid_ees .toolbar .grp {
+display: flex; flex-direction: column;
+}
+#model-holder-ces_modele_rapport_bid_ees .toolbar .right {
+display: flex; align-items: center; gap: 6px;
+}
+#model-holder-ces_modele_rapport_bid_ees .spacer {
+height: 60px;
+}
+/* --- Format Letter PAYSAGE (page) --- */
+#model-holder-ces_modele_rapport_bid_ees .page {
+background: #fff;
+  width: 11in;
+  min-height: 8.5in;
+  padding: 0.45in 0.55in 0.55in 0.55in;
+  margin: 0 auto 6mm auto;
+  box-shadow: 0 0 6px rgba(0,0,0,.15);
+  page-break-after: always;
+  position: relative;
+  font-size: 9pt;
+}
+#model-holder-ces_modele_rapport_bid_ees .page:last-child {
+page-break-after: auto;
+}
+/* --- Introduction rouge --- */
+#model-holder-ces_modele_rapport_bid_ees .intro-red {
+color: var(--rouge);
+  font-weight: 700;
+  font-size: 9.5pt;
+  margin: 4px 0 6px 0;
+  text-align: center;
+}
+/* --- Logo + numéro d'opération --- */
+#model-holder-ces_modele_rapport_bid_ees .toprow {
+display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 6px;
+}
+#model-holder-ces_modele_rapport_bid_ees .toprow img {
+height: 100px;
+}
+#model-holder-ces_modele_rapport_bid_ees .opnum-box {
+margin-top: 40px;
+  transform: scale(0.80);
+  transform-origin: left;
+}
+#model-holder-ces_modele_rapport_bid_ees .opnum-box {
+--cell-width: 700px;
+  --cell-height: 20px;
+  --cell-padding: 2px 2px;
+
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 45px 90px;
+  width: auto;
+}
+#model-holder-ces_modele_rapport_bid_ees .opnum-box td {
+border: 1px solid #000;
+  padding: 0 10px;
+  font-size: 9pt;
+  width: 20%;
+}
+#model-holder-ces_modele_rapport_bid_ees .opnum-box tr td:first-child {
+border: 2px dotted #575758;
+}
+#model-holder-ces_modele_rapport_bid_ees .opnum-box td.lab {
+background: var(--noir-blanc);
+  font-weight: 700;
+}
+#model-holder-ces_modele_rapport_bid_ees td.editableOp {
+background: var(--data);
+}
+#model-holder-ces_modele_rapport_bid_ees td.editableOp input {
+background: transparent;
+  border: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 0 3px;
+  font: inherit;
+  box-sizing: border-box;
+}
+/* --- Bandeau de section --- */
+#model-holder-ces_modele_rapport_bid_ees .section-band {
+color: #1F3864;
+  border: 1px dotted #575758;
+  padding: 3px 4px;
+  font-size: 10pt;
+  font-weight: 600;
+  border-radius: 0;
+  margin: 0 0 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#model-holder-ces_modele_rapport_bid_ees .section-band.green {
+background: var(--vert-b);
+}
+#model-holder-ces_modele_rapport_bid_ees .section-band.yellow {
+background: var(--jaune-b);
+}
+#model-holder-ces_modele_rapport_bid_ees .section-band.salmon {
+background: var(--saumon-b);
+}
+#model-holder-ces_modele_rapport_bid_ees .section-band.salmonlight {
+background: var(--saumon-cl); color: #000;
+}
+#model-holder-ces_modele_rapport_bid_ees .section-band.rose {
+background: var(--rose-b);
+}
+#model-holder-ces_modele_rapport_bid_ees .section-band .red-note {
+color: var(--rouge);
+  background: #ffffff;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-weight: 500;
+  font-size: 8.5pt;
+  font-style: italic;
+  margin-left: auto;
+}
+/* --- Titre principal du rapport --- */
+#model-holder-ces_modele_rapport_bid_ees .report-title {
+color: #1F3864;
+  padding: 7px 12px;
+  text-align: center;
+  font-size: 13pt;
+  font-weight: 700;
+  margin: 3px 0 5px 0;
+  border-radius: 2px;
+}
+/* --- Tableaux --- */
+#model-holder-ces_modele_rapport_bid_ees table {
+border-collapse: collapse;
+  width: 100%;
+  margin: 3px 0 4px 0;
+  font-size: 8.4pt;
+  table-layout: fixed;
+  word-wrap: break-word;
+}
+#model-holder-ces_modele_rapport_bid_ees table, #model-holder-ces_modele_rapport_bid_ees th, #model-holder-ces_modele_rapport_bid_ees td {
+border: 1px solid #000;
+}
+#model-holder-ces_modele_rapport_bid_ees th, #model-holder-ces_modele_rapport_bid_ees td {
+padding: 3px 5px;
+  vertical-align: top;
+  text-align: left;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+#model-holder-ces_modele_rapport_bid_ees tr {
+page-break-inside: avoid;
+}
+/* --- En-têtes par section --- */
+#model-holder-ces_modele_rapport_bid_ees .h-blue {
+background: var(--bleu-th);  color: #021552; font-weight: 700;
+}
+#model-holder-ces_modele_rapport_bid_ees .h-green {
+background: var(--vert-th);  color: #fff; font-weight: 700;
+}
+#model-holder-ces_modele_rapport_bid_ees .h-yellow {
+background: var(--jaune-th); color: #021552; font-weight: 700;
+}
+#model-holder-ces_modele_rapport_bid_ees .h-salmon {
+background: var(--saumon-th);color: #021552; font-weight: 700;
+}
+#model-holder-ces_modele_rapport_bid_ees .h-salmcl {
+background: var(--saumon-cl);color: #021552; font-weight: 700;
+}
+#model-holder-ces_modele_rapport_bid_ees .h-rose {
+background: var(--rose-th);  color: #021552; font-weight: 700;
+}
+/* --- Libellés blancs (Spécialiste, EXIGENCE, etc.) --- */
+#model-holder-ces_modele_rapport_bid_ees .lab-white {
+background: var(--noir-blanc); font-weight: 700;
+}
+#model-holder-ces_modele_rapport_bid_ees .lab-white.plain {
+font-weight: 500;
+}
+/* --- Cellules EDITABLES par couleur de section --- */
+#model-holder-ces_modele_rapport_bid_ees .ed {
+background: var(--data);
+}
+#model-holder-ces_modele_rapport_bid_ees .ed-vert {
+background: var(--vert-clair);
+}
+#model-holder-ces_modele_rapport_bid_ees .ed-surv {
+background: var(--data-surv);
+}
+#model-holder-ces_modele_rapport_bid_ees .ed-blue {
+background: var(--bleu-com);
+}
+#model-holder-ces_modele_rapport_bid_ees .ed-white {
+background: #FFFFFF;
+}
+/* Cellules avec textarea/input : pas de padding pour que le champ remplisse la cellule */
+#model-holder-ces_modele_rapport_bid_ees td.ed, #model-holder-ces_modele_rapport_bid_ees td.ed-vert, #model-holder-ces_modele_rapport_bid_ees td.ed-surv, #model-holder-ces_modele_rapport_bid_ees td.ed-blue, #model-holder-ces_modele_rapport_bid_ees td.ed-white {
+padding: 0;
+}
+#model-holder-ces_modele_rapport_bid_ees td.ed > textarea, #model-holder-ces_modele_rapport_bid_ees td.ed-vert > textarea, #model-holder-ces_modele_rapport_bid_ees td.ed-surv > textarea, #model-holder-ces_modele_rapport_bid_ees td.ed-blue > textarea, #model-holder-ces_modele_rapport_bid_ees td.ed-white > textarea {
+display: block;
+  width: 100%;
+  min-height: 100%;
+  padding: 3px 5px;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: #000;
+  resize: none;
+  box-sizing: border-box;
+  line-height: 1.3;
+  overflow: hidden;
+}
+#model-holder-ces_modele_rapport_bid_ees td.ed > input, #model-holder-ces_modele_rapport_bid_ees td.ed-vert > input, #model-holder-ces_modele_rapport_bid_ees td.ed-surv > input, #model-holder-ces_modele_rapport_bid_ees td.ed-blue > input, #model-holder-ces_modele_rapport_bid_ees td.ed-white > input {
+display: block;
+  width: 100%;
+  padding: 3px 5px;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: #000;
+  box-sizing: border-box;
+}
+#model-holder-ces_modele_rapport_bid_ees td.ed > textarea:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-vert > textarea:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-surv > textarea:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-blue > textarea:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-white > textarea:focus, #model-holder-ces_modele_rapport_bid_ees td.ed > input:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-vert > input:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-surv > input:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-blue > input:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-white > input:focus {
+background: #FFFEF0;
+}
+/* --- Boutons ＋ Ajouter une ligne / ✕ supprimer ligne --- */
+#model-holder-ces_modele_rapport_bid_ees .row-actions {
+display: flex;
+  gap: 4px;
+  margin: 4px 0;
+  flex-wrap: wrap;
+}
+#model-holder-ces_modele_rapport_bid_ees .btn-action {
+background: #fff;
+  border: 1px dashed var(--bleu-nuit);
+  color: var(--bleu-nuit);
+  font-size: 9.5pt;
+  padding: 3px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-weight: 600;
+}
+#model-holder-ces_modele_rapport_bid_ees .btn-action:hover {
+background: var(--data);
+}
+#model-holder-ces_modele_rapport_bid_ees .btn-action.del {
+border: 1px solid #c00;
+  color: #c00;
+  font-size: 8.5pt;
+  padding: 2px 7px;
+}
+#model-holder-ces_modele_rapport_bid_ees .btn-action.del:hover {
+background: #ffe5e5;
+}
+/* --- Pied de page avec pagination --- */
+#model-holder-ces_modele_rapport_bid_ees .footer-page {
+position: absolute;
+  left: 0.6in;
+  right: 0.6in;
+  bottom: 0.35in;
+  text-align: left;
+  font-size: 8pt;
+  color: #000;
+  border-top: 1px solid #888;
+  padding-top: 3px;
+}
+#model-holder-ces_modele_rapport_bid_ees .footer-page .pn {
+float: right;
+  font-weight: 700;
+}
+/* --- AUTRES COMMENTAIRES --- */
+#model-holder-ces_modele_rapport_bid_ees .autres-com-label {
+background: #DAEDF4;
+  color: var(--bleu-nuit);
+  border: 1px solid var(--bleu-nuit);
+  padding: 3px 8px;
+  font-weight: 700;
+  font-size: 10pt;
+  margin-top: 8px;
+  border-radius: 2px;
+}
+#model-holder-ces_modele_rapport_bid_ees .autres-com-box {
+border: 1px solid var(--bleu-nuit);
+  background: var(--bleu-com);
+  padding: 8px 10px;
+  min-height: 50px;
+  font-size: 9pt;
+  border-radius: 2px;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+#model-holder-ces_modele_rapport_bid_ees .parenthese {
+font-style: italic;
+  font-size: 7pt;
+  color: var(--rouge);
+}
+#model-holder-ces_modele_rapport_bid_ees .prep-table {
+margin-top: 10px;
+}
+/* ================================================================
+   ÉDITABILITÉ — tout le .page est éditable sauf :
+   - boutons (.btn-action)
+   - images
+   - éléments marqués contenteditable="false"
+   ================================================================ */
+#model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] {
+cursor: text;
+}
+#model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"]:focus {
+outline: none;
+}
+#model-holder-ces_modele_rapport_bid_ees .page [contenteditable="false"] {
+cursor: default;
+}
+#model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] button, #model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] .btn-action {
+cursor: pointer;
+}
+/* Feedback visuel discret sur les cellules éditables */
+#model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] td:not([contenteditable="false"]):hover, #model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] th:not([contenteditable="false"]):hover {
+box-shadow: inset 0 0 0 1px rgba(184, 160, 0, 0.45);
+}
+#model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] td:not([contenteditable="false"]):focus, #model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] th:not([contenteditable="false"]):focus {
+outline: 2px dashed #b8a000;
+  outline-offset: -2px;
+}
+/* --- Impression --- */
+@media print {
+#model-holder-ces_modele_rapport_bid_ees .toolbar, #model-holder-ces_modele_rapport_bid_ees .row-actions, #model-holder-ces_modele_rapport_bid_ees .btn-action {
+display: none !important;
+}
+#model-holder-ces_modele_rapport_bid_ees .spacer {
+height: 0;
+}
+#model-holder-ces_modele_rapport_bid_ees .page {
+box-shadow: none;
+    margin: 0;
+    padding: 0.4in 0.55in 0.55in 0.55in;
+    width: auto;
+    min-height: auto;
+}
+#model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] td:focus, #model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] th:focus, #model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] td:hover, #model-holder-ces_modele_rapport_bid_ees .page[contenteditable="true"] th:hover {
+outline: none !important;
+    box-shadow: none !important;
+}
+#model-holder-ces_modele_rapport_bid_ees td.ed > textarea:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-vert > textarea:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-surv > textarea:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-blue > textarea:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-white > textarea:focus, #model-holder-ces_modele_rapport_bid_ees td.ed > input:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-vert > input:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-surv > input:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-blue > input:focus, #model-holder-ces_modele_rapport_bid_ees td.ed-white > input:focus {
+background: transparent !important;
+}
+#model-holder-ces_modele_rapport_bid_ees .footer-page {
+position: fixed; left: 0.55in; right: 0.55in; bottom: 0.3in;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-ces_modele_rapport_bid_ees">
+<!-- ============ BARRE D'OUTILS (cachée à l'impression) ============ -->
+<div class="toolbar">
+  <div class="grp">
+    <b>Rapport semestriel de conformité Environnemental et Social — Modèle BID</b>
+    <div class="lgnote">Saisissez dans les cellules saumon pâle. Les cases blanches sont fixes. Zone bleue AUTRES COMMENTAIRES.</div>
+  </div>
+  <div class="right">
+    <button onclick="document.querySelectorAll('textarea').forEach(t=>t.blur());window.print()">🖨️ Générer le PDF conforme</button>
+    <button onclick="resetAll()">↺ Réinitialiser</button>
+  </div>
+</div>
+
+<div class="spacer"></div>
+
+<!-- ================================================================
+     PAGE 1 — Emprunteur ou agence d'exécution
+     ================================================================ -->
+<div class="page">
+  <p class="intro-red">Cette fiche comprend les aspects relatifs à l'Organisme d'exécution, ainsi que les aspects Environnementaux et Sociaux applicables à l'ensemble de l'Opération. Le spécialiste environnemental et social de la BID pour l'opération adaptera le formulaire aux caractéristiques de l'opération.</p>
+  <div class="toprow">
+    <img src="/static/images/logo_bid.png" alt="Logo BID">
+    <table class="opnum-box">
+      <tr>
+        <td class="lab">Numéro d'opérations</td>
+        <td class="editableOp"><input type="text" value="HÁ-L1103" class="keep-opnum"></td>
+      </tr>
+    </table>
+  </div>
+
+  <h1 class="report-title">Rapport semestriel de conformité environnementale et sociale</h1>
+
+  <div class="section-band">1. Équipe environnementale et sociale de l'agence d'exécution</div>
+
+  <table id="tbl_team">
+    <colgroup><col style="width:13%"><col style="width:20%"><col style="width:25%"><col style="width:22%"><col style="width:20%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-blue">Spécialiste</th>
+        <th class="h-blue">Nom, prénom, rôle</th>
+        <th class="h-blue">Profil/exigences du poste sur la base du CGES et/ou du manuel d'exploitation (ROP)</th>
+        <th class="h-blue">Temps consacré à la gestion E&amp;S de l'opération (temps plein / temps partiel)</th>
+        <th class="h-blue">Informations sur les contacts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-blue">Social</td>
+        <td class="ed"><textarea>Jean Claude DONAUS (Responsable ES)
+Chaudeline TRANSTAMAR (agent de terrain ES)
+Adrien Jean Paulson DUPRE (agent de terrain ES et médecin de chantier)
+Guerolde HENRICE (agent de terrain ES)
+Responsible de PGES</textarea></td>
+        <td class="ed"><textarea>En cas d'exigences spécifiques du profil ou de TdR spécifiques dans l'ESMP/ROP (années d'expérience, formation, etc.)</textarea></td>
+        <td class="ed"><textarea>Temps plein : se consacre exclusivement à ce programme. Temps partiel : temps partiel, gestion de plus d'un programme.</textarea></td>
+        <td class="ed"><textarea>+509 36719460
++509 44471538
++509 35046760
++509 42899250</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Environnement</td>
+        <td class="ed"><textarea>Jean Claude DONAUS (Responsible ES)
+Chaudeline TRANSTAMAR (agent de terrain ES)
+Adrien Jean Paulson DUPRE (agent de terrain ES et médecin de chantier)
+Guerolde HENRICE (agent de terrain ES)</textarea></td>
+        <td class="ed"><textarea>DAO</textarea></td>
+        <td class="ed"><textarea>Temps plein</textarea></td>
+        <td class="ed"><textarea>+509 36719460
++509 44471538
++509 35046760
++509 42899250</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Santé et sécurité au travail</td>
+        <td class="ed"><textarea>Gertha NOEL (Infirmière de chantier)
+Adrien Jean Paulson DUPRE (Médecin de chantier)</textarea></td>
+        <td class="ed"><textarea>DAO</textarea></td>
+        <td class="ed"><textarea>Temps plein</textarea></td>
+        <td class="ed"><textarea>+509 4636 3383
++509 35046760</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Communication, GRM, autres</td>
+        <td class="ed"><textarea>Rislet DERAMEAU (Ing PDG IMCO-COTASA)
+Jean Claude DONAUS (Responsible ES)
+Stanley JACQUES (Ing résident)
+Jean Wilner JOSEPH (Ing assistant des travaux)
+Daniel ESTIME (Ing Stagiaire)
+David MYRTIL (Ing des travaux)
+Jean Claude JEAN DENIS (Topographe)
+Tamaelle SEMERVIL (Ing stagiaire)</textarea></td>
+        <td class="ed"><textarea>DAO</textarea></td>
+        <td class="ed"><textarea>Temps plein</textarea></td>
+        <td class="ed"><textarea>+509 33282178
++509 36719460
++509 38089325
++509 47510035
++509 44286705
++509 37130152
++509 36630494
++509 49430533</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Ressources affectées à la gestion environnementale et sociale</td>
+        <td class="ed" colspan="4"><textarea>Ressources humaines : équipe ES du Groupement + CES OREPA-Ouest supervise.
+Ressources matérielles et logistiques : équipements de protection individuel (EPI), kits de premiers secours, moyens logistiques de déplacement sur le terrain.
+Ressources techniques : PGES, MGP, procédures VBG/EAS-HS, plans SST, manuels de formation.</textarea></td>
+        <td class="lab-white plain"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_team">＋ Ajouter un spécialiste</button>
+    <button class="btn-action del" data-del="tbl_team">✕ Supprimer la dernière ligne</button>
+  </div>
+
+  <div class="section-band">2. Organisme d'exécution — Activités de formation environnementale et sociale</div>
+
+  <table id="tbl_formation">
+    <colgroup><col style="width:19%"><col style="width:19%"><col style="width:11%"><col style="width:17%"><col style="width:34%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-blue">Thèmes</th>
+        <th class="h-blue">Les participants</th>
+        <th class="h-blue">Date</th>
+        <th class="h-blue">Entité de formation</th>
+        <th class="h-blue">Commentaires / Détails</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="ed"><textarea>Sensibilisation sur le Plan de Gestion Environnementale et Sociale (PGES)</textarea></td>
+        <td class="ed"><textarea>Ouvriers, chefs d'équipe, signaleuses, superviseurs</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES</textarea></td>
+        <td class="ed"><textarea>Plan de Gestion Environnementale et Sociale (PGES), Mécanisme de Gestion des Plaintes (MGP) et Prévention des Violences Basées sur le Genre (VBG)</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed"><textarea>Port des EPI et règles SST</textarea></td>
+        <td class="ed"><textarea>Tous les ouvriers et sous-traitants</textarea></td>
+        <td class="ed"><textarea>Hebdomadaire</textarea></td>
+        <td class="ed"><textarea>CES / Groupement IMCO-COTASA</textarea></td>
+        <td class="ed"><textarea>Vérification systématique du port des EPI sur les chantiers</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_formation">＋ Ajouter une formation</button>
+    <button class="btn-action del" data-del="tbl_formation">✕ Supprimer la dernière ligne</button>
+  </div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 2 — Emprunteur ou agence d'exécution (suite)
+     ================================================================ -->
+<div class="page">
+
+  <div class="section-band">3. Respect des conditions environnementales et sociales de l'opération</div>
+
+  <table id="tbl_cond">
+    <colgroup><col style="width:22%"><col style="width:22%"><col style="width:22%"><col style="width:11%"><col style="width:11%"><col style="width:12%"></colgroup>
+    <thead>
+    <tr>
+      <th class="h-blue" rowspan="2">EXIGENCE<br>
+        <small style="font-weight:400">(à être détaillée par le spécialiste de la BID conformément au contrat et au POR)</small>
+      </th>
+      <th class="h-blue" rowspan="2">État actuel de conformité</th>
+      <th class="h-blue" colspan="3">Prochaines étapes</th>
+      <th class="h-blue" rowspan="2">Lien vers les documents</th>
+    </tr>
+    <tr>
+      <th class="h-blue">Description</th>
+      <th class="h-blue">Date convenue</th>
+      <th class="h-blue">Personne responsable</th>
+    </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-blue">Conditions de versement des prêts</td>
+        <td class="ed"><textarea>Toutes les conditions de versement sont respectées. Aucun retard ni manquement n'a été constaté au cours du semestre.</textarea></td>
+        <td class="ed"><textarea>Poursuivre le respect du calendrier de versement et produire les rapports d'avancement trimestriels.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / OREPA-Ouest</textarea></td>
+        <td class="ed"><textarea>Rapport d'avancement</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Conditions particulières d'exécution</td>
+        <td class="ed"><textarea>Mise en œuvre conforme aux exigences : PGES appliqué, MGP fonctionnel, suivi SST rigoureux.</textarea></td>
+        <td class="ed"><textarea>Maintenir la mise en œuvre et renforcer les inspections conjointes.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / Groupement</textarea></td>
+        <td class="ed"><textarea>Rapport ES semestriel</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Conditions dans le ROP</td>
+        <td class="ed"><textarea>Conformément aux dispositions du ROP, le Groupement et la CES appliquent les procédures internes définies.</textarea></td>
+        <td class="ed"><textarea>Veiller à l'actualisation des outils de suivi en cohérence avec les évolutions du ROP.</textarea></td>
+        <td class="ed"><textarea>Prochain semestre</textarea></td>
+        <td class="ed"><textarea>CES / OREPA-Ouest</textarea></td>
+        <td class="ed"><textarea>Rapports mensuels</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">(travaux multiples) Nouveaux projets au cours du semestre</td>
+        <td class="ed"><textarea>Aucun nouveau projet n'a été ajouté au cours du semestre restant dans le périmètre initial validé.</textarea></td>
+        <td class="ed"><textarea>Évaluer toute demande de nouveaux travaux selon les procédures ES de la BID.</textarea></td>
+        <td class="ed"><textarea>Selon calendrier</textarea></td>
+        <td class="ed"><textarea>UCP / CES</textarea></td>
+        <td class="ed"><textarea>Cadre de gestion ES</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_cond">＋ Ajouter une condition</button>
+    <button class="btn-action del" data-del="tbl_cond">✕ Supprimer la dernière ligne</button>
+  </div>
+
+  <div class="autres-com-label">AUTRES COMMENTAIRES</div>
+  <div class="autres-com-box">Au cours du semestre, les activités de suivi environnemental et social ont été réalisées de manière régulière. Des visites de terrain, des séances de sensibilisation des ouvriers, le contrôle du port des EPI, le suivi du balisage des chantiers, la gestion des plaintes ainsi que la vérification de la mise en œuvre des mesures d'atténuation ont été effectués. Les non-conformités observées ont été communiquées aux entreprises pour correction, et leur mise en conformité fait l'objet d'un suivi continu par la Cellule Environnementale et Sociale (CES).</div>
+
+  <!-- ▼▼ BLOC AJOUTÉ — Préparé par / Révisé par (page 2) ▼▼ -->
+  <table class="prep-table" style="margin-top:10px; width:60%">
+    <colgroup><col style="width:22%"><col style="width:45%"><col style="width:11%"><col style="width:22%"></colgroup>
+    <tbody>
+      <tr>
+        <td class="ed-white">Préparé par :</td>
+        <td class="ed-white"><textarea>Cellule Environnementale et Sociale (CES)</textarea></td>
+        <td class="ed-white">Date :</td>
+        <td class="ed-white"><textarea>16 juillet 2026</textarea></td>
+      </tr>
+      <tr>
+        <td class="ed-white">Révisé par :</td>
+        <td class="ed-white" colspan="3"><textarea>Nesly GELIN</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- ▲▲ FIN BLOC AJOUTÉ ▲▲ -->
+
+</div>
+
+<!-- ================================================================
+     PAGE 3 — Informations au niveau du projet
+     ================================================================ -->
+<div class="page">
+  <div class="toprow">
+    <img src="/static/images/logo_bid.png" alt="Logo BID">
+    <table class="opnum-box">
+      <tr>
+        <td class="lab">Numéro d'opération</td>
+        <td class="editableOp"><input type="text" value="LH-1103" class="keep-opnum"></td>
+      </tr>
+    </table>
+  </div>
+
+  <p class="intro-red">Cette fiche comprend les aspects E&amp;S d'un projet (sous-projet) spécifique. Le spécialiste de la BID pour l'opération adaptera le formulaire aux projets de l'opération.</p>
+
+  <h1 class="report-title">Rapport semestriel de conformité environnementale et sociale</h1>
+
+  <div class="section-band">1. Informations sur le projet</div>
+
+  <table id="tbl_infos">
+    <colgroup><col style="width:17%"><col style="width:13%"><col style="width:25%"><col style="width:10%"><col style="width:25%"><col style="width:25%"></colgroup>
+    <tbody>
+      <tr>
+        <td class="h-blue">Nom des travaux et numéro de l'appel d'offres</td>
+        <td class="ed" colspan="5"><textarea>RENFORCEMENT / EXTENSION COMPLÉMENTAIRE DE LA DESSERTE EN EAU POTABLE DE LA RÉGION MÉTROPOLITAINE DE PORT-AU-PRINCE — Don 4353/GRHA — Marché M</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue" rowspan="4">Société d'entrepreneurs</td>
+        <td class="h-blue">Nom :</td>
+        <td class="ed"><textarea>IMCO-COTASA — Marché M</textarea></td>
+        <td class="h-blue" colspan="2">Date de la dernière visite de supervision par l'organisme d'exécution :</td>
+        <td class="ed"><textarea>Indiquer la fréquence approximative des visites. Si les visites de contrôle sont externalisées, indiquez-le dans la section ci-dessous.</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Spécialiste de l'environnement :</td>
+        <td class="ed"><textarea>Chaudeline TRANSTAMAR
+Adrien Jean Paulson DUPRE
+Guerolde HENRICE</textarea></td>
+        <td class="h-blue" rowspan="3">Société de surveillance</td>
+        <td class="ed"><textarea>Spécialiste de l'environnement : Nesly GELIN
+Steve Wilny DIOGENE</textarea></td>
+        <td class="ed"><textarea> Quotidiennement</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Spécialiste social :</td>
+        <td class="ed"><textarea>Chaudeline TRANSTAMAR
+Adrien Jean Paulson DUPRE</textarea></td>
+        <td class="ed"><textarea> Socialement responsable : CES / OREPA-Ouest</textarea></td>
+        <td class="ed"><textarea> Quotidiennement</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Spécialiste santé-sécurité :</td>
+        <td class="ed"><textarea>Adrien Jean Paulson DUPRE (Médecin de chantier)
+Gertha NOEL (Infirmière de chantier)</textarea></td>
+        <td class="ed"><textarea>Responsable santé-sécurité : CES / IMCO-COTASA</textarea></td>
+        <td class="ed"><textarea> Quotidiennement</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-band">2. Aspects environnementaux</div>
+
+  <table id="tbl_env">
+    <colgroup><col style="width:8%"><col style="width:14%"><col style="width:18%"><col style="width:18%"><col style="width:9%"><col style="width:13%"><col style="width:14%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-green" colspan="2">EXIGENCES</th>
+        <th class="h-green" rowspan="2">Statut actuel</th>
+        <th class="h-green" colspan="3">Prochaines étapes</th>
+        <th class="h-green" rowspan="2">LIEN VERS LES DOCUMENTS</th>
+      </tr>
+      <tr>
+        <th class="h-green" colspan="2">Description</th>
+        <th class="h-green">Description</th>
+        <th class="h-green">Date convenue</th>
+        <th class="h-green">Personne responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-green" colspan="2">Législation et réglementations nationales</td>
+        <td class="ed-vert"><textarea>Le projet respecte la législation haïtienne de protection environnementale (décret du 12 octobre 2005) et les exigences du Ministère de l'Environnement.</textarea></td>
+        <td class="ed-vert"><textarea>Maintenir la veille réglementaire et mettre à jour les autorisations si nécessaires.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>UCP / CES</textarea></td>
+        <td class="ed-vert"><textarea>Rapport de conformité réglementaire</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green" rowspan="8">Évaluations E&amp;S et plans de gestion</td>
+        <td class="h-green">Préparation</td>
+        <td class="ed-vert"><textarea>Le PGES du projet est approuvé et mis en œuvre. Les évaluations E&amp;S ont été conduites conformément aux exigences de la BID.</textarea></td>
+        <td class="ed-vert"><textarea>Mise à jour annuelle du PGES selon l'avancement des travaux.</textarea></td>
+        <td class="ed-vert"><textarea>Prochain semestre</textarea></td>
+        <td class="ed-vert"><textarea>CES / IMCO-COTASA</textarea></td>
+        <td class="ed-vert"><textarea>PGES approuvé</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Impacts transfrontaliers</td>
+        <td class="ed-vert"><textarea>Sans objet. Le projet est strictement local dans la zone métropolitaine de Port-au-Prince.</textarea></td>
+        <td class="ed-vert"><textarea>Aucune mesure requise.</textarea></td>
+        <td class="ed-vert"><textarea>Sans objet</textarea></td>
+        <td class="ed-vert"><textarea>n/a</textarea></td>
+        <td class="ed-vert"><textarea>n/a</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Habitat naturel, sites culturels</td>
+        <td class="ed-vert"><textarea>Aucun habitat naturel critique ni site culturel identifié dans la zone d'emprise du projet. Les travaux sont réalisés dans le domaine public routier.</textarea></td>
+        <td class="ed-vert"><textarea>Maintenir la vigilance en cas de découverte fortuite.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>CES / Mission de contrôle</textarea></td>
+        <td class="ed-vert"><textarea>Rapport de suivi ES</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Matières dangereuses</td>
+        <td class="ed-vert"><textarea>Stockage du carburant et des lubrifiants conforme aux normes. Aucun déversement signalé durant le semestre.</textarea></td>
+        <td class="ed-vert"><textarea>Poursuivre l'application des procédures de stockage et de manipulation.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>IMCO-COTASA / CES</textarea></td>
+        <td class="ed-vert"><textarea>Fiches de stockage</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Prévention et réduction de la pollution</td>
+        <td class="ed-vert"><textarea>Arrosage régulier des voies pour limiter les nuisances de poussière. Tri et collecte des déchets de chantier mis en place.</textarea></td>
+        <td class="ed-vert"><textarea>Maintenir et renforcer les dispositifs anti-poussière et la gestion des déchets.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>CES / IMCO-COTASA</textarea></td>
+        <td class="ed-vert"><textarea>Rapport environnemental mensuel</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Projets en cours de construction</td>
+        <td class="ed-vert"><textarea>Le projet est en cours de construction. Le suivi E&amp;S est intégré aux réunions hebdomadaires de chantier.</textarea></td>
+        <td class="ed-vert"><textarea>Maintenir les inspections conjointes et le reporting hebdomadaire.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>Mission de contrôle / CES</textarea></td>
+        <td class="ed-vert"><textarea>PV de réunion hebdomadaire</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Gestion des risques de catastrophes</td>
+        <td class="ed-vert"><textarea>Le plan d'urgence en cas d'inondation est en place, avec une attention particulière pour la saison cyclonique.</textarea></td>
+        <td class="ed-vert"><textarea>Actualiser le plan avant la saison cyclonique 2026.</textarea></td>
+        <td class="ed-vert"><textarea>Avril 2026</textarea></td>
+        <td class="ed-vert"><textarea>CES / OREPA-Ouest</textarea></td>
+        <td class="ed-vert"><textarea>Plan d'urgence</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-green">Autres risques ou impacts</td>
+        <td class="ed-vert"><textarea>Aucun impact majeur non anticipé n'a été identifié au cours du semestre.</textarea></td>
+        <td class="ed-vert"><textarea>Poursuivre le suivi et adapter le PGES en fonction de l'évolution du chantier.</textarea></td>
+        <td class="ed-vert"><textarea>Suivi continu</textarea></td>
+        <td class="ed-vert"><textarea>CES / Mission de contrôle</textarea></td>
+        <td class="ed-vert"><textarea>Rapports de suivi</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_env">＋ Ajouter une exigence</button>
+    <button class="btn-action del" data-del="tbl_env">✕ Supprimer la dernière ligne</button>
+  </div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 4 — SST + Accidents + Consultations
+     ================================================================ -->
+<div class="page">
+
+  <div class="section-band">3. Santé et sécurité au travail et dans la communauté (SST)</div>
+
+  <table id="tbl_sst">
+    <colgroup><col style="width:10%"><col style="width:20%"><col style="width:20%"><col style="width:10%"><col style="width:11%"><col style="width:10%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-yellow" rowspan="2">EXIGENCES</th>
+        <th class="h-yellow" rowspan="2">Description et état de conformité</th>
+        <th class="h-yellow" colspan="3">Prochaines étapes</th>
+        <th class="h-yellow" rowspan="2">LIEN VERS LES DOCUMENTS</th>
+      </tr>
+      <tr>
+        <th class="h-yellow">Description</th>
+        <th class="h-yellow">Date convenue</th>
+        <th class="h-yellow">Personne responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-yellow" colspan="2">Plan SST</td>
+        <td class="ed"><textarea>Plan SST validé et diffusé à l'ensemble des ouvriers. Sessions d'information réalisées avec le médecin de chantier.</textarea></td>
+        <td class="ed"><textarea>Maintenir les briefings SST quotidiens et l'évaluation continue des risques.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>Médecin de chantier / CES</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-yellow" colspan="2">Plans d'urgence</td>
+        <td class="ed"><textarea>Plans d'urgence incendie et inondation affichés sur les chantiers. Trousse de premiers secours présente.</textarea></td>
+        <td class="ed"><textarea>Vérifier mensuellement le matériel d'urgence et former de nouveaux secouristes.</textarea></td>
+        <td class="ed"><textarea>Mensuel</textarea></td>
+        <td class="ed"><textarea>IMCO-COTASA</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-yellow" colspan="2">Plans communautaires santé-sécurité</td>
+        <td class="ed"><textarea>Sensibilisation des riverains à la sécurité aux abords des chantiers : signalisation et signaleuses déployées.</textarea></td>
+        <td class="ed"><textarea>Poursuivre les actions de sensibilisation communautaire et le balisage des zones à risque.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / IMCO-COTASA</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_sst">＋ Ajouter une exigence SST</button>
+    <button class="btn-action del" data-del="tbl_sst">✕ Supprimer la dernière ligne</button>
+  </div>
+
+  <div class="section-band">Accidents / incidents pendant le semestre</div>
+
+  <table>
+    <colgroup><col style="width:18%"><col style="width:32%"><col style="width:30%"><col style="width:30%"></colgroup>
+    <tbody>
+      <tr>
+        <td class="h-yellow" rowspan="2">Nombre de cas dans le semestre :</td>
+        <td class="ed" rowspan="2"><textarea>3 accidents et 1 incident (mineurs)</textarea></td>
+        <td class="h-yellow">Indice de fréquence :</td>
+        <td class="ed"><textarea>0 accident grave / 100 000 h</textarea></td>
+      </tr>
+      <tr>
+        <td class="h-yellow">Indice de gravité :</td>
+        <td class="ed" colspan="3"><textarea>RAS — aucun arrêt de travail prolongé</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table id="tbl_events" style="margin-top:6px">
+    <colgroup><col style="width:18%"><col style="width:12%"><col style="width:36%"><col style="width:18%"><col style="width:16%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-yellow">ÉVÉNEMENT</th>
+        <th class="h-yellow">Date d'enregistrement</th>
+        <th class="h-yellow">LES ACTIONS CORRECTIVES, D'ATTÉNUATION, DE PRÉVENTION OU D'INDUCTION</th>
+        <th class="h-yellow">Personne responsable</th>
+        <th class="h-yellow">LIEN VERS LES DOCUMENTS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="ed"><textarea>Chute d'un ouvrier (sans gravité)</textarea></td>
+        <td class="ed"><textarea>12 mai 2026</textarea></td>
+        <td class="ed"><textarea>Sensibilisation renforcée et rappel sur le port du harnais lors de travaux en hauteur.</textarea></td>
+        <td class="ed"><textarea>Médecin de chantier</textarea></td>
+        <td class="ed"><textarea>Fiche d'incident</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+        <td class="ed"><textarea></textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_events">＋ Ajouter un événement</button>
+    <button class="btn-action del" data-del="tbl_events">✕ Supprimer la dernière ligne</button>
+  </div>
+
+  <div class="section-band">4. Des consultations publiques et des processus d'engagement communautaire significatifs</div>
+
+  <table id="tbl_consult">
+    <colgroup><col style="width:18%"><col style="width:24%"><col style="width:22%"><col style="width:9%"><col style="width:14%"><col style="width:13%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-blue">EXIGENCES</th>
+        <th class="h-blue">Actions menées au cours du semestre</th>
+        <th class="h-blue">Atténuation, actions correctives et/ou prochaines étapes — Description</th>
+        <th class="h-blue">Date convenue</th>
+        <th class="h-blue">Prochaines étapes</th>
+        <th class="h-blue">LIEN VERS LES DOCUMENTS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-blue">Des consultations utiles</td>
+        <td class="ed"><textarea>Des consultations et séances d'information ont été organisées avec les autorités locales, les riverains et les parties prenantes sur les travaux projetés.</textarea></td>
+        <td class="ed"><textarea>Poursuivre les consultations communautaires et le traitement des préoccupations exprimées par les parties prenantes.</textarea></td>
+        <td class="ed"><textarea>03 juillet 2025</textarea></td>
+        <td class="ed"><textarea>Accord de l'approbation du projet par les bénéficiaires</textarea></td>
+        <td class="ed"><textarea>PV, listes de présence, photos</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Activités d'engagement</td>
+        <td class="ed"><textarea>Activités d'engagement : campagnes de diffusion et d'éducation, communiqués de presse, production de matériel d'information, réunions communautaires.</textarea></td>
+        <td class="ed"><textarea>Maintenir la fréquence des campagnes d'information et élargir aux nouveaux quartiers touchés.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>Élargissement des zones couvertes</textarea></td>
+        <td class="ed"><textarea>Coupures presse, photos</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-blue">Suivi participatif (le cas échéant)</td>
+        <td class="ed"><textarea>Prise de contact avec les parties prenantes : autorités locales, policières et religieuses, OCB, responsables scolaires et notables.</textarea></td>
+        <td class="ed"><textarea>Présentation du groupement à la communauté bénéficiaire, présentation du PGES avant, pendant et après, présentation du volet technique du projet aux communautés.</textarea></td>
+        <td class="ed"><textarea>03 juillet 2025</textarea></td>
+        <td class="ed"><textarea>Accord de l'approbation du projet par les bénéficiaires</textarea></td>
+        <td class="ed"><textarea>Courriels / PV</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_consult">＋ Ajouter une action de consultation</button>
+    <button class="btn-action del" data-del="tbl_consult">✕ Supprimer la dernière ligne</button>
+  </div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 5 — GRM
+     ================================================================ -->
+<div class="page">
+  <div class="section-band">5. Mécanisme de règlement des griefs (GRM)<span class="parenthese">(ce tableau peut être remplacé par le rapport ou l'enregistrement généré par le système GRM)</div>
+
+  <table>
+    <colgroup><col style="width:32%"><col style="width:68%"></colgroup>
+    <tbody>
+      <tr>
+        <td class="h-blue">Personne en charge du GRM</td>
+        <td class="ed"><textarea>CES / OREPA-Ouest</textarea></td>
+      </tr>
+      <tr>
+        <td class="h-blue">Nº de demandes reçues</td>
+        <td class="ed"><textarea>4 plaintes enregistrées au cours du semestre</textarea></td>
+      </tr>
+      <tr>
+        <td class="h-blue">Temps de réponse moyen :</td>
+        <td class="ed"><textarea>24 à 72 heures</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table id="tbl_grm" style="margin-top:6px">
+    <colgroup><col style="width:5%"><col style="width:18%"><col style="width:10%"><col style="width:23%"><col style="width:22%"><col style="width:13%"><col style="width:9%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-blue">#</th>
+        <th class="h-blue">Thème de la demande/plainte</th>
+        <th class="h-blue">Moyens d'admission</th>
+        <th class="h-blue">Réponse fournie</th>
+        <th class="h-blue">Actions à mener en fonction du contenu de la demande ou de la plainte</th>
+        <th class="h-blue">Personne responsable</th>
+        <th class="h-blue">LIEN VERS LES DOCUMENTS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="ed"><input type="text" value="1"></td>
+        <td class="ed"><textarea>Plainte pour affouillement interdisant la rentrée des résidents à Vivy-Mitchell, rue P Janvier.</textarea></td>
+        <td class="ed"><textarea>Téléphone</textarea></td>
+        <td class="ed"><textarea>La CES a parlé aux résidents et le Groupement IMCO-COTASA fera le béton de propreté dans les semaines prochaines (3ᵉ semaine de juillet).</textarea></td>
+        <td class="ed"><textarea>Sessions de sensibilisation continue et porte-à-porte réalisées par l'équipe ES du groupement et la CES.</textarea></td>
+        <td class="ed"><textarea>Chaudeline TRANSTAMAR, Eben-Ezer Saint-Roc DUPRE, Ing. Stanley JACQUES</textarea></td>
+        <td class="ed"><textarea>Fiche de plainte, photos</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed"><input type="text" value="2"></td>
+        <td class="ed"><textarea>Plainte pour nuage de poussière et nuisance sonore à la rue Azor de Vivy-Mitchell.</textarea></td>
+        <td class="ed"><textarea>Téléphone</textarea></td>
+        <td class="ed"><textarea>La CES a demandé aux responsables ES du marché d'augmenter la fréquence de l'arrosage.</textarea></td>
+        <td class="ed"><textarea>Mise en place d'eau pour l'arrosage.</textarea></td>
+        <td class="ed"><textarea>Chaudeline TRANSTAMAR, Eben-Ezer Saint-Roc DUPRE</textarea></td>
+        <td class="ed"><textarea>Fiche de plainte, photos</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed"><input type="text" value="3"></td>
+        <td class="ed"><textarea>Plainte pour parterre de fleur endommagé à Village des Fleurs de Vivy-Mitchell.</textarea></td>
+        <td class="ed"><textarea>Téléphone</textarea></td>
+        <td class="ed"><textarea>La CES a répondu par Whatssap au comité de Village des Fleurs. Le Groupement fera la réparation du parterre lors des travaux de béton définitif de la chaussée.</textarea></td>
+        <td class="ed"><textarea>Bonne communication avec les résidents.</textarea></td>
+        <td class="ed"><textarea>Chaudeline TRANSTAMAR, Eben-Ezer Saint-Roc DUPRE, Ing. Jean Wilner JOSEPH</textarea></td>
+        <td class="ed"><textarea>Fiche de plainte, photos</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_grm">＋ Ajouter une plainte</button>
+    <button class="btn-action del" data-del="tbl_grm">✕ Supprimer la dernière ligne</button>
+  </div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 6 — Réinstallation + Peuples autochtones + Aspects sociaux
+     ================================================================ -->
+<div class="page">
+
+  <div class="section-band">6. Mise en œuvre du plan de réinstallation et/ou du plan de rétablissement des moyens de subsistance<span class="parenthese">(le cas échéant. Le contenu doit être adapté par le spécialiste de la BID en fonction des besoins)</span></div>
+
+  <table>
+    <colgroup><col style="width:45%"><col style="width:55%"></colgroup>
+    <tbody>
+      <tr>
+        <td class="h-salmon">Unités familiales (UF) à réinstaller :</td>
+        <td class="ed"><textarea>NA — aucun déplacement physique de ménages.</textarea></td>
+      </tr>
+      <tr>
+        <td class="h-salmon">Pourcentage d'avancement à ce jour (FU réinstallés / FU à réinstaller) :</td>
+        <td class="ed"><textarea>60 % pour pose de conduites et 41 % pour finance et travaux.</textarea></td>
+      </tr>
+      <tr>
+        <td class="h-salmon">Lien vers le plan de réinstallation ou le plan de rétablissement des moyens de subsistance publié :</td>
+        <td class="ed"><textarea>NA</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table id="tbl_reset" style="margin-top:6px">
+    <colgroup><col style="width:22%"><col style="width:20%"><col style="width:20%"><col style="width:11%"><col style="width:13%"><col style="width:14%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-salmon" rowspan="2">Description <span class="parenthese">(à prendre en compte le cas échéant)</span></th>
+        <th class="h-salmon" rowspan="2">Statut actuel</th>
+        <th class="h-salmon" colspan="3">Atténuation, mesures correctives et prochaines étapes</th>
+        <th class="h-salmon" rowspan="2">LIEN VERS LES DOCUMENTS</th>
+      </tr>
+      <tr>
+        <th class="h-salmon">Description</th>
+        <th class="h-salmon">Date de l'accord</th>
+        <th class="h-salmon">Personne responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-salmon">Préparation ou mise à jour du recensement</td>
+        <td class="ed"><textarea>Aucun recensement requis. Les travaux sont réalisés dans l'emprise publique et n'ont entraîné aucun déplacement de personnes.</textarea></td>
+        <td class="ed"><textarea>Maintenir la surveillance afin de s'assurer qu'aucune occupation ne soit affectée pendant l'exécution des travaux.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / Groupement / Mission de contrôle</textarea></td>
+        <td class="ed"><textarea>Rapport de suivi ES</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-salmon">Consultations</td>
+        <td class="ed"><textarea>Des consultations et séances d'information ont été organisées avec les autorités locales, les riverains et les parties prenantes.</textarea></td>
+        <td class="ed"><textarea>Poursuivre les consultations communautaires et le traitement des préoccupations exprimées par les parties prenantes.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / OREPA-Ouest / Groupement</textarea></td>
+        <td class="ed"><textarea>PV, listes de présence, photos</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-salmon">Transfert d'unités familiales et/ou d'équipements collectifs</td>
+        <td class="ed"><textarea>Aucun transfert d'unités familiales, de commerces ou d'équipements n'a été nécessaire.</textarea></td>
+        <td class="ed"><textarea>Aucune mesure corrective requise.</textarea></td>
+        <td class="ed"><textarea>Sans objet</textarea></td>
+        <td class="ed"><textarea>CES</textarea></td>
+        <td class="ed"><textarea>Rapports de suivi</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-salmon">Réinstallations temporaires</td>
+        <td class="ed"><textarea>Aucune</textarea></td>
+        <td class="ed"><textarea>Sans objet</textarea></td>
+        <td class="ed"><textarea>Sans objet</textarea></td>
+        <td class="ed"><textarea>CES</textarea></td>
+        <td class="ed"><textarea>Rapport de suivi</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-salmon">Mécanisme de résolution des litiges</td>
+        <td class="ed"><textarea>Fonctionnel, intégré au MGP. Toutes les plaintes ont reçu une première réponse en 24-72 heures.</textarea></td>
+        <td class="ed"><textarea>Poursuivre le suivi et produire un rapport trimestriel de traitement des plaintes.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / Groupement</textarea></td>
+        <td class="ed"><textarea>Registre des plaintes</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-salmon">Négociation et paiement des indemnités</td>
+        <td class="ed"><textarea>Sans objet — aucun ménage à indemniser.</textarea></td>
+        <td class="ed"><textarea>Sans objet</textarea></td>
+        <td class="ed"><textarea>Sans objet</textarea></td>
+        <td class="ed"><textarea>n/a</textarea></td>
+        <td class="ed"><textarea>n/a</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-salmon">Suivi et évaluation de l'efficacité</td>
+        <td class="ed"><textarea>Indicateurs de suivi définis et renseignés dans les rapports mensuels.</textarea></td>
+        <td class="ed"><textarea>Ajuster les indicateurs en fonction des leçons apprises.</textarea></td>
+        <td class="ed"><textarea>Trimestriel</textarea></td>
+        <td class="ed"><textarea>CES / UCP</textarea></td>
+        <td class="ed"><textarea>Rapport trimestriel</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_reset">＋ Ajouter une ligne</button>
+    <button class="btn-action del" data-del="tbl_reset">✕ Supprimer la dernière ligne</button>
+  </div>
+
+  <div class="section-band">7. Peuples autochtones<span class="parenthese">(le cas échéant, le contenu doit être adapté par le spécialiste de la BID)</span></div>
+
+  <table id="tbl_ip">
+    <colgroup><col style="width:22%"><col style="width:20%"><col style="width:20%"><col style="width:11%"><col style="width:13%"><col style="width:14%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-salmcl">Exigences</th>
+        <th class="h-salmcl" rowspan="2">Statut actuel</th>
+        <th class="h-salmcl" colspan="3">Atténuation, mesures correctives et prochaines étapes</th>
+        <th class="h-salmcl" rowspan="2">LIEN VERS LES DOCUMENTS</th>
+      </tr>
+      <tr>
+        <th class="h-salmcl">Description</th>
+        <th class="h-salmcl">Description</th>
+        <th class="h-salmcl">Date de l'accord</th>
+        <th class="h-salmcl">Personne responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-salmcl">Analyse socioculturelle</td>
+        <td class="ed"><textarea>Sans objet. Aucune communauté autochtone n'est présente dans la zone du projet.</textarea></td>
+        <td class="ed"><textarea>Maintenir une veille sociale pendant toute la durée des travaux afin de détecter toute situation nécessitant l'application de la politique relative aux peuples autochtones.</textarea></td>
+        <td class="ed"><textarea>Sans objet</textarea></td>
+        <td class="ed"><textarea>CES / OREPA-Ouest / Groupement</textarea></td>
+        <td class="ed"><textarea>EIES / PGES, Rapports de suivi</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-salmcl">Consultations, négociations de bonne foi et accords documentés</td>
+        <td class="ed"><textarea>Sans objet. Aucune communauté autochtone n'étant présente dans la zone du projet, aucune consultation spécifique n'a été réalisée à ce titre.</textarea></td>
+        <td class="ed"><textarea>En cas d'identification ultérieure d'une communauté autochtone, engager des consultations préalables, libres, informées et de bonne foi conformément aux politiques de la BID.</textarea></td>
+        <td class="ed"><textarea>Sans objet</textarea></td>
+        <td class="ed"><textarea>CES / OREPA-Ouest</textarea></td>
+        <td class="ed"><textarea>Rapport de consultation</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-salmcl">Mise en œuvre de mesures d'atténuation, de suivi et de compensation</td>
+        <td class="ed"><textarea>Sans objet. Aucun impact sur des peuples autochtones n'a été identifié.</textarea></td>
+        <td class="ed"><textarea>Poursuivre le suivi environnemental et social afin de confirmer l'absence d'impacts sur les populations autochtones pendant l'exécution des travaux.</textarea></td>
+        <td class="ed"><textarea>Suivi continu</textarea></td>
+        <td class="ed"><textarea>CES / Mission de contrôle</textarea></td>
+        <td class="ed"><textarea>Rapport mensuel de suivi ES</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_ip">＋ Ajouter une exigence</button>
+    <button class="btn-action del" data-del="tbl_ip">✕ Supprimer la dernière ligne</button>
+  </div>
+
+  <div class="section-band">8. Autres aspects de la gestion sociale<span class="red-note">(le cas échéant)</span></div>
+
+  <table id="tbl_soc">
+    <colgroup><col style="width:22%"><col style="width:20%"><col style="width:20%"><col style="width:11%"><col style="width:13%"><col style="width:14%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-rose">Exigences</th>
+        <th class="h-rose" rowspan="2">Statut actuel</th>
+        <th class="h-rose" colspan="3">Atténuation, mesures correctives et prochaines étapes</th>
+        <th class="h-rose" rowspan="2">LIEN VERS LES DOCUMENTS</th>
+      </tr>
+      <tr>
+        <th class="h-rose">Description</th>
+        <th class="h-rose">Description</th>
+        <th class="h-rose">Date de l'accord</th>
+        <th class="h-rose">Personne responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="data-row">
+        <td class="h-rose">Aspects liés au genre</td>
+        <td class="ed"><textarea>Participation des femmes assurée sur les chantiers (25 % de la main-d'œuvre : 10 femmes sur 40 ouvriers), notamment comme signaleuses et agents de sensibilisation. Aucune plainte liée à la discrimination ou au harcèlement n'a été enregistrée durant le semestre.</textarea></td>
+        <td class="ed"><textarea>Poursuivre la promotion de l'égalité des chances, maintenir la sensibilisation contre le harcèlement et les VBG/EAS-HS, renforcer la participation des femmes dans les activités communautaires et le suivi des conditions de travail.</textarea></td>
+        <td class="ed"><textarea>Prochain semestre</textarea></td>
+        <td class="ed"><textarea>IMCO-COTASA / CES / OREPA-Ouest</textarea></td>
+        <td class="ed"><textarea>Rapport CES, Registres sensibilisation, liste présence</textarea></td>
+      </tr>
+      <tr class="data-row">
+        <td class="h-rose">Autres</td>
+        <td class="ed"><textarea>Le mécanisme de gestion des plaintes demeure fonctionnel. Les activités de sensibilisation communautaire et de suivi social sont réalisées régulièrement.</textarea></td>
+        <td class="ed"><textarea>Renforcer le suivi des plaintes, poursuivre les réunions communautaires et les inspections environnementales et sociales, assurer le suivi de la conformité aux mesures du PGES.</textarea></td>
+        <td class="ed"><textarea>Prochain semestre</textarea></td>
+        <td class="ed"><textarea>CES / OREPA-Ouest et IMCO-COTASA</textarea></td>
+        <td class="ed"><textarea>Registre de plainte, rapport de suivi, PV réunions</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_soc">＋ Ajouter un aspect</button>
+    <button class="btn-action del" data-del="tbl_soc">✕ Supprimer la dernière ligne</button>
+  </div>
+
+</div>
+
+<!-- ================================================================
+     PAGE 7 — Surveillance + AUTRES COMMENTAIRES
+     ================================================================ -->
+<div class="page">
+  <div class="section-band">9. Surveillance de l'environnement effectuée pendant le semestre</div>
+
+  <table id="tbl_surv">
+    <colgroup><col style="width:12%"><col style="width:20%"><col style="width:15%"><col style="width:25%"><col style="width:12%"><col style="width:15%"><col style="width:30%"><col style="width:15%"><col style="width:15%"></colgroup>
+    <thead>
+      <tr>
+        <th class="h-blue">Date</th>
+        <th class="h-blue">Point d'échantillonnage</th>
+        <th class="h-blue">Coordonnées</th>
+        <th class="h-blue">Résultats</th>
+        <th class="h-blue">Limite légale / standard utilisée</th>
+        <th class="h-blue">Est-il supérieur à la limite ?</th>
+        <th class="h-blue">LES ACTIONS CORRECTIVES, D'ATTÉNUATION OU DE PRÉVENTION</th>
+        <th class="h-blue">RESPONSABLE</th>
+        <th class="h-blue">LIEN VERS LES DOCUMENTS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="h-green center" colspan="9" style="text-align:center">Eaux souterraines</td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+      </tr>
+      <tr>
+        <td class="h-green center" colspan="9" style="text-align:center">Eau de surface</td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+      </tr>
+      <tr>
+        <td class="h-green center" colspan="9" style="text-align:center">Qualité de l'air</td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+      </tr>
+      <tr>
+        <td class="h-green center" colspan="9" style="text-align:center">Sol</td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+      </tr>
+      <tr>
+        <td class="h-green center" colspan="9" style="text-align:center">Autres (effluents, bruit, vibrations, etc.)</td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+      </tr>
+      <tr class="data-row">
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><textarea></textarea></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+        <td class="ed-surv"><input type="text" value=""></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row-actions">
+    <button class="btn-action" data-add="tbl_surv">＋ Ajouter un point de surveillance</button>
+    <button class="btn-action del" data-del="tbl_surv">✕ Supprimer la dernière ligne</button>
+  </div>
+
+  <div class="autres-com-label">AUTRES COMMENTAIRES</div>
+  <div class="autres-com-box">Au cours du semestre, les activités de suivi environnemental et social se sont poursuivies de manière régulière à travers des visites de terrain, des séances de sensibilisation, le contrôle du port des EPI, le suivi du balisage, la gestion des plaintes et la vérification des mesures d'atténuation prévues dans le PGES. Les non-conformités identifiées ont été notifiées au Groupement et leur mise en conformité fait l'objet d'un suivi continu par la CES. La coordination entre la CES, l'OREPA-Ouest, la Mission de contrôle et le Groupement reste fluide.</div>
+
+  <!-- ▼▼ BLOC AJOUTÉ — Préparé par / Révisé par (page finale) ▼▼ -->
+  <table class="prep-table" style="margin-top:10px; width:60%">
+    <colgroup><col style="width:22%"><col style="width:45%"><col style="width:11%"><col style="width:22%"></colgroup>
+    <tbody>
+      <tr>
+        <td class="ed-white">Préparé par :</td>
+        <td class="ed-white"><textarea>Cellule Environnementale et Sociale (CES)</textarea></td>
+        <td class="ed-white">Date :</td>
+        <td class="ed-white"><textarea>16 juillet 2026</textarea></td>
+      </tr>
+      <tr>
+        <td class="ed-white">Révisé par :</td>
+        <td class="ed-white" colspan="3"><textarea>Nesly GELIN</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- ▲▲ FIN BLOC AJOUTÉ ▲▲ -->
+
+</div>
+
+
+
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-ces_modele_rapport_bid_ees');
+    if (!container) return;
+    
+    /* ================================================================
+   script.js — Logique du modèle de rapport BID
+   - Auto-grow textareas
+   - Boutons + Ajouter une ligne / ✕ Supprimer la dernière ligne
+   - Numérotation auto (# dans GRM)
+   - Pagination auto
+   - Reset global
+   - TOUT LE CONTENU .page rendu éditable (contenteditable="true")
+   ================================================================ */
+
+/* --------- Auto-grow textarea --------- */
+function autoGrow(el) {
+  el.style.height = "auto";
+  el.style.height = (el.scrollHeight + 2) + "px";
+}
+
+document.addEventListener("input", function (e) {
+  if (e.target && e.target.tagName === "TEXTAREA") {
+    autoGrow(e.target);
+  }
+});
+
+window.addEventListener("load", function () {
+  container.querySelectorAll('textarea').forEach(autoGrow);
+});
+
+/* ================================================================
+   BOUTONS + AJOUTER / ✕ SUPPRIMER
+   ----------------------------------------------------------------
+   Les boutons sont HORS des tables (dans .row-actions).
+   - On écoute "mousedown" en capture pour empêcher le parent
+     contenteditable de capturer le clic (sinon le bouton ne
+     reçoit jamais son événement "click").
+   - On écoute "click" en capture pour exécuter l'action.
+   ================================================================ */
+
+/* Empêche le contenteditable parent de voler le clic */
+document.addEventListener("mousedown", function (e) {
+  const btn = e.target.closest("[data-add], [data-del]");
+  if (btn) {
+    e.preventDefault();
+  }
+}, true);
+
+document.addEventListener("click", function (e) {
+
+  /* -------------------- + Ajouter une ligne -------------------- */
+  const addBtn = e.target.closest("[data-add]");
+  if (addBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const tid = addBtn.dataset.add;
+    const table = document.getElementById(tid);
+    if (!table) return;
+
+    const dataRows = table.querySelectorAll("tr.data-row");
+    if (!dataRows.length) return;
+
+    const template = dataRows[dataRows.length - 1];
+    const clone = template.cloneNode(true);
+
+    /* Vider inputs / textareas du clone */
+    clone.querySelectorAll("input, textarea").forEach(function (el) {
+      if (el.tagName === "TEXTAREA") {
+        el.value = "";
+        setTimeout(function () { autoGrow(el); }, 0);
+      } else {
+        el.value = "";
+      }
+    });
+
+    /* Vider le texte des cellules sans formulaire (préserve <br>, <small>…) */
+    clone.querySelectorAll("td, th").forEach(function (cell) {
+      if (cell.querySelector("input, textarea")) return;
+      cell.childNodes.forEach(function (n) {
+        if (n.nodeType === 3) n.textContent = "";
+      });
+    });
+
+    /* Rénumérotation GRM */
+    const firstCell = clone.cells[0];
+    if (firstCell) {
+      const inp = firstCell.querySelector("input");
+      if (inp && table.id === "tbl_grm") {
+        inp.value = dataRows.length + 1;
+      } else if (inp) {
+        inp.value = "";
+      }
+    }
+
+    template.parentNode.insertBefore(clone, template.nextSibling);
+    clone.querySelectorAll("textarea").forEach(autoGrow);
+    clone.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+
+  /* -------------------- ✕ Supprimer LA DERNIÈRE ligne -------------------- */
+  const delBtn = e.target.closest("[data-del]");
+  if (delBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const tid = delBtn.dataset.del;
+    const table = document.getElementById(tid);
+    if (!table) return;
+
+    const dataRows = table.querySelectorAll("tr.data-row");
+    if (dataRows.length <= 1) {
+      alert("Impossible de supprimer : il faut garder au moins une ligne dans ce tableau.");
+      return;
+    }
+
+    /* ▲▲ CORRECTION : le bouton n'est pas dans un <tr>,
+       on cible explicitement la DERNIÈRE ligne de données. ▲▲ */
+    const lastRow = dataRows[dataRows.length - 1];
+    lastRow.parentNode.removeChild(lastRow);
+
+    /* Rénumérotation GRM après suppression */
+    if (tid === "tbl_grm") {
+      table.querySelectorAll("tr.data-row").forEach(function (tr, i) {
+        const inp = tr.cells[0] && tr.cells[0].querySelector("input");
+        if (inp) inp.value = i + 1;
+      });
+    }
+    return;
+  }
+}, true);
+
+/* --------- Reset global --------- */
+function resetAll() {
+  if (!confirm("Réinitialiser tous les champs ?")) return;
+  document.querySelectorAll('input[type="text"]').forEach(function (i) {
+    if (!i.classList.contains("keep-opnum")) i.value = "";
+  });
+  container.querySelectorAll('textarea').forEach(function (t) {
+    t.value = "";
+    autoGrow(t);
+  });
+}
+
+/* --------- Pagination automatique --------- */
+document.addEventListener("DOMContentLoaded", function () {
+  let n = 1;
+  container.querySelectorAll('.page').forEach(function (p) {
+    const pn = p.querySelector(".footer-page .pn");
+    if (pn) pn.textContent = n++;
+  });
+});
+
+/* --------- Éviter la coupure de ligne au PDF --------- */
+document.addEventListener("DOMContentLoaded", function () {
+  container.querySelectorAll('tr').forEach(function (tr) {
+    tr.style.pageBreakInside = "avoid";
+  });
+});
+
+/* ================================================================
+   RENDRE TOUT LE CONTENU .page ÉDITABLE
+   ----------------------------------------------------------------
+   - On pose contenteditable="true" sur chaque .page
+   - On exclut : boutons, .btn-action, .row-actions, images
+   - Les <input> et <textarea> restent natifs et fonctionnels
+   ================================================================ */
+function makePageEditable(root) {
+  var scope = root || document;
+
+  if (scope.classList && scope.classList.contains("page")) {
+    scope.setAttribute("contenteditable", "true");
+  }
+
+  scope.querySelectorAll(".btn-action, button, img, .row-actions").forEach(function (el) {
+    el.setAttribute("contenteditable", "false");
+  });
+  scope.querySelectorAll(".toolbar").forEach(function (el) {
+    el.setAttribute("contenteditable", "false");
+  });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  container.querySelectorAll('.page').forEach(function (page) {
+    page.setAttribute("contenteditable", "true");
+  });
+  makePageEditable(document);
+});
+  } catch(err) {
+    console.warn('Script error in model-holder-ces_modele_rapport_bid_ees:', err);
+  }
+})();
+
+</script>

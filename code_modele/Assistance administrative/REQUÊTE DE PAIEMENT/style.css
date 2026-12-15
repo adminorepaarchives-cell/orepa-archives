@@ -1,0 +1,308 @@
+/* =========================================================
+   REQUÊTE DE PAIEMENT — OREPA OUEST
+   ========================================================= */
+
+:root {
+  --body-bg: #eef1f5;
+  --page-bg: #ffffff;
+  --border:  #c9c9c9;
+  --line:    #000;
+  --footer-blue: #1a4fa0;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: "Times New Roman", Times, serif;
+  color: #111;
+}
+
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+.toolbar {
+  position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+}
+.tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tb-row-2 { margin-top: 8px; }
+
+.tb-title { font-weight: 700; color: #1a3a6e; font-size: 14px; }
+.tb-label { font-size: 12.5px; font-weight: 600; color: #333; }
+.tb-sep {
+  display: inline-block; width: 1px; height: 22px;
+  background: var(--border); margin: 0 6px;
+}
+
+.toolbar button,
+.toolbar .btn-file {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+}
+.toolbar button:hover,
+.toolbar .btn-file:hover { background: #eaf1fb; border-color: #9bb4d6; }
+
+.toolbar .tb-print     { background: #1a3a6e; color: #fff; border-color: #1a3a6e; }
+.toolbar .tb-print:hover { background: #102a52; }
+.toolbar .tb-secondary { background: #eef3fa; border-color: #9bb4d6; color: #1a3a6e; }
+.toolbar .tb-merge     { background: #e9f5ec; border-color: #7fb98a; color: #1f5c2c; }
+.toolbar .tb-merge:hover { background: #d8ecdd; }
+.toolbar .tb-danger    { background: #fdecec; border-color: #e8b5b5; color: #a01c1c; }
+.toolbar .tb-danger:hover { background: #f9d9d9; }
+
+.tb-inline {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px;
+}
+.tb-inline select,
+.tb-inline input[type="number"] {
+  padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 4px; background: #fff;
+}
+.tb-inline input[type="number"] { width: 50px; }
+
+.btn-file { position: relative; overflow: hidden; display: inline-block; }
+.btn-file input[type="file"] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer;
+}
+
+.tb-hint { margin-top: 8px; font-size: 12px; color: #666; }
+
+/* =========================================================
+   DOCUMENT — feuille A4
+   ========================================================= */
+#doc {
+  background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 15mm 15mm 15mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  outline: none;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11pt;
+  line-height: 1.4;
+  color: #111;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================
+   EN-TÊTE DU DOCUMENT
+   ========================================================= */
+.doc-header {
+  margin: 0 0 14px;
+  flex-shrink: 0;
+}
+
+.hdr-logos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+.hdr-logos .logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+.hdr-logos .logo-orepa  { height: 55px; }
+.hdr-logos .logo-haiti  { height: 70px; }
+.hdr-logos .logo-dinepa { height: 50px; }
+
+#doc p.org-line {
+  text-align: center;
+  margin: 8px 0 0;
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.35;
+  text-transform: uppercase;
+  width: 100%;
+}
+#doc p.org-line-2 {
+  margin-top: 2px;
+  font-size: 12pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header-rule {
+  border: none;
+  border-top: 1.5px solid #000;
+  margin: 10px 0 16px;
+}
+
+/* =========================================================
+   TITRE
+   ========================================================= */
+#doc h1.doc-title {
+  text-align: center;
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 6px 0 14px;
+  padding: 0;
+  border: none;
+  color: #111;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   TABLEAU PRINCIPAL
+   ========================================================= */
+#doc table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 20px;
+  font-size: 10.5pt;
+  table-layout: fixed;
+  border: 1.5px solid var(--line);
+}
+#doc table.tbl th,
+#doc table.tbl td {
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+#doc table.tbl th.lbl {
+  font-weight: 700;
+  text-align: left;
+  background: #ffffff;
+  color: #111;
+  font-size: 10.5pt;
+}
+#doc table.tbl td {
+  text-align: left;
+  font-size: 10.5pt;
+}
+
+/* Cellule sélectionnée */
+#doc table.tbl td.cell-selected,
+#doc table.tbl th.cell-selected {
+  outline: 2px solid #1a7ee0;
+  outline-offset: -2px;
+}
+
+/* Petites cases à cocher */
+.checkbox-empty {
+  display: inline-block;
+  font-size: 12pt;
+  line-height: 1;
+  vertical-align: -2px;
+  margin: 0 1px;
+}
+
+/* =========================================================
+   CELLULES SIGNATURE (Justifié / Approuvé / Validé)
+   ========================================================= */
+#doc table.tbl td.sig-cell {
+  padding: 6px 8px 8px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.sig-mini {
+  height: 32px;
+  border-bottom: 1px solid #000;
+  width: 70%;
+  margin: 0 auto 4px;
+  position: relative;
+}
+.sig-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+  font-style: italic;
+  font-size: 8pt;
+}
+
+#doc table.tbl .sig-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 10pt;
+  text-align: center;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   PIED DE PAGE — collé en bas
+   ========================================================= */
+.doc-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #000;
+
+  text-align: center;
+  color: var(--footer-blue);
+  font-size: 11pt;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  font-family: "Times New Roman", Times, serif;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page { size: A4 portrait; margin: 10mm 12mm 10mm; }
+
+@media print {
+  body { background: #fff; }
+  .no-print, .toolbar { display: none !important; }
+
+  #doc {
+    width: auto;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 10.5pt;
+  }
+
+  .doc-footer {
+    color: var(--footer-blue) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #doc table.tbl td.cell-selected,
+  #doc table.tbl th.cell-selected { outline: none; }
+  .sig-placeholder { display: none !important; }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  #doc { width: 100%; padding: 12px; margin: 12px 0; font-size: 10pt; }
+  .hdr-logos .logo-orepa  { height: 40px; }
+  .hdr-logos .logo-haiti  { height: 50px; }
+  .hdr-logos .logo-dinepa { height: 35px; }
+  #doc p.org-line   { font-size: 8pt; }
+  #doc p.org-line-2 { font-size: 10pt; }
+  #doc table.tbl { font-size: 9pt; }
+}

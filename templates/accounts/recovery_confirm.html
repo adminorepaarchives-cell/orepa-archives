@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} - OREPA-Archives</title>
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+</head>
+<body class="min-h-screen bg-slate-100 px-4 py-12 text-slate-900">
+    <main class="mx-auto max-w-lg rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+        <img src="{% static 'images/logo_orepa.png' %}" alt="OREPA-Ouest" class="mb-6 h-12 w-auto">
+        {% if valid_link %}
+            <h1 class="text-2xl font-bold">Choisir un nouveau mot de passe</h1>
+            <p class="mt-3 text-sm text-slate-600">Définissez un nouveau mot de passe pour votre compte.</p>
+            <form method="post" class="mt-6 space-y-4">
+                {% csrf_token %}
+                {% for field in form %}<div><label class="mb-1 block text-sm font-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="mt-1 text-xs text-slate-500">{{ field.help_text|safe }}</div>{% endif %}{% for error in field.errors %}<p class="mt-1 text-sm text-red-700" role="alert">{{ error }}</p>{% endfor %}</div>{% endfor %}
+                <button type="submit" class="w-full rounded-lg px-5 py-3 text-sm font-semibold" style="background-color:#38bdf8;border-color:#0ea5e9;color:#0c4a6e">Enregistrer le nouveau mot de passe</button>
+            </form>
+        {% else %}
+            <h1 class="text-2xl font-bold">Lien invalide ou expiré</h1>
+            <p class="mt-3 text-sm text-slate-600">Ce lien a déjà été utilisé ou a expiré. Demandez un nouveau lien de récupération.</p>
+            <a class="mt-6 inline-block font-semibold text-sky-700 underline" href="{% url 'account_recovery_request' %}">Demander un nouveau lien</a>
+        {% endif %}
+    </main>
+</body>
+</html>

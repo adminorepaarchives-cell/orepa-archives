@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lettre BRH — Virement CTERMPP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Lettre BRH — Virement CTERMPP</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft"   title="Aligner à gauche">Gauche</button>
+    <button type="button" data-cmd="justifyCenter" title="Centrer">Centre</button>
+    <button type="button" data-cmd="justifyRight"  title="Aligner à droite">Droite</button>
+    <button type="button" data-cmd="justifyFull"   title="Justifier (Ctrl+J)">Justifier</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-hint">
+    Tout le document est modifiable. Sélectionnez du texte puis <b>B</b>/<b>I</b>/<b>U</b>,
+    changez la police, la taille, l'alignement ou justifiez le texte.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <p class="ref-top">
+    <span>No.orepa/dg/15-07-26/#032</span>
+    <span>Port-au-Prince, le 15 juillet 2026</span>
+  </p>
+
+  <!-- ===== Destinataire + Réf (côte à côte) ===== -->
+  <table class="dest-tbl">
+    <tbody>
+      <tr>
+        <td class="dest-cell">
+          <strong>Monsieur Ronald GABRIEL</strong><br>
+          Gouverneur<br>
+          Banque de la République d'Haïti (BRH)<br>
+          En ses bureaux.-
+        </td>
+        <td class="ref-cell">
+          <strong>Réf : Projet 4353/GR-HA</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="objet">
+    <strong>Objet : Transfert de fonds sur le compte du CTERMPP No.1660021434</strong>
+  </p>
+
+  <p><strong>Monsieur le Gouverneur,</strong></p>
+
+  <p>
+    La Direction de l'Office Régional d'Eau Potable et d'Assainissement de
+    l'Ouest (OREPA-Ouest) vous présente ses compliments, et vous saurait gré
+    de bien vouloir passer les instructions nécessaires au service concerné
+    de votre Institution pour le transfert de la somme d'<strong>Un Million
+    Trois Cent Vingt Six Mille Cinq Cents &amp; 00/100 Gourdes
+    (HTG 1,326,500.00)</strong> sur le compte du bénéficiaire suivant :
+  </p>
+
+  <!-- ===== Informations bancaires ===== -->
+  <div class="bank-info">
+    <p class="bank-line"><strong>Nom du Compte :</strong> OREPA OUEST/CTERMPP</p>
+    <p class="bank-line"><strong>Numéro du Compte :</strong> 1660021434</p>
+    <p class="bank-line"><strong>Banque :</strong> BNC</p>
+  </div>
+
+  <p>
+    Le Montant ainsi que les frais de transfert seront prélevés sur le
+    compte no.111 272 338 de l'OREPA-Ouest.
+  </p>
+
+  <p>
+    Cette lettre remplace celle portant le numéro
+    No.orepa/dg/30-0626/#031 du 30 juin 26.
+  </p>
+
+  <p>
+    L'OREPA-Ouest vous remercie de la suite que vous accorderez à la
+    présente et vous prie de recevoir, <strong>Monsieur le Gouverneur</strong>,
+    l'expression de ses salutations distinguées.
+  </p>
+
+  <!-- ===== Double signature ===== -->
+  <table class="sign-tbl">
+    <tbody>
+      <tr>
+        <td class="sign-cell">
+          <strong>Mie Wilhène SALOMON</strong><br>
+          Administrateur Comptable<br>
+          Projet PAP3/OREPA-Ouest
+        </td>
+        <td class="sign-cell">
+          <strong>Joseph Pierre LOUIS</strong><br>
+          Directeur Administratif et Financier<br>
+          OREPA-Ouest
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="footer">JPL/ws</p>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1045 @@
+<style>
+/* =========================================================
+   REQUÊTE DE PAIEMENT — OREPA OUEST
+   ========================================================= */
+#model-holder-assist_adm_requete_de_paiement {
+--body-bg: #eef1f5;
+  --page-bg: #ffffff;
+  --border:  #c9c9c9;
+  --line:    #000;
+  --footer-blue: #1a4fa0;
+}
+#model-holder-assist_adm_requete_de_paiement * {
+box-sizing: border-box;
+}
+#model-holder-assist_adm_requete_de_paiement, #model-holder-assist_adm_requete_de_paiement {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: "Times New Roman", Times, serif;
+  color: #111;
+}
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+#model-holder-assist_adm_requete_de_paiement .toolbar {
+position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+}
+#model-holder-assist_adm_requete_de_paiement .tb-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#model-holder-assist_adm_requete_de_paiement .tb-row-2 {
+margin-top: 8px;
+}
+#model-holder-assist_adm_requete_de_paiement .tb-title {
+font-weight: 700; color: #1a3a6e; font-size: 14px;
+}
+#model-holder-assist_adm_requete_de_paiement .tb-label {
+font-size: 12.5px; font-weight: 600; color: #333;
+}
+#model-holder-assist_adm_requete_de_paiement .tb-sep {
+display: inline-block; width: 1px; height: 22px;
+  background: var(--border); margin: 0 6px;
+}
+#model-holder-assist_adm_requete_de_paiement .toolbar button, #model-holder-assist_adm_requete_de_paiement .toolbar .btn-file {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+}
+#model-holder-assist_adm_requete_de_paiement .toolbar button:hover, #model-holder-assist_adm_requete_de_paiement .toolbar .btn-file:hover {
+background: #eaf1fb; border-color: #9bb4d6;
+}
+#model-holder-assist_adm_requete_de_paiement .toolbar .tb-print {
+background: #1a3a6e; color: #fff; border-color: #1a3a6e;
+}
+#model-holder-assist_adm_requete_de_paiement .toolbar .tb-print:hover {
+background: #102a52;
+}
+#model-holder-assist_adm_requete_de_paiement .toolbar .tb-secondary {
+background: #eef3fa; border-color: #9bb4d6; color: #1a3a6e;
+}
+#model-holder-assist_adm_requete_de_paiement .toolbar .tb-merge {
+background: #e9f5ec; border-color: #7fb98a; color: #1f5c2c;
+}
+#model-holder-assist_adm_requete_de_paiement .toolbar .tb-merge:hover {
+background: #d8ecdd;
+}
+#model-holder-assist_adm_requete_de_paiement .toolbar .tb-danger {
+background: #fdecec; border-color: #e8b5b5; color: #a01c1c;
+}
+#model-holder-assist_adm_requete_de_paiement .toolbar .tb-danger:hover {
+background: #f9d9d9;
+}
+#model-holder-assist_adm_requete_de_paiement .tb-inline {
+display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px;
+}
+#model-holder-assist_adm_requete_de_paiement .tb-inline select, #model-holder-assist_adm_requete_de_paiement .tb-inline input[type="number"] {
+padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 4px; background: #fff;
+}
+#model-holder-assist_adm_requete_de_paiement .tb-inline input[type="number"] {
+width: 50px;
+}
+#model-holder-assist_adm_requete_de_paiement .btn-file {
+position: relative; overflow: hidden; display: inline-block;
+}
+#model-holder-assist_adm_requete_de_paiement .btn-file input[type="file"] {
+position: absolute; inset: 0; opacity: 0; cursor: pointer;
+}
+#model-holder-assist_adm_requete_de_paiement .tb-hint {
+margin-top: 8px; font-size: 12px; color: #666;
+}
+/* =========================================================
+   DOCUMENT — feuille A4
+   ========================================================= */
+#model-holder-assist_adm_requete_de_paiement #doc {
+background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 15mm 15mm 15mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  outline: none;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11pt;
+  line-height: 1.4;
+  color: #111;
+
+  display: flex;
+  flex-direction: column;
+}
+/* =========================================================
+   EN-TÊTE DU DOCUMENT
+   ========================================================= */
+#model-holder-assist_adm_requete_de_paiement .doc-header {
+margin: 0 0 14px;
+  flex-shrink: 0;
+}
+#model-holder-assist_adm_requete_de_paiement .hdr-logos {
+display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+#model-holder-assist_adm_requete_de_paiement .hdr-logos .logo {
+height: 60px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+#model-holder-assist_adm_requete_de_paiement .hdr-logos .logo-orepa {
+height: 55px;
+}
+#model-holder-assist_adm_requete_de_paiement .hdr-logos .logo-haiti {
+height: 70px;
+}
+#model-holder-assist_adm_requete_de_paiement .hdr-logos .logo-dinepa {
+height: 50px;
+}
+#model-holder-assist_adm_requete_de_paiement #doc p.org-line {
+text-align: center;
+  margin: 8px 0 0;
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.35;
+  text-transform: uppercase;
+  width: 100%;
+}
+#model-holder-assist_adm_requete_de_paiement #doc p.org-line-2 {
+margin-top: 2px;
+  font-size: 12pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+#model-holder-assist_adm_requete_de_paiement .header-rule {
+border: none;
+  border-top: 1.5px solid #000;
+  margin: 10px 0 16px;
+}
+/* =========================================================
+   TITRE
+   ========================================================= */
+#model-holder-assist_adm_requete_de_paiement #doc h1.doc-title {
+text-align: center;
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 6px 0 14px;
+  padding: 0;
+  border: none;
+  color: #111;
+  text-transform: uppercase;
+}
+/* =========================================================
+   TABLEAU PRINCIPAL
+   ========================================================= */
+#model-holder-assist_adm_requete_de_paiement #doc table.tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 20px;
+  font-size: 10.5pt;
+  table-layout: fixed;
+  border: 1.5px solid var(--line);
+}
+#model-holder-assist_adm_requete_de_paiement #doc table.tbl th, #model-holder-assist_adm_requete_de_paiement #doc table.tbl td {
+border: 1px solid var(--line);
+  padding: 5px 8px;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+#model-holder-assist_adm_requete_de_paiement #doc table.tbl th.lbl {
+font-weight: 700;
+  text-align: left;
+  background: #ffffff;
+  color: #111;
+  font-size: 10.5pt;
+}
+#model-holder-assist_adm_requete_de_paiement #doc table.tbl td {
+text-align: left;
+  font-size: 10.5pt;
+}
+/* Cellule sélectionnée */
+#model-holder-assist_adm_requete_de_paiement #doc table.tbl td.cell-selected, #model-holder-assist_adm_requete_de_paiement #doc table.tbl th.cell-selected {
+outline: 2px solid #1a7ee0;
+  outline-offset: -2px;
+}
+/* Petites cases à cocher */
+#model-holder-assist_adm_requete_de_paiement .checkbox-empty {
+display: inline-block;
+  font-size: 12pt;
+  line-height: 1;
+  vertical-align: -2px;
+  margin: 0 1px;
+}
+/* =========================================================
+   CELLULES SIGNATURE (Justifié / Approuvé / Validé)
+   ========================================================= */
+#model-holder-assist_adm_requete_de_paiement #doc table.tbl td.sig-cell {
+padding: 6px 8px 8px;
+  text-align: center;
+  vertical-align: middle;
+}
+#model-holder-assist_adm_requete_de_paiement .sig-mini {
+height: 32px;
+  border-bottom: 1px solid #000;
+  width: 70%;
+  margin: 0 auto 4px;
+  position: relative;
+}
+#model-holder-assist_adm_requete_de_paiement .sig-placeholder {
+position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+  font-style: italic;
+  font-size: 8pt;
+}
+#model-holder-assist_adm_requete_de_paiement #doc table.tbl .sig-name {
+margin: 0;
+  font-weight: 700;
+  font-size: 10pt;
+  text-align: center;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+/* =========================================================
+   PIED DE PAGE — collé en bas
+   ========================================================= */
+#model-holder-assist_adm_requete_de_paiement .doc-footer {
+margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #000;
+
+  text-align: center;
+  color: var(--footer-blue);
+  font-size: 11pt;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  font-family: "Times New Roman", Times, serif;
+  flex-shrink: 0;
+}
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page {
+size: A4 portrait; margin: 10mm 12mm 10mm;
+}
+@media print {
+#model-holder-assist_adm_requete_de_paiement {
+background: #fff;
+}
+#model-holder-assist_adm_requete_de_paiement .no-print, #model-holder-assist_adm_requete_de_paiement .toolbar {
+display: none !important;
+}
+#model-holder-assist_adm_requete_de_paiement #doc {
+width: auto;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 10.5pt;
+}
+#model-holder-assist_adm_requete_de_paiement .doc-footer {
+color: var(--footer-blue) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+#model-holder-assist_adm_requete_de_paiement #doc table.tbl td.cell-selected, #model-holder-assist_adm_requete_de_paiement #doc table.tbl th.cell-selected {
+outline: none;
+}
+#model-holder-assist_adm_requete_de_paiement .sig-placeholder {
+display: none !important;
+}
+
+}
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+#model-holder-assist_adm_requete_de_paiement #doc {
+width: 100%; padding: 12px; margin: 12px 0; font-size: 10pt;
+}
+#model-holder-assist_adm_requete_de_paiement .hdr-logos .logo-orepa {
+height: 40px;
+}
+#model-holder-assist_adm_requete_de_paiement .hdr-logos .logo-haiti {
+height: 50px;
+}
+#model-holder-assist_adm_requete_de_paiement .hdr-logos .logo-dinepa {
+height: 35px;
+}
+#model-holder-assist_adm_requete_de_paiement #doc p.org-line {
+font-size: 8pt;
+}
+#model-holder-assist_adm_requete_de_paiement #doc p.org-line-2 {
+font-size: 10pt;
+}
+#model-holder-assist_adm_requete_de_paiement #doc table.tbl {
+font-size: 9pt;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-assist_adm_requete_de_paiement">
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Requête de paiement</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+    <button type="button" data-cmd="justifyFull">Justifier</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <!-- Ligne 2 : outils tableau -->
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+
+    <button type="button" id="btnAddRowAbove" class="tb-secondary">+ Ligne au-dessus</button>
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne en dessous</button>
+    <button type="button" id="btnDelRow"      class="tb-danger">− Ligne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddColLeft"  class="tb-secondary">+ Colonne à gauche</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne à droite</button>
+    <button type="button" id="btnDelCol"      class="tb-danger">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeSelection" class="tb-merge">▣ Fusionner</button>
+    <button type="button" id="btnSplitCell"      class="tb-merge">▢ Fractionner</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+  </div>
+
+  <div class="tb-hint">
+    Cliquez dans une cellule pour utiliser les outils du tableau. Tout le texte est modifiable.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===== En-tête : logos + bandeau OREPA + ligne ===== -->
+  <header class="doc-header">
+
+    <div class="hdr-logos">
+      <img src="/static/images/logo OREPA.png" alt="OREPA Ouest" class="logo logo-orepa">
+      <img src="/static/images/logo-haiti.jpg" alt="Armoiries d'Haïti" class="logo logo-haiti">
+      <img src="/static/images/logo DINEPA.jpg" alt="DINEPA" class="logo logo-dinepa">
+    </div>
+
+    <p class="org-line">OFFICE REGIONAL D'EAU POTABLE ET D'ASSAINISSEMENT DE L'OUEST</p>
+    <p class="org-line org-line-2">OREPA OUEST</p>
+
+    <hr class="header-rule">
+  </header>
+
+  <!-- ===== Titre ===== -->
+  <h1 class="doc-title">REQUÊTE DE PAIEMENT</h1>
+
+  <!-- ===== Tableau ===== -->
+  <table id="mainTable" class="tbl">
+    <colgroup>
+      <col style="width:22%">
+      <col style="width:78%">
+    </colgroup>
+    <tbody>
+
+      <tr>
+        <th class="lbl">No de la requête</th>
+        <td><strong>2308..........</strong> / <strong>OREPA OUEST</strong> ................</td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Compte à débiter</th>
+        <td><strong>OREPA OUEST</strong></td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Code &amp; Programme</th>
+        <td>.............................................</td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Beneficiaire</th>
+        <td><strong>FORCE AUTO PARTS</strong></td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Prélèvements</th>
+        <td>Avance..... Garantie...... Penalité ...... Acompte.....</td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Objet de la facture</th>
+        <td>Achat de pièces pour la réparation de la motocyclette
+            immatriculée <strong>SE- 00577</strong>.</td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Montant net à payer</th>
+        <td>
+          <strong>SOIXANTE NEUF MILLE CINQ CENT ET 00/100 (HTG
+          69,500.00)</strong>
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Justification</th>
+        <td>.............................................</td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Source Financement</th>
+        <td><strong>OREPA OUEST</strong></td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Mode de paiement</th>
+        <td>
+          Chèque
+          <span class="checkbox-empty">☐</span>
+          &nbsp; Transfert direct
+          <span class="checkbox-empty">☐</span>
+          &nbsp; Virement bancaire
+          <span class="checkbox-empty">☐</span>
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">PRÉPARÉ PAR</th>
+        <td>
+          Assistante Administrative
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          Le 2 Février 2025
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">JUSTIFIÉ PAR</th>
+        <td class="sig-cell">
+          <div class="sig-mini">
+            <span class="sig-placeholder no-print">(signature)</span>
+          </div>
+          <p class="sig-name">COMPTABILITE OREPA OUEST</p>
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">APPROUVÉ PAR</th>
+        <td class="sig-cell">
+          <div class="sig-mini">
+            <span class="sig-placeholder no-print">(signature)</span>
+          </div>
+          <p class="sig-name">JOSEPH PIERRE LOUIS, DAF OREPA OUEST</p>
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">VALIDÉ PAR</th>
+        <td class="sig-cell">
+          <div class="sig-mini">
+            <span class="sig-placeholder no-print">(signature)</span>
+          </div>
+          <p class="sig-name">KARL-EDDY THELUSMA, DIRECTEUR OREPA OUEST</p>
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Documents annexés</th>
+        <td>Réquisition externe, pro forma, comparaison des prix, voucher</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <!-- ===== Pied de page (collé en bas de la feuille A4) ===== -->
+  <footer class="doc-footer">
+    #9, Delmas 65, Haïti.
+  </footer>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-assist_adm_requete_de_paiement');
+    if (!container) return;
+    
+    /* =========================================================
+   REQUÊTE DE PAIEMENT — OREPA OUEST
+   Édition + tableau + impression
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  /* ---------------------------------------------------------
+     Sélection / restauration
+     --------------------------------------------------------- */
+  let savedRange = null;
+
+  function saveSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (doc.contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  ['keyup', 'mouseup', 'input', 'focus'].forEach(evt => {
+    doc.addEventListener(evt, saveSelection);
+  });
+
+  function restoreSelection() {
+    if (!savedRange) return false;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    return true;
+  }
+
+  /* ---------------------------------------------------------
+     Helpers tableau
+     --------------------------------------------------------- */
+  function getSelectionNode() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return null;
+    let node = sel.getRangeAt(0).startContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    return node;
+  }
+
+  function getClosestCell() {
+    let node = getSelectionNode();
+    while (node && node !== doc) {
+      if (node.tagName === 'TD' || node.tagName === 'TH') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function getClosestTable() {
+    let node = getSelectionNode();
+    while (node && node !== doc) {
+      if (node.tagName === 'TABLE') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function getClosestRow() {
+    const cell = getClosestCell();
+    return cell ? cell.parentNode : null;
+  }
+
+  function getColIndex(cell) {
+    return Array.prototype.indexOf.call(cell.parentNode.children, cell);
+  }
+
+  function buildGrid(table) {
+    const grid = [];
+    const rows = Array.from(table.rows);
+    for (let r = 0; r < rows.length; r++) {
+      if (!grid[r]) grid[r] = [];
+      let c = 0;
+      for (const cell of rows[r].cells) {
+        while (grid[r][c] !== undefined) c++;
+        const colspan = cell.colSpan || 1;
+        const rowspan = cell.rowSpan || 1;
+        for (let i = 0; i < rowspan; i++) {
+          if (!grid[r + i]) grid[r + i] = [];
+          for (let j = 0; j < colspan; j++) grid[r + i][c + j] = cell;
+        }
+        c += colspan;
+      }
+    }
+    return grid;
+  }
+
+  function mergeContent(target, source) {
+    const t = target.textContent.trim();
+    const s = source.textContent.trim();
+    if (!s) return;
+    if (t) target.innerHTML = target.innerHTML + ' ' + source.innerHTML;
+    else target.innerHTML = source.innerHTML;
+  }
+
+  /* =========================================================
+     ALIGNEMENT ROBUSTE
+     ========================================================= */
+  const BLOCK_TAGS = ['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+                      'LI', 'BLOCKQUOTE', 'TD', 'TH'];
+
+  function getClosestBlock(node) {
+    while (node && node !== doc) {
+      if (BLOCK_TAGS.includes(node.tagName)) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function applyAlign(align) {
+    restoreSelection();
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+
+    const range = sel.getRangeAt(0);
+    let startNode = range.startContainer;
+    let endNode   = range.endContainer;
+    if (startNode.nodeType === Node.TEXT_NODE) startNode = startNode.parentNode;
+    if (endNode.nodeType   === Node.TEXT_NODE) endNode   = endNode.parentNode;
+
+    const startBlock = getClosestBlock(startNode);
+    const endBlock   = getClosestBlock(endNode);
+    if (!startBlock) return;
+
+    if (!endBlock || startBlock === endBlock) {
+      startBlock.style.textAlign = align;
+    } else {
+      let common = range.commonAncestorContainer;
+      if (common.nodeType === Node.TEXT_NODE) common = common.parentNode;
+      const candidates = common.querySelectorAll
+        ? common.querySelectorAll(BLOCK_TAGS.join(',')) : [];
+      candidates.forEach(b => {
+        try { if (range.intersectsNode(b)) b.style.textAlign = align; } catch (_) {}
+      });
+      startBlock.style.textAlign = align;
+      endBlock.style.textAlign   = align;
+    }
+    sel.removeAllRanges();
+    sel.addRange(range);
+    saveSelection();
+  }
+
+  /* ---------------------------------------------------------
+     Boutons de mise en forme
+     --------------------------------------------------------- */
+  const alignMap = {
+    justifyLeft:   'left',
+    justifyCenter: 'center',
+    justifyRight:  'right',
+    justifyFull:   'justify'
+  };
+
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const cmd = btn.dataset.cmd;
+      if (alignMap[cmd]) { applyAlign(alignMap[cmd]); return; }
+      restoreSelection();
+      document.execCommand(cmd, false, null);
+      saveSelection();
+      doc.focus();
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Police
+     --------------------------------------------------------- */
+  const fontFamilySelect = container.querySelector('#fontFamily');
+  if (fontFamilySelect) {
+    fontFamilySelect.addEventListener('mousedown', e => {
+      e.stopPropagation(); saveSelection();
+    });
+    fontFamilySelect.addEventListener('change', () => {
+      const family = fontFamilySelect.value;
+      if (!family) return;
+      restoreSelection();
+      document.execCommand('fontName', false, family);
+      saveSelection();
+      fontFamilySelect.value = '';
+      doc.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Taille
+     --------------------------------------------------------- */
+  const fontSizeInput = container.querySelector('#fontSize');
+  if (fontSizeInput) {
+    fontSizeInput.addEventListener('mousedown', e => {
+      e.stopPropagation(); saveSelection();
+    });
+    fontSizeInput.addEventListener('change', () => {
+      const size = parseInt(fontSizeInput.value, 10);
+      if (!size) return;
+      restoreSelection();
+      document.execCommand('fontSize', false, '7');
+      doc.querySelectorAll('font[size="7"]').forEach(f => {
+        f.removeAttribute('size');
+        f.style.fontSize = size + 'pt';
+      });
+      saveSelection();
+      doc.focus();
+    });
+  }
+
+  /* =========================================================
+     OPÉRATIONS SUR LE TABLEAU
+     ========================================================= */
+  function makeCellLike(cell) {
+    const tag = cell.tagName === 'TH' ? 'th' : 'td';
+    const c = document.createElement(tag);
+    c.innerHTML = '&nbsp;';
+    if (tag === 'th') c.className = 'lbl';
+    return c;
+  }
+
+  function makeRowLike(row) {
+    const tr = document.createElement('tr');
+    for (let i = 0; i < row.children.length; i++) {
+      tr.appendChild(makeCellLike(row.children[i]));
+    }
+    return tr;
+  }
+
+  // + Ligne au-dessus
+  container.querySelector('#btnAddRowAbove')?.addEventListener('click', () => {
+    const row = getClosestRow();
+    if (!row) return alert('Cliquez dans une cellule du tableau.');
+    row.parentNode.insertBefore(makeRowLike(row), row);
+  });
+
+  // + Ligne en dessous
+  container.querySelector('#btnAddRowBelow')?.addEventListener('click', () => {
+    const row = getClosestRow();
+    if (!row) return alert('Cliquez dans une cellule du tableau.');
+    row.parentNode.insertBefore(makeRowLike(row), row.nextSibling);
+  });
+
+  // − Ligne
+  container.querySelector('#btnDelRow')?.addEventListener('click', () => {
+    const row = getClosestRow();
+    if (!row) return alert('Cliquez dans une cellule du tableau.');
+    if (row.parentNode.tagName === 'TBODY') {
+      const rows = row.parentNode.querySelectorAll('tr');
+      if (rows.length <= 1) return alert('Impossible de supprimer la dernière ligne.');
+    }
+    row.remove();
+  });
+
+  // + Colonne à gauche
+  container.querySelector('#btnAddColLeft')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Cliquez dans une cellule du tableau.');
+    const idx = getColIndex(cell);
+    table.querySelectorAll('tr').forEach(tr => {
+      const ref = tr.children[idx];
+      if (!ref) return;
+      const tag = ref.tagName === 'TH' ? 'th' : 'td';
+      const newCell = document.createElement(tag);
+      newCell.innerHTML = '&nbsp;';
+      if (tag === 'th') newCell.className = 'lbl';
+      ref.insertAdjacentElement('beforebegin', newCell);
+    });
+  });
+
+  // + Colonne à droite
+  container.querySelector('#btnAddColRight')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Cliquez dans une cellule du tableau.');
+    const idx = getColIndex(cell);
+    table.querySelectorAll('tr').forEach(tr => {
+      const ref = tr.children[idx];
+      if (!ref) return;
+      const tag = ref.tagName === 'TH' ? 'th' : 'td';
+      const newCell = document.createElement(tag);
+      newCell.innerHTML = '&nbsp;';
+      if (tag === 'th') newCell.className = 'lbl';
+      ref.insertAdjacentElement('afterend', newCell);
+    });
+  });
+
+  // − Colonne
+  container.querySelector('#btnDelCol')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Cliquez dans une cellule du tableau.');
+    const idx = getColIndex(cell);
+    table.querySelectorAll('tr').forEach(tr => {
+      if (tr.children[idx]) tr.children[idx].remove();
+    });
+  });
+
+  // − Supprimer le tableau
+  container.querySelector('#btnDeleteTable')?.addEventListener('click', () => {
+    const table = getClosestTable();
+    if (!table) return alert('Cliquez dans le tableau à supprimer.');
+    if (!confirm('Supprimer ce tableau ?')) return;
+    table.remove();
+  });
+
+  // ▣ Fusionner
+  container.querySelector('#btnMergeSelection')?.addEventListener('click', () => {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return alert('Sélectionnez plusieurs cellules.');
+    const range = sel.getRangeAt(0);
+    const table = getClosestTable();
+    if (!table) return alert('La sélection doit être dans un tableau.');
+
+    const cells = Array.from(table.querySelectorAll('td,th')).filter(c =>
+      range.intersectsNode(c)
+    );
+    if (cells.length < 2) return alert('Sélectionnez au moins deux cellules à fusionner.');
+
+    const grid = buildGrid(table);
+
+    let minR = Infinity, minC = Infinity, maxR = -1, maxC = -1;
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < (grid[r] || []).length; c++) {
+        if (cells.includes(grid[r][c])) {
+          if (r < minR) minR = r;
+          if (c < minC) minC = c;
+          if (r > maxR) maxR = r;
+          if (c > maxC) maxC = c;
+        }
+      }
+    }
+    if (minR === Infinity) return;
+
+    const master = grid[minR][minC];
+    if (!master) return;
+
+    const colspan = maxC - minC + 1;
+    const rowspan = maxR - minR + 1;
+
+    const toRemove = new Set();
+    const texts = [];
+    for (let r = minR; r <= maxR; r++) {
+      for (let c = minC; c <= maxC; c++) {
+        const cell = grid[r] && grid[r][c];
+        if (cell && cell !== master && !toRemove.has(cell)) {
+          toRemove.add(cell);
+          const t = cell.textContent.trim();
+          if (t) texts.push(t);
+        }
+      }
+    }
+    toRemove.forEach(c => c.remove());
+    master.colSpan = colspan;
+    master.rowSpan = rowspan;
+    if (texts.length) {
+      const base = master.textContent.trim();
+      master.innerHTML = (base ? base + ' ' : '') + texts.join(' ');
+    }
+  });
+
+  // ▢ Fractionner
+  container.querySelector('#btnSplitCell')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Cliquez dans une cellule.');
+
+    const colspan = cell.colSpan || 1;
+    const rowspan = cell.rowSpan || 1;
+    if (colspan === 1 && rowspan === 1) return alert("Cette cellule n'est pas fusionnée.");
+
+    const row = cell.parentNode;
+    const colIdx = Array.prototype.indexOf.call(row.children, cell);
+    const tag = cell.tagName === 'TH' ? 'th' : 'td';
+    const content = cell.innerHTML;
+
+    cell.colSpan = 1;
+    cell.rowSpan = 1;
+    cell.innerHTML = content;
+
+    let ref = cell;
+    for (let i = 1; i < colspan; i++) {
+      const newCell = document.createElement(tag);
+      newCell.innerHTML = '&nbsp;';
+      if (tag === 'th') newCell.className = 'lbl';
+      ref.insertAdjacentElement('afterend', newCell);
+      ref = newCell;
+    }
+
+    let rowRef = row;
+    for (let i = 1; i < rowspan; i++) {
+      const newRow = document.createElement('tr');
+      for (let j = 0; j < colIdx; j++) {
+        const filler = document.createElement(tag);
+        filler.innerHTML = '&nbsp;';
+        if (tag === 'th') filler.className = 'lbl';
+        newRow.appendChild(filler);
+      }
+      for (let j = 0; j < colspan; j++) {
+        const nc = document.createElement(tag);
+        nc.innerHTML = '&nbsp;';
+        if (tag === 'th') nc.className = 'lbl';
+        newRow.appendChild(nc);
+      }
+      rowRef.insertAdjacentElement('afterend', newRow);
+      rowRef = newRow;
+    }
+  });
+
+  /* =========================================================
+     Surlignage cellule courante
+     ========================================================= */
+  document.addEventListener('selectionchange', () => {
+    doc.querySelectorAll('td.cell-selected, th.cell-selected')
+       .forEach(c => c.classList.remove('cell-selected'));
+    const cell = getClosestCell();
+    if (cell && doc.contains(cell)) cell.classList.add('cell-selected');
+  });
+
+  /* =========================================================
+     Impression / Réinitialisation
+     ========================================================= */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser le document ? Les modifications seront perdues.')) return;
+        doc.innerHTML = initialState;
+        savedRange = null;
+      }
+    });
+  });
+
+  /* =========================================================
+     Raccourcis clavier
+     ========================================================= */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 'j') { e.preventDefault(); applyAlign('justify'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  /* =========================================================
+     Collage en texte brut
+     ========================================================= */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-assist_adm_requete_de_paiement:', err);
+  }
+})();
+
+</script>

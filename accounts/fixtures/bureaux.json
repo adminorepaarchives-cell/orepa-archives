@@ -1,0 +1,22 @@
+[
+  {"model": "accounts.bureau", "pk": 1, "fields": {"code": "DIR_REG", "nom": "Direction Régionale"}},
+  {"model": "accounts.bureau", "pk": 2, "fields": {"code": "DIR_ADM_FIN", "nom": "Direction Administrative et Financière"}},
+  {"model": "accounts.bureau", "pk": 3, "fields": {"code": "DIR_TECH", "nom": "Direction Technique"}},
+  {"model": "accounts.bureau", "pk": 4, "fields": {"code": "URD", "nom": "URD"}},
+  {"model": "accounts.bureau", "pk": 5, "fields": {"code": "PAS_MARCHE", "nom": "Passation de Marchés"}},
+  {"model": "accounts.bureau", "pk": 6, "fields": {"code": "COORD_PROG", "nom": "Coordination de Programmes"}},
+  {"model": "accounts.bureau", "pk": 7, "fields": {"code": "COORD_RURAL", "nom": "Coordination Rurale"}},
+  {"model": "accounts.bureau", "pk": 8, "fields": {"code": "COORD_PAP3", "nom": "Coordination PAP3"}},
+  {"model": "accounts.bureau", "pk": 9, "fields": {"code": "SVC_COMPTA", "nom": "Service de Comptabilité"}},
+  {"model": "accounts.bureau", "pk": 10, "fields": {"code": "GEST_SVC", "nom": "Gestion des Services"}},
+  {"model": "accounts.bureau", "pk": 11, "fields": {"code": "STEB_MAC", "nom": "STEB-MAC"}},
+  {"model": "accounts.bureau", "pk": 12, "fields": {"code": "ACEPA", "nom": "ACEPA"}},
+  {"model": "accounts.bureau", "pk": 13, "fields": {"code": "URBAYITI", "nom": "Projet URBAyiti"}},
+  {"model": "accounts.bureau", "pk": 14, "fields": {"code": "CELL_SUPERV", "nom": "Cellule de Supervision"}},
+  {"model": "accounts.bureau", "pk": 15, "fields": {"code": "CELL_ENV_SOC", "nom": "Cellule Environnementale et Sociale"}},
+  {"model": "accounts.bureau", "pk": 16, "fields": {"code": "SVC_INFO", "nom": "Service Informatique"}},
+  {"model": "accounts.bureau", "pk": 17, "fields": {"code": "SEC_PAP3", "nom": "Secrétariat PAP3"}},
+  {"model": "accounts.bureau", "pk": 18, "fields": {"code": "SEC_OREPA_OUEST", "nom": "Secrétariat OREPA-Ouest"}},
+  {"model": "accounts.bureau", "pk": 19, "fields": {"code": "ASSIST_ADM", "nom": "Assistante Administrative"}},
+  {"model": "accounts.bureau", "pk": 20, "fields": {"code": "CELL_COMM", "nom": "Cellule de Communication"}}
+]

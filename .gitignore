@@ -1,0 +1,31 @@
+# Secrets et paramètres propres à l'environnement
+.env
+.env.*
+!.env.example
+
+# Environnements Python et fichiers générés
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+db.sqlite3
+staticfiles/
+media/
+
+# Résultats et caches locaux
+/scratch/
+/backups/
+/logs/
+test_results.txt
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Outils locaux
+.idea/
+.vscode/*
+!.vscode/launch.json
+Thumbs.db
+Desktop.ini

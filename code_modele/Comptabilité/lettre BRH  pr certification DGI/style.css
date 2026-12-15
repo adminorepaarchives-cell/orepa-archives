@@ -1,0 +1,222 @@
+/* =========================================================
+   LETTRE BRH — ACHAT DE 6 CHÈQUES DE DIRECTION DGI — JUILLET 2026
+   (sans en-tête / sans logos)
+   ========================================================= */
+
+:root {
+  --body-bg: #eef1f5;
+  --page-bg: #ffffff;
+  --border:  #c9c9c9;
+  --line:    #333;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  color: #111;
+}
+
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+.toolbar {
+  position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+}
+.tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.tb-title { font-weight: 700; color: #1a3a6e; font-size: 14px; }
+.tb-sep {
+  display: inline-block; width: 1px; height: 22px;
+  background: var(--border); margin: 0 6px;
+}
+
+.toolbar button {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+}
+.toolbar button:hover { background: #eaf1fb; border-color: #9bb4d6; }
+
+.toolbar .tb-print  { background: #1a3a6e; color: #fff; border-color: #1a3a6e; }
+.toolbar .tb-print:hover { background: #102a52; }
+.toolbar .tb-danger { background: #fdecec; border-color: #e8b5b5; color: #a01c1c; }
+.toolbar .tb-danger:hover { background: #f9d9d9; }
+
+.tb-inline {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px;
+}
+.tb-inline select,
+.tb-inline input[type="number"] {
+  padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 4px; background: #fff;
+}
+.tb-inline input[type="number"] { width: 50px; }
+
+.tb-hint { margin-top: 8px; font-size: 12px; color: #666; }
+
+/* =========================================================
+   DOCUMENT
+   ========================================================= */
+#doc {
+  background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 25mm 22mm 20mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  outline: none;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #111;
+}
+
+/* =========================================================
+   LIGNE DE RÉFÉRENCE (haut de page) — gauche / droite
+   ========================================================= */
+#doc p.ref-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  text-align: left;
+  margin: 0 0 22px;
+  font-size: 10.5pt;
+  hyphens: none;
+}
+
+/* =========================================================
+   TABLEAU DESTINATAIRE + RÉF
+   ========================================================= */
+table.dest-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 18px;
+}
+table.dest-tbl td {
+  vertical-align: top;
+  padding: 0;
+  border: none;
+}
+table.dest-tbl .dest-cell {
+  width: 60%;
+  line-height: 1.45;
+  text-align: left;
+}
+table.dest-tbl .ref-cell {
+  width: 40%;
+  text-align: right;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+/* =========================================================
+   OBJET — aligné à gauche
+   ========================================================= */
+#doc p.objet {
+  margin: 0 0 18px;
+  text-align: left;
+}
+
+/* =========================================================
+   PARAGRAPHES PAR DÉFAUT — justifiés
+   ========================================================= */
+#doc p {
+  margin: 0 0 12px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* =========================================================
+   BLOC DÉTAIL DES CHÈQUES
+   ========================================================= */
+.bank-info {
+  margin: 14px 0 20px 40px;
+  padding-left: 12px;
+  border-left: 3px solid #1a3a6e;
+}
+#doc .bank-line {
+  margin: 4px 0;
+  text-align: left;
+  hyphens: none;
+}
+
+/* =========================================================
+   TABLEAU DE SIGNATURE (2 colonnes, tapée)
+   ========================================================= */
+table.sign-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 60px 0 0;
+  page-break-inside: avoid;
+}
+table.sign-tbl td.sign-cell {
+  width: 70%;
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 12px;
+  line-height: 1.5;
+  border: none;
+}
+
+/* =========================================================
+   PIED DE PAGE (P.J)
+   ========================================================= */
+#doc p.footer {
+  margin-top: 30px;
+  font-size: 10.5pt;
+  text-align: left;
+  color: #333;
+}
+
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page { size: A4 portrait; margin: 18mm 18mm; }
+
+@media print {
+  body { background: #fff; }
+  .no-print, .toolbar { display: none !important; }
+
+  #doc {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 11pt;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  #doc { width: 100%; padding: 15px; margin: 12px 0; font-size: 11pt; }
+  #doc p.ref-top { flex-direction: column; gap: 2px; }
+  table.dest-tbl .dest-cell,
+  table.dest-tbl .ref-cell {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+  table.sign-tbl td.sign-cell {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 20px;
+  }
+}

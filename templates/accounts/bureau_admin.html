@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block title %}Administration du Bureau Et Paramètres - OREPA-Archives{% endblock %}
+{% block breadcrumb %}Administration Bureau / Paramètres{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-4xl mx-auto">
+
+    <!-- Header Section -->
+    <div>
+        <h2 class="text-2xl font-serif-title font-bold text-slate-900 dark:text-white">Administration du Bureau Et Paramètres</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Gérez la sécurité de votre compte, consultez l'effectif de votre bureau et ajustez vos préférences d'affichage et d'accessibilité.
+        </p>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% if messages %}
+    <div class="space-y-2">
+        {% for message in messages %}
+        <div class="p-4 rounded-xl text-xs font-semibold shadow-sm {% if message.tags == 'success' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- CARD 1 : SÉCURITÉ DU COMPTE (MODIFICATION CODE D'ACCÈS) -->
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+            <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
+                <svg class="w-5 h-5 text-royal-600 dark:text-royal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <h3 class="text-sm font-bold font-serif-title text-slate-900 dark:text-white">Sécurité du Compte</h3>
+            </div>
+
+            <form method="POST" class="space-y-4">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="change_password">
+                
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Utilisateur connecté</label>
+                    <input type="text" value="{{ user.username }}" disabled class="w-full px-3.5 py-2 text-xs bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-500 dark:text-slate-400">
+                </div>
+
+                {% if password_form.non_field_errors %}
+                <div class="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300" role="alert">
+                    {{ password_form.non_field_errors }}
+                </div>
+                {% endif %}
+                {% for field in password_form %}
+                <div class="space-y-1.5">
+                    <label for="{{ field.id_for_label }}" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                    <p class="text-xs text-red-600 dark:text-red-400" role="alert">{{ error }}</p>
+                    {% endfor %}
+                    {% if field.help_text %}
+                    <div class="password-policy text-[11px] leading-relaxed">{{ field.help_text|safe }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="w-full bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs py-2.5 rounded-xl shadow-sm transition-all">
+                    Mettre à jour mon code d'accès
+                </button>
+            </form>
+        </div>
+
+        <!-- CARD 2 : PRÉFÉRENCES & ACCESSIBILITÉ (THÈME & TAILLE DE POLICE) -->
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+            <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
+                <svg class="w-5 h-5 text-royal-600 dark:text-royal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                <h3 class="text-sm font-bold font-serif-title text-slate-900 dark:text-white">Apparence Et Accessibilité</h3>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Réglage de la taille de police -->
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Taille du texte / Police d'affichage :</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="changeGlobalFontSize('small')" id="btnFontSmall" class="py-2 px-3 text-xs rounded-lg border font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-600">
+                            Petite taille
+                        </button>
+                        <button type="button" onclick="changeGlobalFontSize('normal')" id="btnFontNormal" class="py-2 px-3 text-xs rounded-lg border font-bold text-slate-700 dark:text-slate-200 bg-royal-50 dark:bg-slate-700 border-royal-400">
+                            Taille normale
+                        </button>
+                        <button type="button" onclick="changeGlobalFontSize('large')" id="btnFontLarge" class="py-2 px-3 text-xs rounded-lg border font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-600">
+                            Grande taille
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bascule Thème Sombre / Clair -->
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-800 dark:text-white">Changement de thème</p>
+                        <p class="text-[11px] text-slate-400 dark:text-slate-400">Activer le thème sombre/thème clair sur l'ensemble de l'interface.</p>
+                    </div>
+                    <button type="button" onclick="toggleGlobalDarkMode()" class="bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all shadow-sm">
+                        Basculer le thème
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CARD 3 : EFFECTIF ET MEMBRES DU BUREAU -->
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between">
+            <h3 class="text-sm font-bold font-serif-title text-slate-900 dark:text-white flex items-center gap-2">
+                <svg class="w-5 h-5 text-royal-600 dark:text-royal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                <span>Membres Affectés au Bureau ({{ membres|length }})</span>
+            </h3>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">
+                    <tr>
+                        <th class="px-6 py-3.5">NOM ET PRÉNOM</th>
+                        <th class="px-6 py-3.5">TITRE</th>
+                        <th class="px-6 py-3.5">EMAIL</th>
+                        <th class="px-6 py-3.5">DATE D'AFFECTATION</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                    {% for m in membres %}
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-700/50 transition-colors">
+                        <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">{{ m.get_full_name }}</td>
+                        <td class="px-6 py-4 text-slate-700 dark:text-slate-300">{{ m.fonction|default:"Agent" }}</td>
+                        <td class="px-6 py-4 text-slate-500 dark:text-slate-400 font-mono">{{ m.email }}</td>
+                        <td class="px-6 py-4 text-slate-500 dark:text-slate-400">{{ m.date_affectation|date:"d/m/Y"|default:"--" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-8 text-center text-slate-400 text-xs">
+                            Aucun membre répertorié pour le moment.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% block extra_js %}
+<script>
+    function syncAdminFontButtons() {
+        const activeSize = localStorage.getItem('orepa_font_size') || 'normal';
+        const buttonMap = {
+            small: document.getElementById('btnFontSmall'),
+            normal: document.getElementById('btnFontNormal'),
+            large: document.getElementById('btnFontLarge')
+        };
+
+        Object.entries(buttonMap).forEach(([size, button]) => {
+            if (!button) return;
+            const isActive = size === activeSize;
+            button.classList.toggle('bg-royal-50', isActive);
+            button.classList.toggle('dark:bg-slate-700', isActive);
+            button.classList.toggle('border-royal-400', isActive);
+            button.classList.toggle('text-slate-700', isActive);
+            button.classList.toggle('dark:text-slate-200', isActive);
+            button.classList.toggle('text-slate-600', !isActive);
+            button.classList.toggle('dark:text-slate-300', !isActive);
+            button.classList.toggle('border-slate-200', !isActive);
+            button.classList.toggle('dark:border-slate-600', !isActive);
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+        syncAdminFontButtons();
+    });
+
+    const originalChangeGlobalFontSize = window.changeGlobalFontSize;
+    if (typeof originalChangeGlobalFontSize === 'function') {
+        window.changeGlobalFontSize = function(size) {
+            originalChangeGlobalFontSize(size);
+            syncAdminFontButtons();
+        };
+    }
+</script>
+{% endblock %}
+{% endblock %}

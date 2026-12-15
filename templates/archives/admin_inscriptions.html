@@ -1,0 +1,342 @@
+{% extends 'base.html' %}
+
+<!--
+  Espace de validation des demandes d'inscription.
+  Le super-admin examine les anciens comptes, signe électroniquement les demandes,
+  approuve ou refuse les comptes, puis publie la fiche PDF finale.
+-->
+{% block title %}Gestion des Inscriptions - Super-Admin Archives{% endblock %}
+{% block breadcrumb %}Administration / Inscriptions Et Validation PDF{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- Header Section -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-2xl font-serif-title font-bold text-slate-900 dark:text-white">Validation Et Signature des Inscriptions</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Espace confidentiel Super-Admin. Examinez, signez électroniquement et approuvez ou refusez les demandes d'accès d'agents.
+            </p>
+        </div>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% if messages %}
+    <div class="space-y-2">
+        {% for message in messages %}
+        <div class="p-4 rounded-xl text-xs font-semibold shadow-sm {% if message.tags == 'success' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% elif message.tags == 'warning' %}bg-amber-50 text-amber-800 border border-amber-200{% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- TABLEAU DE TOUTES LES INSCRIPTIONS -->
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden space-y-4">
+        
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between">
+            <h3 class="text-sm font-bold font-serif-title text-slate-900 dark:text-white flex items-center gap-2">
+                <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                <span>Registre des Demandes d'Inscription ({{ inscriptions.count }})</span>
+            </h3>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">
+                    <tr>
+                        <th class="px-6 py-3.5">DEMANDEUR ET FONCTION</th>
+                        <th class="px-6 py-3.5">BUREAU D'AFFECTATION</th>
+                        <th class="px-6 py-3.5">DATE DEMANDE</th>
+                        <th class="px-6 py-3.5">STATUT</th>
+                        <th class="px-6 py-3.5 text-right">ACTIONS Et SIGNATURE</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                    
+                    {% for agent in inscriptions %}
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-700/50 transition-colors">
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-200 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                                    {{ agent.first_name|slice:":1" }}{{ agent.last_name|slice:":1" }}
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <p class="font-bold text-slate-900 dark:text-white">{{ agent.get_full_name|upper }}</p>
+                                        {% if agent.is_coordonnateur_supervision %}
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                                            Coordonnateur
+                                        </span>
+                                        {% endif %}
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">{{ agent.email }} • {{ agent.fonction|default:"Agent OREPA" }}</p>
+                                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Courriel pour les notifications</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+                                {{ agent.bureau.nom|default:"Administration Générale" }}
+                            </span>
+                        </td>
+
+                        <td class="px-6 py-4 text-slate-500 dark:text-slate-400">
+                            {{ agent.date_joined|date:"d/m/Y H:i" }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            {% if agent.statut_inscription == 'APPROUVE' %}
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                <span>Approuvé Et Signé</span>
+                            </span>
+                            {% elif agent.statut_inscription == 'REFUSE' %}
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                <span>Refusé</span>
+                            </span>
+                            {% elif agent.statut_inscription == 'SUSPENDU' %}
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                                <span>Suspendu</span>
+                            </span>
+                            {% else %}
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                <span>En attente</span>
+                            </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex items-center justify-end gap-2">
+                                
+                                {% if agent.fiche_pdf %}
+                                <a href="{% url 'apercu_fiche_inscription' agent.id %}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-semibold px-2.5 py-1.5 rounded-lg text-[11px] transition-all" title="Visualiser la fiche PDF">
+                                    <svg class="w-3.5 h-3.5 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    <span>Fiche PDF</span>
+                                </a>
+                                {% endif %}
+
+                                {% if agent.statut_inscription == 'EN_ATTENTE' %}
+                                <button type="button" onclick="openSignatureModal({{ agent.id }}, '{{ agent.get_full_name|escapejs }}')" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-[11px] transition-all shadow-sm">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                                    <span>Approuver Et Signer</span>
+                                </button>
+                                {% endif %}
+
+                                <form method="POST" class="inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_id" value="{{ agent.id }}">
+                                    <input type="hidden" name="action" value="refuser">
+                                    <button type="submit" onclick="return confirm('Confirmez-vous le refus d\'accès pour {{ agent.get_full_name|escapejs }} ?');" class="inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-600 text-amber-800 hover:text-white font-semibold px-2.5 py-1.5 rounded-lg text-[11px] transition-all">
+                                        <span>Refuser</span>
+                                    </button>
+                                </form>
+
+                                {% if agent.statut_inscription == 'APPROUVE' and not agent.is_admin_archives %}
+                                <form method="POST" class="inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_id" value="{{ agent.id }}">
+                                    <input type="hidden" name="action" value="suspendre">
+                                    <button type="submit" onclick="return confirm('Suspendre le compte de {{ agent.get_full_name|escapejs }} ?');" class="inline-flex items-center gap-1 bg-orange-100 hover:bg-orange-600 text-orange-800 hover:text-white font-semibold px-2.5 py-1.5 rounded-lg text-[11px] transition-all">
+                                        <span>Suspendre</span>
+                                    </button>
+                                </form>
+                                {% elif agent.statut_inscription == 'SUSPENDU' %}
+                                <form method="POST" class="inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_id" value="{{ agent.id }}">
+                                    <input type="hidden" name="action" value="reactiver">
+                                    <button type="submit" onclick="return confirm('Réactiver le compte de {{ agent.get_full_name|escapejs }} ?');" class="inline-flex items-center gap-1 bg-emerald-100 hover:bg-emerald-600 text-emerald-800 hover:text-white font-semibold px-2.5 py-1.5 rounded-lg text-[11px] transition-all">
+                                        <span>Réactiver</span>
+                                    </button>
+                                </form>
+                                {% endif %}
+
+                                <form method="POST" class="inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_id" value="{{ agent.id }}">
+                                    <input type="hidden" name="action" value="supprimer">
+                                    <button type="submit" onclick="return confirm('Supprimer définitivement l\'inscription de {{ agent.get_full_name|escapejs }} ? Il devra se réinscrire pour avoir accès.');" class="inline-flex items-center gap-1 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-semibold px-2 py-1.5 rounded-lg text-[11px] transition-all" title="Supprimer définitivement">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center text-slate-400 text-xs">
+                            Aucune inscription enregistrée.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODALE DE SIGNATURE ÉLECTRONIQUE DU SUPERADMIN -->
+<div id="signatureModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-800 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
+        
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-navy-900 text-white flex items-center justify-between">
+            <h3 class="text-sm font-bold flex items-center gap-2">
+                <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                <span>Apposer la Signature Super-Admin</span>
+            </h3>
+            <button type="button" onclick="closeSignatureModal()" class="text-slate-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <form id="signatureForm" method="POST" enctype="multipart/form-data" class="p-6 space-y-4">
+            {% csrf_token %}
+            <input type="hidden" name="user_id" id="modalUserId">
+            <input type="hidden" name="action" value="approuver">
+            <input type="hidden" name="admin_signature_b64" id="modalSignatureB64">
+
+            <p class="text-xs text-slate-600 dark:text-slate-300">
+                Vous validez la demande d'inscription pour : <span id="modalAgentName" class="font-bold text-blue-900 dark:text-blue-300"></span>.
+                Veuillez apposer votre signature officielle ci-dessous.
+            </p>
+
+            <div class="flex gap-2 text-xs">
+                <button type="button" onclick="setAdminSigMode('canvas')" id="btnAdminCanvas" style="background-color: #38bdf8;" class="px-3 py-1.5 rounded-lg text-white font-bold transition-all">
+                    Dessiner à l'écran
+                </button>
+                <button type="button" onclick="setAdminSigMode('upload')" id="btnAdminUpload" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold transition-all">
+                    Téléverser depuis l'ordinateur
+                </button>
+            </div>
+
+            <div id="boxAdminCanvas" class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Signature Manuscrite (Dessinez à la souris ou au doigt)</label>
+                    <button type="button" onclick="clearSignatureCanvas()" class="text-[11px] text-red-500 font-semibold hover:underline">Effacer</button>
+                </div>
+
+                <div class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-900 p-1 flex justify-center">
+                    <canvas id="sigCanvas" width="420" height="120" class="cursor-crosshair bg-white dark:bg-slate-800 rounded-lg shadow-inner"></canvas>
+                </div>
+            </div>
+
+            <div id="boxAdminUpload" class="hidden space-y-1.5">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                    Sélectionnez votre signature sur votre ordinateur.
+                </p>
+                <input type="file" name="admin_signature_file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-900 hover:file:bg-blue-100">
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                <button type="button" onclick="closeSignatureModal()" class="text-xs font-semibold text-slate-500">Annuler</button>
+                <button type="submit" onclick="submitSignatureForm(event)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-6 py-2.5 rounded-xl shadow-md transition-all">
+                    <span>Valider Et Signer Officiellement le PDF</span>
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    let canvas, ctx, drawing = false;
+    let activeAdminMode = 'canvas';
+
+    function openSignatureModal(userId, agentName) {
+        document.getElementById('modalUserId').value = userId;
+        document.getElementById('modalAgentName').innerText = agentName;
+        document.getElementById('signatureModal').classList.remove('hidden');
+
+        canvas = document.getElementById('sigCanvas');
+        ctx = canvas.getContext('2d');
+        // STROKE bleu eau
+        ctx.strokeStyle = '#0369a1';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        clearSignatureCanvas();
+
+        canvas.onmousedown = (e) => { drawing = true; ctx.beginPath(); const point = getAdminCanvasPoint(e); ctx.moveTo(point.x, point.y); };
+        canvas.onmousemove = (e) => { if (drawing) { const point = getAdminCanvasPoint(e); ctx.lineTo(point.x, point.y); ctx.stroke(); } };
+        canvas.onmouseup = () => { drawing = false; };
+        canvas.onmouseleave = () => { drawing = false; };
+
+        canvas.ontouchstart = (e) => {
+            e.preventDefault();
+            drawing = true; ctx.beginPath();
+            const point = getAdminCanvasPoint(e.touches[0]);
+            ctx.moveTo(point.x, point.y);
+        };
+        canvas.ontouchmove = (e) => {
+            if (drawing) {
+                e.preventDefault();
+                const point = getAdminCanvasPoint(e.touches[0]);
+                ctx.lineTo(point.x, point.y);
+                ctx.stroke();
+            }
+        };
+        canvas.ontouchend = () => { drawing = false; };
+    }
+
+    function getAdminCanvasPoint(event) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+            x: (event.clientX - rect.left) * canvas.width / rect.width,
+            y: (event.clientY - rect.top) * canvas.height / rect.height
+        };
+    }
+
+    function setAdminSigMode(mode) {
+        activeAdminMode = mode;
+        const bCanvas = document.getElementById('btnAdminCanvas');
+        const bUpload = document.getElementById('btnAdminUpload');
+        const boxCanvas = document.getElementById('boxAdminCanvas');
+        const boxUpload = document.getElementById('boxAdminUpload');
+
+        if (mode === 'canvas') {
+            boxCanvas.classList.remove('hidden');
+            boxUpload.classList.add('hidden');
+            bCanvas.style.backgroundColor = "#38bdf8";
+            bCanvas.className = "px-3 py-1.5 rounded-lg text-white font-bold transition-all";
+            bUpload.className = "px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold transition-all";
+        } else {
+            boxUpload.classList.remove('hidden');
+            boxCanvas.classList.add('hidden');
+            bUpload.style.backgroundColor = "#38bdf8";
+            bUpload.className = "px-3 py-1.5 rounded-lg text-white font-bold transition-all";
+            bCanvas.className = "px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold transition-all";
+        }
+    }
+
+    function clearSignatureCanvas() {
+        if (ctx && canvas) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#0369a1';
+        }
+    }
+
+    function closeSignatureModal() {
+        document.getElementById('signatureModal').classList.add('hidden');
+    }
+
+    function submitSignatureForm(e) {
+        if (activeAdminMode === 'canvas' && canvas) {
+            const dataUrl = canvas.toDataURL('image/png');
+            document.getElementById('modalSignatureB64').value = dataUrl;
+        }
+    }
+</script>
+{% endblock %}
+{% endblock %}

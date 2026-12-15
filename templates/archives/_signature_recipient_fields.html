@@ -1,0 +1,18 @@
+<fieldset class="signature-request-card rounded-xl border border-sky-300 bg-sky-50 p-4 text-slate-900 shadow-sm dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100">
+    <legend class="px-2 text-xs font-bold text-slate-900 dark:text-slate-100">Demande de signature (facultatif)</legend>
+    <p class="mb-3 text-xs text-slate-700 dark:text-slate-300">Le destinataire pourra placer plusieurs signatures sur différentes pages. Le PDF signé sera retourné et conservé dans son bureau.</p>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <label class="space-y-1 text-xs font-semibold">Bureau destinataire
+            <select name="signature_bureau" class="signature-bureau-select w-full rounded-lg border border-sky-300 bg-white px-3 py-2 text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+                <option value="">Aucune demande de signature</option>
+                {% for b in bureaux %}<option value="{{ b.id }}">{{ b.code }} — {{ b.nom }}</option>{% endfor %}
+            </select>
+        </label>
+        <label class="space-y-1 text-xs font-semibold">Agent destinataire (facultatif)
+            <select name="signature_agent" class="signature-agent-select w-full rounded-lg border border-sky-300 bg-white px-3 py-2 text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100" disabled>
+                <option value="">Tout agent habilité du bureau</option>
+                {% for agent in agents_destinataires %}<option value="{{ agent.id }}" data-bureau="{{ agent.bureau_id }}">{{ agent.get_full_name|default:agent.username }}</option>{% endfor %}
+            </select>
+        </label>
+    </div>
+</fieldset>

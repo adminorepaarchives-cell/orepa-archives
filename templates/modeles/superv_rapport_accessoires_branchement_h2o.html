@@ -1,0 +1,1337 @@
+<style>
+/* =========================================================
+   RAPPORT DE VISITE — H2O – B METERS — OREPA OUEST
+   ========================================================= */
+#model-holder-superv_rapport_accessoires_branchement_h2o {
+--title-color: #1a3a6e;
+  --accent:       #1a3a6e;
+  --muted:        #555;
+  --border:       #333;
+  --page-bg:      #ffffff;
+  --body-bg:      #e9eef3;
+  --font-serif:   "Cambria", "Georgia", "Times New Roman", serif;
+  --font-sans:    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o * {
+box-sizing: border-box;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o, #model-holder-superv_rapport_accessoires_branchement_h2o {
+margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: var(--font-serif);
+  color: #111;
+}
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar {
+position: sticky; top: 0; z-index: 1000;
+  background: #fff;
+  border-bottom: 1px solid #c9c9c9;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+  font-family: var(--font-sans);
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .tb-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .tb-row-2 {
+margin-top: 8px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .tb-title {
+font-weight: 700; color: var(--accent); margin-right: 6px; font-size: 14px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .tb-label {
+font-size: 12.5px; color: #333; font-weight: 600;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .tb-sep {
+display: inline-block; width: 1px; height: 22px;
+  background: #c9c9c9; margin: 0 6px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar button, #model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .btn-file {
+font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+  transition: background 0.15s, border-color 0.15s;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar button:hover, #model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .btn-file:hover {
+background: #eaf1fb; border-color: #9bb4d6;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .tb-print {
+background: var(--accent); color: #fff; border-color: var(--accent);
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .tb-print:hover {
+background: #102a52;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .tb-primary {
+background: #1a3a6e; color: #fff; border-color: #1a3a6e;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .tb-primary:hover {
+background: #102a52;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .tb-secondary {
+background: #eef3fa; border-color: #9bb4d6; color: #1a3a6e;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .tb-merge {
+background: #e9f5ec; border-color: #7fb98a; color: #1f5c2c;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .tb-merge:hover {
+background: #d8ecdd;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .tb-danger {
+background: #fdecec; border-color: #e8b5b5; color: #a01c1c;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .toolbar .tb-danger:hover {
+background: #f9d9d9;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .tb-color {
+display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: #333;
+  background: #f7f9fc; border: 1px solid #c9c9c9;
+  border-radius: 6px; padding: 4px 8px; cursor: pointer;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .tb-color input[type="color"] {
+width: 26px; height: 22px;
+  border: none; background: transparent; padding: 0; cursor: pointer;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .tb-inline {
+display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid #c9c9c9;
+  border-radius: 6px; padding: 4px 8px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .tb-inline input[type="number"] {
+width: 46px; padding: 3px 5px;
+  font-size: 12.5px; font-family: inherit;
+  border: 1px solid #c9c9c9; border-radius: 4px; background: #fff;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .btn-file {
+position: relative; overflow: hidden; display: inline-block;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .btn-file input[type="file"] {
+position: absolute; inset: 0; opacity: 0; cursor: pointer;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .tb-hint {
+margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.45;
+}
+/* =========================================================
+   DOCUMENT
+   ========================================================= */
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc {
+--title-color: #1a3a6e;
+  background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 22mm 18mm 20mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  font-size: 11.5pt;
+  line-height: 1.55;
+  outline: none;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc h1, #model-holder-superv_rapport_accessoires_branchement_h2o #doc h2, #model-holder-superv_rapport_accessoires_branchement_h2o #doc h3 {
+color: var(--title-color);
+}
+/* =========================================================
+   PAGE DE GARDE
+   ========================================================= */
+#model-holder-superv_rapport_accessoires_branchement_h2o .cover {
+page-break-after: always;
+  break-after: page;
+  min-height: 253mm;
+  display: flex;
+  flex-direction: column;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .hdr-logos {
+display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .hdr-logos .logo {
+max-height: 90px;
+  width: auto;
+  object-fit: contain;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .hdr-logos .logo-dinepa {
+max-height: 95px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .hdr-logos .logo-orepa {
+max-height: 85px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .cover-#model-holder-superv_rapport_accessoires_branchement_h2o {
+flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 0 0;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .cover-field {
+font-size: 11.5pt;
+  margin: 4px 0;
+  color: #222;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .meta-label {
+font-weight: 700; color: #111;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .cover-title {
+font-size: 13pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.45;
+  color: #1a3a6e;
+  margin: 6px 20px 12px;
+}
+/* Tableaux de la page de garde */
+#model-holder-superv_rapport_accessoires_branchement_h2o .cover-info, #model-holder-superv_rapport_accessoires_branchement_h2o .cover-dates, #model-holder-superv_rapport_accessoires_branchement_h2o .cover-ouvrage {
+width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 12px;
+  font-size: 11pt;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .cover-info td, #model-holder-superv_rapport_accessoires_branchement_h2o .cover-dates td, #model-holder-superv_rapport_accessoires_branchement_h2o .cover-ouvrage td {
+border: 1px solid var(--border);
+  padding: 6px 10px;
+  vertical-align: middle;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .cover-info .ci-lbl, #model-holder-superv_rapport_accessoires_branchement_h2o .cover-ouvrage .co-lbl {
+width: 38%;
+  font-weight: 700;
+  background: #f2f5fa;
+}
+/* Bandeau date + référence */
+#model-holder-superv_rapport_accessoires_branchement_h2o .cover-dates .cd-lbl {
+width: 55%;
+  font-weight: 700;
+  font-size: 11.5pt;
+  text-align: center;
+  background: #f2f5fa;
+  color: #111;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .cover-dates .cd-ref-cell {
+padding: 4px 6px;
+  text-align: center;
+  background: #ffffff;
+  position: relative;
+}
+/* Petit tableau jaune (4 colonnes) */
+#model-holder-superv_rapport_accessoires_branchement_h2o .ref-mini {
+width: 100%;
+  border-collapse: collapse;
+  background: #FFE999;
+  font-size: 10.5pt;
+  font-family: var(--font-sans);
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .ref-mini td.ref-mini-cell {
+border: 1px solid #b8962e;
+  padding: 5px 6px;
+  text-align: center;
+  background: #FFE999;
+  color: #1a1a1a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .ref-mini-label {
+margin: 4px 0 0;
+  font-size: 9.5pt;
+  font-style: italic;
+  color: #333;
+  text-align: center;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .doc-title {
+font-size: 24pt;
+  text-align: center;
+  letter-spacing: 2px;
+  margin: 24px 0;
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding: 18px 8px;
+  color: var(--title-color);
+}
+/* =========================================================
+   CORPS
+   ========================================================= */
+#model-holder-superv_rapport_accessoires_branchement_h2o .content {
+padding-top: 4mm;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .content h2 {
+font-size: 13.5pt;
+  margin: 24px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(26,58,110,0.25);
+  page-break-after: avoid;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .content h3 {
+font-size: 12pt;
+  margin: 18px 0 8px;
+  page-break-after: avoid;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .content p {
+margin: 0 0 10px;
+  text-align: justify;
+  hyphens: auto;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .content ul, #model-holder-superv_rapport_accessoires_branchement_h2o .content ol {
+margin: 8px 0 14px 22px;
+  padding-left: 12px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .content li {
+margin-bottom: 6px; text-align: justify;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .lot-list, #model-holder-superv_rapport_accessoires_branchement_h2o .actions-list {
+margin-left: 24px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .annexe-title {
+text-align: center;
+  font-size: 12pt;
+  font-weight: 700;
+  margin: 20px 0 12px;
+  letter-spacing: 1px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .cte-title {
+text-align: center;
+  font-size: 11.5pt;
+  font-style: italic;
+  margin: 22px 0 10px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .annexe-note {
+margin-top: 12px;
+  text-align: justify;
+}
+/* =========================================================
+   TABLEAUX GÉNÉRIQUES
+   ========================================================= */
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc table.tbl {
+width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 18px;
+  font-size: 11pt;
+  page-break-inside: avoid;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc table.tbl th, #model-holder-superv_rapport_accessoires_branchement_h2o #doc table.tbl td {
+border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: center;
+  vertical-align: middle;
+  min-width: 40px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc table.tbl thead th {
+background: #e7eef7;
+  font-weight: 700;
+  color: #1a3a6e;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc table.tbl tbody tr:nth-child(even) td {
+background: #fafbfd;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .sign-tbl .sign-role {
+background: #f2f5fa;
+  font-weight: 600;
+  color: #1a3a6e;
+  width: 18%;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .sign-tbl td {
+height: 46px;
+}
+/* =========================================================
+   BLOCS IMAGE + LÉGENDE
+   ========================================================= */
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-block {
+margin: 20px auto;
+  max-width: 92%;
+  text-align: center;
+  page-break-inside: avoid;
+  position: relative;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-box {
+position: relative;
+  border: 1px dashed #b8c4d4;
+  border-radius: 6px;
+  background: #fafbfd;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-box img {
+max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-box img[hidden] {
+display: none;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-pick {
+display: inline-block;
+  padding: 10px 16px;
+  background: #eef3fa;
+  border: 1px solid #b8c4d4;
+  border-radius: 6px;
+  color: #1a3a6e;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-pick input[type="file"] {
+position: absolute; inset: 0; opacity: 0; cursor: pointer;
+}
+/* Croix rouge */
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-delete {
+position: absolute;
+  top: 8px; right: 8px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: #d32f2f;
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.15s, transform 0.15s;
+  font-family: Arial, sans-serif;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-delete:hover {
+background: #a01c1c; transform: scale(1.1);
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-delete:active {
+transform: scale(0.95);
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-caption {
+margin-top: 8px;
+  font-size: 11pt;
+  font-style: italic;
+  color: #333;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  min-height: 22px;
+  outline: none;
+  transition: background 0.15s;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-caption:hover, #model-holder-superv_rapport_accessoires_branchement_h2o .fig-caption:focus {
+background: #f0f4fa;
+  outline: 1px dashed #9bb4d6;
+}
+/* =========================================================
+   IMAGE SIMPLE INSÉRÉE AU CURSEUR
+   ========================================================= */
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc img.inline-img {
+max-width: 90%;
+  height: auto;
+  display: block;
+  margin: 14px auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc img.img-selected {
+outline: 3px solid #1a7ee0;
+  outline-offset: 2px;
+}
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page {
+size: A4 portrait; margin: 18mm 16mm 18mm 16mm;
+}
+@media print {
+#model-holder-superv_rapport_accessoires_branchement_h2o {
+background: #fff;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .no-print, #model-holder-superv_rapport_accessoires_branchement_h2o .toolbar, #model-holder-superv_rapport_accessoires_branchement_h2o .fig-pick, #model-holder-superv_rapport_accessoires_branchement_h2o .fig-delete {
+display: none !important;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc {
+width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 11pt;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .cover {
+min-height: auto; page-break-after: always;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .content h2, #model-holder-superv_rapport_accessoires_branchement_h2o .content h3 {
+page-break-after: avoid;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-block, #model-holder-superv_rapport_accessoires_branchement_h2o #doc table.tbl {
+page-break-inside: avoid;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-box {
+border: 1px solid #999; min-height: 180px;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc img.img-selected {
+outline: none;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .fig-caption {
+background: transparent; outline: none;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .ref-mini, #model-holder-superv_rapport_accessoires_branchement_h2o .ref-mini td.ref-mini-cell {
+-webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+}
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+#model-holder-superv_rapport_accessoires_branchement_h2o #doc {
+width: 100%;
+    padding: 14px;
+    margin: 12px 0 40px;
+    font-size: 11pt;
+}
+#model-holder-superv_rapport_accessoires_branchement_h2o .doc-title {
+font-size: 18pt;
+}
+
+}
+
+</style>
+
+<div class="model-template-wrapper" id="model-wrapper-superv_rapport_accessoires_branchement_h2o">
+<!-- ============ BARRE D'OUTILS (non imprimée) ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Rapport de visite — H2O B METERS</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-color" title="Couleur des grands titres">
+      Couleur titres
+      <input type="color" id="titleColor" value="#1a3a6e">
+    </label>
+
+    <label class="tb-color" title="Couleur du texte sélectionné">
+      Couleur texte
+      <input type="color" id="textColor" value="#000000">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+    <label class="tb-inline">
+      Lignes
+      <input type="number" id="tblRows" min="1" max="40" value="3">
+    </label>
+    <label class="tb-inline">
+      Colonnes
+      <input type="number" id="tblCols" min="1" max="15" value="3">
+    </label>
+    <button type="button" id="btnCreateTable" class="tb-primary">+ Créer au curseur</button>
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne</button>
+    <button type="button" id="btnDelRow" class="tb-secondary">− Ligne</button>
+    <button type="button" id="btnDelCol" class="tb-secondary">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeRight" class="tb-merge">⇄ Fusionner droite</button>
+    <button type="button" id="btnMergeDown"  class="tb-merge">⇅ Fusionner bas</button>
+    <button type="button" id="btnMergeSelection" class="tb-merge">▣ Fusionner sélection</button>
+    <button type="button" id="btnSplitCell" class="tb-merge">▢ Fractionner</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Image :</span>
+
+    <label class="btn-file">
+      + Image simple
+      <input type="file" accept="image/*" id="inlineImgInput">
+    </label>
+
+    <button type="button" id="btnInsertFigBlock" class="tb-primary">
+      + Insérer bloc image + légende
+    </button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteImg" class="tb-danger">− Supprimer l'image sélectionnée</button>
+  </div>
+
+  <div class="tb-hint">
+    Placez le curseur à l'endroit voulu puis cliquez <b>+ Créer au curseur</b> ou <b>+ Insérer bloc image + légende</b> :
+    l'élément apparaîtra exactement à cet endroit. La croix rouge d'un bloc supprime tout le bloc.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT (tout est éditable) ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===================================================== -->
+  <!-- =============== PAGE DE GARDE ======================= -->
+  <!-- ===================================================== -->
+  <section class="cover">
+
+    <div class="cover-body">
+
+      <p class="cover-field"><span class="meta-label">Intitulé de l'affaire :</span></p>
+      <p class="cover-title">
+        ACQUISITION ET LIVRAISON DE MATERIELS ET D'ACCESSOIRES
+        HYDRAULIQUES POUR 26 000 BRANCHEMENTS
+      </p>
+
+      <p class="cover-field"><span class="meta-label">Maîtrise d'œuvre Supervision travaux :</span>
+        OREPA OUEST</p>
+
+      <table class="cover-info">
+        <tbody>
+          <tr><td class="ci-lbl">B-AOI-NO.01-01/21 :</td>
+              <td class="ci-val">GROUPEMENT H2O – B METERS</td></tr>
+          <tr><td class="ci-lbl">N° DE PROGRAMME :</td>
+              <td class="ci-val">EAU ET ASSAINISSEMENT A PORT-AU-PRINCE III, DON 4353/GR-HA</td></tr>
+          <tr><td class="ci-lbl">N° CONTRAT :</td>
+              <td class="ci-val">B-AOI-NO.01-01/21</td></tr>
+        </tbody>
+      </table>
+
+      <h1 class="doc-title">RAPPORT DE VISITE</h1>
+
+      <!-- ============ Bandeau : date + petit tableau jaune 4 colonnes ============ -->
+      <table class="cover-dates">
+        <tbody>
+          <tr>
+            <td class="cd-lbl">Date de la visite : Mai 2023</td>
+            <td class="cd-ref-cell">
+              <table class="ref-mini">
+                <tbody>
+                  <tr>
+                    <td class="ref-mini-cell">R</td>
+                    <td class="ref-mini-cell">D</td>
+                    <td class="ref-mini-cell">V</td>
+                    <td class="ref-mini-cell">0001 A</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="ref-mini-label">Référence du document</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="cover-ouvrage">
+        <tbody>
+          <tr>
+            <td class="co-lbl">DESIGNATION DE L'OUVRAGE :</td>
+            <td class="co-val">Acquisition et Livraison de Matériels et d'Accessoires Hydraulique</td>
+          </tr>
+          <tr>
+            <td class="co-lbl">SOUS DETAIL DE L'OUVRAGE :</td>
+            <td class="co-val">Fourniture pour la pose de 26 000 Branchements</td>
+          </tr>
+          <tr>
+            <td class="co-lbl">LIEU DE LA VISITE :</td>
+            <td class="co-val">CTE-RMPP</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- =============== CORPS DU RAPPORT ==================== -->
+  <!-- ===================================================== -->
+  <section class="content">
+
+    <h2>1. CONSTATATIONS</h2>
+
+    <p>Rapport d'acquisition et de livraison de Matériels et d'Accessoires Hydrauliques pour la
+       réalisation de 26 000 branchements.</p>
+
+    <ul class="lot-list">
+      <li><strong>Lot 1 :</strong> Branchement et accessoires</li>
+      <li><strong>Lot 2 :</strong> Compteur et accessoires</li>
+      <li><strong>Lot 3 :</strong> Matériels</li>
+    </ul>
+
+    <p><strong>Début de livraison des fournitures :</strong> le 04 Avril 2023</p>
+
+    <p>L'entreposage des conduites et accessoires en PEHD a été fait de façon non-conforme avec les
+       règles et méthodologie pour le stockage des pièces et accessoires puisqu'elles sont installées
+       et exposées en plein air.</p>
+
+    <p><strong>Caractéristique des conduites :</strong> RENO PE 100 ISO 4427 UNI EN 12201, PN 16 SDR —
+       Marque : SDR 11 ISO, Apolo, B – METERS — Pays de provenance : Italie.</p>
+
+    <!-- ---------- Annexe 1 ---------- -->
+    <p class="annexe-title">Annexe 1</p>
+
+    <!-- Bloc image + légende insérable : le premier est déjà en place -->
+    <div class="fig-block" contenteditable="false">
+      <div class="fig-box">
+        <label class="fig-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-fig-input>
+        </label>
+        <img alt="" hidden>
+        <button type="button" class="fig-delete no-print" title="Supprimer ce bloc image">×</button>
+      </div>
+      <p class="fig-caption" contenteditable="true">Photo 1 à 3 : Démarquation des accessoires</p>
+    </div>
+
+    <!-- ---------- Annexe 2 (page suivante) ---------- -->
+    <p class="cte-title">Centre Technique d'Exploitation (CTE) — Région Métropolitaine de Port-au-Prince</p>
+
+    <div class="fig-block" contenteditable="false">
+      <div class="fig-box">
+        <label class="fig-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-fig-input>
+        </label>
+        <img alt="" hidden>
+        <button type="button" class="fig-delete no-print" title="Supprimer ce bloc image">×</button>
+      </div>
+      <p class="fig-caption" contenteditable="true">Photo 4 à 7 : Entreposage inadéquat des pièces &amp; accessoires par H2O – B – METERS au CTE-RMPP</p>
+    </div>
+
+    <!-- ---------- Actions ---------- -->
+    <h2>Actions</h2>
+    <ul class="actions-list">
+      <li>Les pièces et accessoires en PEHD doivent être stockés dans un endroit fermé afin d'éviter
+          des déformations pouvant être causées par le soleil ;</li>
+      <li>Le Groupement H2O – B – METERS doit remettre les fiches techniques des pièces et accessoires
+          au superviseur du magasin Julio Mahotière pour les suites utiles ;</li>
+      <li>Le Groupement doit s'accélérer avec la livraison des pièces afin de faire un inventaire complet.</li>
+    </ul>
+
+    <p class="annexe-note">
+      <strong>Veuillez trouver en annexe 2 :</strong> La quantité des pièces et accessoires dans les bons de
+      livraison signés et scellés par le CTE-RMPP pour la franchise 01 à 06, le tableau de franchises,
+      le certificat de réception et le contrat signé.
+    </p>
+
+    <!-- ---------- Tableau signatures ---------- -->
+    <table class="tbl sign-tbl">
+      <thead>
+        <tr>
+          <th>OREPA Ouest</th>
+          <th>NOM</th>
+          <th>VISA</th>
+          <th>Date : 25/05/2023</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sign-role">Supervision</td>
+          <td>Charles Mackenson Calixte, Ing. Sénior</td>
+          <td></td>
+          <td>25/05/2023</td>
+        </tr>
+        <tr>
+          <td class="sign-role">Supervision</td>
+          <td>Thélusma Karl-Eddy, Ing. Coordonnateur Cellule Supervision</td>
+          <td></td>
+          <td>25/05/2023</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+</div>
+
+<script>
+
+(function() {
+  try {
+    const container = document.getElementById('model-holder-superv_rapport_accessoires_branchement_h2o');
+    if (!container) return;
+    
+    /* =========================================================
+   RAPPORT DE VISITE — H2O B METERS — OREPA OUEST
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const doc = container.querySelector('#doc');
+  if (!doc) return;
+
+  const initialState = doc.innerHTML;
+
+  /* ---------- Curseur ---------- */
+  let savedRange = null;
+
+  function saveRange() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (doc.contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  ['keyup', 'mouseup', 'input', 'focus'].forEach(evt =>
+    doc.addEventListener(evt, saveRange)
+  );
+
+  container.querySelectorAll('.toolbar button, .toolbar .btn-file, .toolbar .tb-color, .toolbar .tb-inline').forEach(el => el.addEventListener('mousedown', () => saveRange()));
+
+  function restoreRange() {
+    doc.focus();
+    if (!savedRange) {
+      const range = document.createRange();
+      range.selectNodeContents(doc);
+      range.collapse(false);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      savedRange = range.cloneRange();
+      return;
+    }
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+  }
+
+  function insertNodeAtCursor(node) {
+    restoreRange();
+    if (savedRange) {
+      savedRange.deleteContents();
+      savedRange.insertNode(node);
+      const newRange = document.createRange();
+      newRange.setStartAfter(node);
+      newRange.collapse(true);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(newRange);
+      savedRange = newRange.cloneRange();
+    } else {
+      doc.appendChild(node);
+    }
+  }
+
+  /* ---------- Helpers tableau ---------- */
+  function getClosestTable() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return null;
+    let node = sel.getRangeAt(0).startContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    while (node && node !== doc) {
+      if (node.tagName === 'TABLE') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function getClosestCell() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return null;
+    let node = sel.getRangeAt(0).startContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    while (node && node !== doc) {
+      if (node.tagName === 'TD' || node.tagName === 'TH') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function buildGrid(table) {
+    const grid = [];
+    const rows = Array.from(table.rows);
+    for (let r = 0; r < rows.length; r++) {
+      if (!grid[r]) grid[r] = [];
+      let c = 0;
+      for (const cell of rows[r].cells) {
+        while (grid[r][c] !== undefined) c++;
+        const colspan = cell.colSpan || 1;
+        const rowspan = cell.rowSpan || 1;
+        for (let i = 0; i < rowspan; i++) {
+          if (!grid[r + i]) grid[r + i] = [];
+          for (let j = 0; j < colspan; j++) grid[r + i][c + j] = cell;
+        }
+        c += colspan;
+      }
+    }
+    return grid;
+  }
+
+  function findCellCoords(grid, target) {
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < grid[r].length; c++) {
+        if (grid[r][c] === target) return { r, c };
+      }
+    }
+    return null;
+  }
+
+  function mergeContent(target, source) {
+    const t = target.textContent.trim();
+    const s = source.textContent.trim();
+    if (!s) return;
+    if (t) target.innerHTML = target.innerHTML + ' ' + source.innerHTML;
+    else target.innerHTML = source.innerHTML;
+  }
+
+  /* ---------- Mise en forme ---------- */
+  container.querySelectorAll('.toolbar [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      document.execCommand(btn.dataset.cmd, false, null);
+      doc.focus();
+    });
+  });
+
+  /* ---------- Couleurs ---------- */
+  const titleColorInput = container.querySelector('#titleColor');
+  if (titleColorInput) {
+    titleColorInput.addEventListener('input', e => {
+      doc.style.setProperty('--title-color', e.target.value);
+    });
+  }
+
+  const textColorInput = container.querySelector('#textColor');
+  if (textColorInput) {
+    textColorInput.addEventListener('mousedown', e => e.stopPropagation());
+    textColorInput.addEventListener('input', e => {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount && !sel.isCollapsed) {
+        document.execCommand('foreColor', false, e.target.value);
+      }
+    });
+  }
+
+  /* ---------- Image simple ---------- */
+  const inlineImgInput = container.querySelector('#inlineImgInput');
+  if (inlineImgInput) {
+    inlineImgInput.addEventListener('mousedown', e => e.stopPropagation());
+    inlineImgInput.addEventListener('click', () => saveRange());
+    inlineImgInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.createElement('img');
+        img.src = ev.target.result;
+        img.className = 'inline-img';
+        img.alt = '';
+        insertNodeAtCursor(img);
+        inlineImgInput.value = '';
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- Bloc image + légende ---------- */
+  function createFigBlock() {
+    const block = document.createElement('div');
+    block.className = 'fig-block';
+    block.setAttribute('contenteditable', 'false');
+    block.innerHTML = `
+      <div class="fig-box">
+        <label class="fig-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-fig-input>
+        </label>
+        <img alt="" hidden>
+        <button type="button" class="fig-delete no-print" title="Supprimer ce bloc image">×</button>
+      </div>
+      <p class="fig-caption" contenteditable="true">Légende de la photo</p>
+    `;
+    return block;
+  }
+
+  container.querySelector('#btnInsertFigBlock')?.addEventListener('click', () => {
+    const block = createFigBlock();
+    insertNodeAtCursor(block);
+    const p = document.createElement('p');
+    p.innerHTML = '<br>';
+    block.parentNode.insertBefore(p, block.nextSibling);
+  });
+
+  /* ---------- Création de tableau ---------- */
+  const tblRowsInput = container.querySelector('#tblRows');
+  const tblColsInput = container.querySelector('#tblCols');
+  const btnCreateTable = container.querySelector('#btnCreateTable');
+
+  function buildTable(rows, cols) {
+    const table = document.createElement('table');
+    table.className = 'tbl';
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    for (let c = 0; c < cols; c++) {
+      const th = document.createElement('th');
+      th.textContent = 'Colonne ' + (c + 1);
+      headRow.appendChild(th);
+    }
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    const bodyRows = Math.max(1, rows - 1);
+    for (let r = 0; r < bodyRows; r++) {
+      const tr = document.createElement('tr');
+      for (let c = 0; c < cols; c++) {
+        const td = document.createElement('td');
+        td.innerHTML = '&nbsp;';
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    return table;
+  }
+
+  if (btnCreateTable) {
+    btnCreateTable.addEventListener('click', () => {
+      const rows = Math.max(1, Math.min(40, parseInt(tblRowsInput.value, 10) || 1));
+      const cols = Math.max(1, Math.min(15, parseInt(tblColsInput.value, 10) || 1));
+      const table = buildTable(rows, cols);
+      const parentTable = getClosestTable();
+      if (parentTable) {
+        parentTable.parentNode.insertBefore(table, parentTable.nextSibling);
+      } else {
+        insertNodeAtCursor(table);
+      }
+      const p = document.createElement('p');
+      p.innerHTML = '<br>';
+      table.parentNode.insertBefore(p, table.nextSibling);
+    });
+  }
+
+  /* ---------- Supprimer tableau ---------- */
+  container.querySelector('#btnDeleteTable')?.addEventListener('click', () => {
+    const table = getClosestTable();
+    if (!table) return alert("Placez d'abord le curseur dans le tableau à supprimer.");
+    if (!confirm('Supprimer ce tableau ?')) return;
+    table.remove();
+  });
+
+  /* ---------- Ligne / Colonne : ajout / suppression ---------- */
+  container.querySelector('#btnAddRowBelow')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    if (!cell) return alert('Placez le curseur dans une cellule.');
+    const row = cell.parentNode;
+    const cols = row.children.length;
+    const newRow = document.createElement('tr');
+    for (let c = 0; c < cols; c++) {
+      const td = document.createElement('td');
+      td.innerHTML = '&nbsp;';
+      newRow.appendChild(td);
+    }
+    row.parentNode.insertBefore(newRow, row.nextSibling);
+  });
+
+  container.querySelector('#btnAddColRight')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const idx = Array.prototype.indexOf.call(cell.parentNode.children, cell);
+    const theadRow = table.querySelector('thead tr');
+    if (theadRow) {
+      const th = document.createElement('th');
+      th.textContent = 'Colonne ' + (theadRow.children.length + 1);
+      theadRow.insertBefore(th, theadRow.children[idx + 1] || null);
+    }
+    table.querySelectorAll('tbody tr').forEach(tr => {
+      const td = document.createElement('td');
+      td.innerHTML = '&nbsp;';
+      tr.insertBefore(td, tr.children[idx + 1] || null);
+    });
+  });
+
+  container.querySelector('#btnDelRow')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    if (!cell) return alert('Placez le curseur dans une cellule.');
+    const row = cell.parentNode;
+    const table = getClosestTable();
+    if (table && row.parentNode.tagName === 'TBODY') {
+      const bodyRows = row.parentNode.querySelectorAll('tr');
+      if (bodyRows.length <= 1) return alert('Impossible de supprimer la dernière ligne.');
+    }
+    row.remove();
+  });
+
+  container.querySelector('#btnDelCol')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const idx = Array.prototype.indexOf.call(cell.parentNode.children, cell);
+    table.querySelectorAll('thead tr').forEach(tr => {
+      if (tr.children[idx]) tr.children[idx].remove();
+    });
+    table.querySelectorAll('tbody tr').forEach(tr => {
+      if (tr.children[idx]) tr.children[idx].remove();
+    });
+  });
+
+  /* ---------- Fusion / fractionnement ---------- */
+  container.querySelector('#btnMergeRight')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    if (!cell) return alert('Placez le curseur dans une cellule.');
+    const row = cell.parentNode;
+    const idx = Array.prototype.indexOf.call(row.children, cell);
+    const next = row.children[idx + 1];
+    if (!next) return alert("Aucune cellule à droite.");
+    cell.colSpan = (cell.colSpan || 1) + (next.colSpan || 1);
+    mergeContent(cell, next);
+    next.remove();
+  });
+
+  container.querySelector('#btnMergeDown')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const row = cell.parentNode;
+    const rowIdx = Array.prototype.indexOf.call(table.rows, row);
+    const nextRow = table.rows[rowIdx + 1];
+    if (!nextRow) return alert("Aucune ligne en dessous.");
+    const grid = buildGrid(table);
+    const coords = findCellCoords(grid, cell);
+    if (!coords) return;
+    const below = grid[coords.r + 1] && grid[coords.r + 1][coords.c];
+    if (!below || below === cell) return alert("Aucune cellule à fusionner en dessous.");
+    if (below.parentNode !== nextRow) return alert("Structure trop complexe.");
+    cell.rowSpan = (cell.rowSpan || 1) + (below.rowSpan || 1);
+    mergeContent(cell, below);
+    below.remove();
+  });
+
+  container.querySelector('#btnMergeSelection')?.addEventListener('click', () => {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return alert('Sélectionnez plusieurs cellules.');
+    const range = sel.getRangeAt(0);
+    const table = getClosestTable();
+    if (!table) return alert('La sélection doit être dans un tableau.');
+    const cells = Array.from(table.querySelectorAll('td,th')).filter(c =>
+      range.intersectsNode(c)
+    );
+    if (cells.length < 2) return alert('Sélectionnez au moins deux cellules.');
+    const grid = buildGrid(table);
+
+    let minR = Infinity, minC = Infinity, maxR = -1, maxC = -1;
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < (grid[r] || []).length; c++) {
+        if (cells.includes(grid[r][c])) {
+          if (r < minR) minR = r;
+          if (c < minC) minC = c;
+          if (r > maxR) maxR = r;
+          if (c > maxC) maxC = c;
+        }
+      }
+    }
+    if (minR === Infinity) return;
+
+    const master = grid[minR][minC];
+    if (!master) return;
+
+    const colspan = maxC - minC + 1;
+    const rowspan = maxR - minR + 1;
+
+    const toRemove = new Set();
+    const texts = [];
+    for (let r = minR; r <= maxR; r++) {
+      for (let c = minC; c <= maxC; c++) {
+        const cell = grid[r] && grid[r][c];
+        if (cell && cell !== master && !toRemove.has(cell)) {
+          toRemove.add(cell);
+          const t = cell.textContent.trim();
+          if (t) texts.push(t);
+        }
+      }
+    }
+    toRemove.forEach(c => c.remove());
+    master.colSpan = colspan;
+    master.rowSpan = rowspan;
+    if (texts.length) {
+      const base = master.textContent.trim();
+      master.innerHTML = (base ? base + ' ' : '') + texts.join(' ');
+    }
+  });
+
+  container.querySelector('#btnSplitCell')?.addEventListener('click', () => {
+    const cell = getClosestCell();
+    const table = getClosestTable();
+    if (!cell || !table) return alert('Placez le curseur dans une cellule.');
+    const colspan = cell.colSpan || 1;
+    const rowspan = cell.rowSpan || 1;
+    if (colspan === 1 && rowspan === 1) return alert("Cette cellule n'est pas fusionnée.");
+    const row = cell.parentNode;
+    const colIdx = Array.prototype.indexOf.call(row.children, cell);
+    const tag = cell.tagName === 'TH' ? 'th' : 'td';
+    const content = cell.innerHTML;
+
+    cell.colSpan = 1;
+    cell.rowSpan = 1;
+    cell.innerHTML = content;
+
+    let ref = cell;
+    for (let i = 1; i < colspan; i++) {
+      const newCell = document.createElement(tag);
+      newCell.innerHTML = '&nbsp;';
+      ref.insertAdjacentElement('afterend', newCell);
+      ref = newCell;
+    }
+
+    let rowRef = row;
+    for (let i = 1; i < rowspan; i++) {
+      const newRow = document.createElement('tr');
+      for (let j = 0; j < colIdx; j++) {
+        const filler = document.createElement('td');
+        filler.innerHTML = '&nbsp;';
+        newRow.appendChild(filler);
+      }
+      for (let j = 0; j < colspan; j++) {
+        const nc = document.createElement('td');
+        nc.innerHTML = '&nbsp;';
+        newRow.appendChild(nc);
+      }
+      rowRef.insertAdjacentElement('afterend', newRow);
+      rowRef = newRow;
+    }
+  });
+
+  /* ---------- Suppression bloc image (croix rouge) ---------- */
+  doc.addEventListener('mousedown', e => {
+    if (e.target.classList && e.target.classList.contains('fig-delete')) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  doc.addEventListener('click', e => {
+    const t = e.target;
+    if (t && t.classList && t.classList.contains('fig-delete')) {
+      e.preventDefault();
+      e.stopPropagation();
+      const block = t.closest('.fig-block');
+      if (!block) return;
+      if (!confirm('Supprimer ce bloc image ?')) return;
+      block.remove();
+    }
+  }, true);
+
+  /* ---------- Sélection / suppression image simple ---------- */
+  let lastClickedImg = null;
+
+  doc.addEventListener('click', e => {
+    if (e.target.tagName === 'IMG' && !e.target.classList.contains('logo')) {
+      if (e.target.closest('.fig-box')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      doc.querySelectorAll('img.img-selected').forEach(i => i.classList.remove('img-selected'));
+      e.target.classList.add('img-selected');
+      lastClickedImg = e.target;
+    }
+  }, true);
+
+  container.querySelector('#btnDeleteImg')?.addEventListener('click', () => {
+    if (!lastClickedImg || !doc.contains(lastClickedImg)) {
+      return alert("Cliquez d'abord sur une image pour la sélectionner.");
+    }
+    if (!confirm("Supprimer cette image ?")) return;
+    lastClickedImg.remove();
+    lastClickedImg = null;
+  });
+
+  /* ---------- Chargement photo dans un bloc ---------- */
+  doc.addEventListener('change', e => {
+    if (e.target.matches('[data-fig-input]')) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const box = e.target.closest('.fig-box');
+        const img = box.querySelector('img');
+        img.src = ev.target.result;
+        img.hidden = false;
+        const label = box.querySelector('.fig-pick');
+        if (label) label.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  /* ---------- Impression / Réinitialisation ---------- */
+  container.querySelectorAll('.toolbar [data-act]').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'print') window.print();
+      if (act === 'reset') {
+        if (!confirm('Réinitialiser tout le document ?')) return;
+        doc.innerHTML = initialState;
+        doc.style.removeProperty('--title-color');
+        if (titleColorInput) titleColorInput.value = '#1a3a6e';
+        if (textColorInput)  textColorInput.value  = '#000000';
+        savedRange = null;
+        lastClickedImg = null;
+      }
+    });
+  });
+
+  /* ---------- Raccourcis ---------- */
+  doc.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); document.execCommand('bold'); }
+    if (k === 'i') { e.preventDefault(); document.execCommand('italic'); }
+    if (k === 'u') { e.preventDefault(); document.execCommand('underline'); }
+    if (k === 's') { e.preventDefault(); window.print(); }
+  });
+
+  /* ---------- Collage en texte brut ---------- */
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+})();
+  } catch(err) {
+    console.warn('Script error in model-holder-superv_rapport_accessoires_branchement_h2o:', err);
+  }
+})();
+
+</script>

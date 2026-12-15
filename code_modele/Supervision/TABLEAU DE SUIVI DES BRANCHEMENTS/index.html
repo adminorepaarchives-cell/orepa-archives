@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de suivi des branchements — PAP3</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Tableau de suivi des branchements — PAP3</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold"><b>B</b></button>
+    <button type="button" data-cmd="italic"><i>I</i></button>
+    <button type="button" data-cmd="underline"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+    <button type="button" id="btnAddRow" class="tb-secondary">+ Ligne en dessous</button>
+    <button type="button" id="btnDelRow" class="tb-danger">− Ligne</button>
+    <button type="button" id="btnAddCol" class="tb-secondary">+ Colonne à droite</button>
+    <button type="button" id="btnDelCol" class="tb-danger">− Colonne</button>
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ---------- En-tête avec logos ---------- -->
+  <header class="hdr-logos">
+    <img src="logo-haiti.jpg" alt="Armoiries d'Haïti" class="logo logo-haiti">
+    <img src="logo OREPA.png" alt="DINEPA" class="logo logo-dinepa">
+    <img src="Logo BID.jpg" alt="BID" class="logo logo-bid">
+  </header>
+
+  <!-- ---------- Bloc projet ---------- -->
+  <div class="project-info">
+    <p><strong>UNITE D'EXECUTION :</strong> OREPA-OUEST / DINEPA</p>
+    <p><strong>NOM DU PROJET :</strong> EAU &amp; ASSAINISSEMENT, PORT-AU-PRINCE III (PAP3)</p>
+    <p><strong>No. DU PROJET :</strong> 4353/GR-HA</p>
+    <p><strong>No. D'OPERATION DU PROJET :</strong> HA-L1103</p>
+    <p><strong>DATE D'ELIGIBILITE :</strong> 18 JUILLET 2018</p>
+  </div>
+
+  <!-- ---------- Titre ---------- -->
+  <h1 class="doc-title">TABLEAU DE SUIVI DES BRANCHEMENTS</h1>
+
+  <!-- ---------- Tableau ---------- -->
+  <table id="mainTable" class="tbl">
+    <colgroup>
+      <col style="width:26%">
+      <col style="width:19%">
+      <col style="width:10%">
+      <col style="width:10%">
+      <col style="width:10%">
+      <col style="width:13%">
+      <col style="width:12%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Entreprises</th>
+        <th>Marchés</th>
+        <th>Quantité<br>Prévue</th>
+        <th>Quantité<br>signée</th>
+        <th>Quantité<br>posée à date</th>
+        <th>Quantité à<br>poser Déc. 24</th>
+        <th>Année 2025</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>TEMPO Constr. / STP ACUSTER / CANTERAS DE EJEA S.L</td>
+        <td>J (T- AOI-No. 11-03/20)</td>
+        <td>3,000.00</td>
+        <td>3,000.00</td>
+        <td>417.00</td>
+        <td>1,360.00</td>
+        <td>1,223.00</td>
+      </tr>
+      <tr>
+        <td>TEMPO Constr. / STP ACUSTER / CANTERAS DE EJEA S.L</td>
+        <td>K (T- AOI-No. 12-03/20)</td>
+        <td>30.00</td>
+        <td>30.00</td>
+        <td>30.00</td>
+        <td>0</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>SOTECH SA</td>
+        <td>L (T-AOI-No. 08-02/20)</td>
+        <td>2,000.00</td>
+        <td>1,175.00</td>
+        <td>1,175.00</td>
+        <td>825.00</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>TEMPO Constr. / STP ACUSTER / CANTERAS DE EJEA S.L</td>
+        <td>B3 (T-AOI-No. 05-02/20)</td>
+        <td>2,000.00</td>
+        <td>2,000.00</td>
+        <td>0</td>
+        <td>2,000.00</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>BUCOTECH Constr. / EF Constr.</td>
+        <td>B4 (T-AON-No. 06-02/20)</td>
+        <td>2,000.00</td>
+        <td>2,000.00</td>
+        <td>0</td>
+        <td>2,000.00</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>BUCOTECH Constr. / EF Constr.</td>
+        <td>B5 (T-AON-No. 07-02/20)</td>
+        <td>2,000.00</td>
+        <td>2,000.00</td>
+        <td>0</td>
+        <td>2,000.00</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>CTE-RMPP</td>
+        <td>En Régie</td>
+        <td>500.00</td>
+        <td>0</td>
+        <td>94.00</td>
+        <td>106.00</td>
+        <td>300.00</td>
+      </tr>
+      <tr>
+        <td>NOUVEAU DAO</td>
+        <td>AON/AOI</td>
+        <td>9,470.00</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>9,470.00</td>
+      </tr>
+      <tr class="total-row">
+        <td>TOTAL</td>
+        <td>&nbsp;</td>
+        <td>21,000.00</td>
+        <td>10,205.00</td>
+        <td>1,716.00</td>
+        <td>8,291.00</td>
+        <td>11,293.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ---------- Signature ---------- -->
+  <p class="signature">
+    <strong>Préparé par :</strong> Pascal ADONIS, Ing./Gest.<br>
+    CP PAP3
+  </p>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Politique de confidentialité - OREPA-Archives{% endblock %}
+{% block breadcrumb %}Confidentialité{% endblock %}
+{% block content %}
+<article class="mx-auto max-w-4xl space-y-6 rounded-2xl bg-white p-6 text-slate-900 shadow-sm dark:bg-slate-800 dark:text-slate-100 md:p-10">
+    <header><p class="text-sm font-semibold text-blue-800 dark:text-blue-300">OREPA-Archives</p><h1 class="mt-2 text-3xl font-bold">Politique de confidentialité</h1></header>
+    <p>Cette page décrit les données utilisées par le portail interne OREPA-Archives. Le responsable du traitement et le contact chargé des demandes de confidentialité doivent être confirmés par l’OREPA avant la mise en production publique.</p>
+    <section><h2 class="text-xl font-bold">Données traitées</h2><p class="mt-2">Le service traite les informations de compte et d’affectation (nom, prénom, courriel, fonction, bureau, date d’affectation), les signatures fournies avec une demande, les documents déposés, ainsi que les journaux nécessaires à la sécurité et à la traçabilité des opérations. L’adresse courriel sert à envoyer les notifications de décision et de suspension du compte.</p></section>
+    <section><h2 class="text-xl font-bold">Finalités et accès</h2><p class="mt-2">Ces données servent à gérer les comptes, les demandes d’inscription, les archives, les droits par bureau et la journalisation des actions. L’accès dépend du rôle de l’utilisateur et des règles d’autorisation de l’application. Les données d’archives peuvent contenir des informations confidentielles; ne déposez que des documents autorisés.</p></section>
+    <section><h2 class="text-xl font-bold">Cookies et audience</h2><p class="mt-2">Les cookies de session et de protection CSRF sont indispensables au fonctionnement. La mesure d’audience facultative est désactivée par défaut et ne se charge qu’après votre accord. Votre préférence est conservée dans le stockage local du navigateur. Vous pouvez la modifier en effaçant les données du site. Aucun outil d’audience n’est chargé si aucun endpoint n’a été configuré.</p></section>
+    <section><h2 class="text-xl font-bold">Conservation et sécurité</h2><p class="mt-2">Les durées de conservation des comptes, archives et journaux doivent suivre le calendrier de conservation et les règles approuvés par l’OREPA. L’application limite l’accès par authentification et permissions; l’hébergement doit également appliquer les contrôles d’exploitation, sauvegarde et chiffrement prévus par l’organisation.</p></section>
+    <section><h2 class="text-xl font-bold">Vos demandes</h2><p class="mt-2">Pour exercer vos droits ou signaler une question sur vos données, contactez le responsable désigné par l’OREPA via les canaux internes officiels. Les coordonnées et la base juridique applicables sont à compléter et à faire valider par l’organisation avant publication.</p></section>
+    <a href="{% url 'dashboard' %}" class="inline-flex rounded-lg bg-blue-800 px-4 py-2 font-semibold text-white">Retour au tableau de bord</a>
+</article>
+{% endblock %}

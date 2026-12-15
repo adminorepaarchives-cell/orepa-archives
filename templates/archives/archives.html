@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+
+{% block title %}Mes Archives - OREPA-Archives{% endblock %}
+{% block breadcrumb %}Mes archives{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- Header Section -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Fonds Documentaire - Mes Archives</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Consultez, recherchez et téléchargez les archives officielles versées et publiées de votre bureau et des bureaux autorisés.
+            </p>
+        </div>
+        <div>
+            <a href="{% url 'verser' %}" style="background-color: #38bdf8;" class="inline-flex items-center gap-2 text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Nouveau Versement</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% if messages %}
+    <div class="space-y-2">
+        {% for message in messages %}
+        <div class="p-4 rounded-xl text-xs font-semibold shadow-sm {% if message.tags == 'success' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% elif message.tags == 'warning' %}bg-amber-50 text-amber-800 border border-amber-200{% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- BARRE DE RECHERCHE ET FILTRES AVANCÉS AVEC CALENDRIER (POINT 14) ET TRIAGE (POINT 18) -->
+    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <form method="GET" action="{% url 'archives_list' %}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            
+            <!-- Recherche par mot-clé / caractéristiques (POINT 5) -->
+            <div class="lg:col-span-2 relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <input type="text" name="q" value="{{ search_q }}" placeholder="Rechercher par titre ou auteur..." class="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all font-medium">
+            </div>
+
+            <!-- Filtre Bureau -->
+            <div>
+                <select name="bureau" class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all font-medium">
+                    <option value="">Tous les bureaux</option>
+                    {% for b in bureaux %}
+                    <option value="{{ b.id }}" {% if bureau_filter == b.id|stringformat:"s" %}selected{% endif %}>{{ b.code }} - {{ b.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Recherche par Date via Calendrier Datepicker (POINT 14) -->
+            <div>
+                <input type="date" name="date_exacte" value="{{ date_exacte }}" class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all font-medium" title="Recherche par date exacte (Calendrier)">
+            </div>
+
+            <!-- Option de Triage (POINT 18) -->
+            <div>
+                <select name="tri" class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 focus:bg-white dark:focus:bg-slate-800 dark:text-white transition-all font-medium">
+                    <option value="date_desc" {% if tri_order == 'date_desc' %}selected{% endif %}>Tri: Date la plus récente</option>
+                    <option value="date_asc" {% if tri_order == 'date_asc' %}selected{% endif %}>Tri: Date la plus ancienne</option>
+                    <option value="alpha_asc" {% if tri_order == 'alpha_asc' %}selected{% endif %}>Tri: Alphabétique (A-Z)</option>
+                    <option value="alpha_desc" {% if tri_order == 'alpha_desc' %}selected{% endif %}>Tri: Alphabétique (Z-A)</option>
+                </select>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="submit" style="background-color: #38bdf8;" class="flex-1 text-white font-bold text-xs py-2 px-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                    <span>Rechercher</span>
+                </button>
+                
+                {% if search_q or bureau_filter or date_exacte or tri_order != 'date_desc' %}
+                <a href="{% url 'archives_list' %}" class="bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-200 font-semibold text-xs py-2 px-3 rounded-xl transition-all" title="Réinitialiser les filtres">
+                    ✕
+                </a>
+                {% endif %}
+            </div>
+
+        </form>
+    </div>
+
+    <!-- DATA-TABLE DES ARCHIVES PUBLIÉES -->
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden space-y-4">
+        
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-900 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                </svg>
+                <span>Fonds de Documents Accessible ({{ total_count }} archive{{ total_count|pluralize }})</span>
+            </h3>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-900 border -b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">
+                    <tr>
+                        <th class="px-6 py-3.5">RÉFÉRENCE ET TITRE</th>
+                        <th class="px-6 py-3.5">BUREAU ÉMETTEUR</th>
+                        <th class="px-6 py-3.5">DATE DE VERSEMENT</th>
+                        <th class="px-6 py-3.5">TAILLE / CAPACITÉ</th>
+                        <th class="px-6 py-3.5">STATUT</th>
+                        <th class="px-6 py-3.5 text-right">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                    
+                    {% for doc in page_obj %}
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-700/50 transition-colors">
+                        
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-900 dark:text-blue-200 flex items-center justify-center font-bold text-xs flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 01-2-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                </div>
+                                <div class="truncate max-w-xs">
+                                    <p class="font-bold text-slate-900 dark:text-white truncate">{{ doc.titre }}</p>
+                                    <p class="text-[11px] text-slate-400 font-mono mt-0.5">REF-ARCH-{{ doc.id|stringformat:"05d" }} • {% if doc.auteur %}{{ doc.auteur.get_full_name|default:doc.auteur.username }}{% else %}{{ doc.auteur_nom|default:"Auteur supprimé" }}{% endif %}</p>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600">
+                                {{ doc.bureau_emetteur.nom|default:"Administration Générale" }}
+                            </span>
+                        </td>
+
+                        <td class="px-6 py-4 text-slate-500 dark:text-slate-400">
+                            {{ doc.date_creation|date:"d/m/Y H:i" }}
+                        </td>
+
+                        <!-- CAPACITÉ -->
+                        <td class="px-6 py-4 font-mono text-slate-700 dark:text-slate-300 font-semibold">
+                            <span class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-700/60 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-600 text-[11px]">
+                                {{ doc.taille_formatee }}
+                            </span>
+                        </td>
+
+                        <td class="px-6 py-4">
+                            {% if doc.statut == 'ACTIF' %}
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                <span>Actif</span>
+                            </span>
+                            {% else %}
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                <span>{{ doc.get_statut_display }}</span>
+                            </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex items-center justify-end gap-2">
+                                
+                                {% if doc.fichier or doc.contenu_texte %}
+                                <button type="button" onclick="openPreviewModal('{% if doc.fichier %}{% url 'apercu_document' doc.id %}{% endif %}', '{{ doc.titre|escapejs }}', '{{ doc.contenu_texte|escapejs }}')" class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-semibold px-2.5 py-1.5 rounded-lg text-[11px] transition-all border border-slate-200 dark:border-slate-600" title="Aperçu rapide">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    <span>Aperçu</span>
+                                </button>
+
+                                <a href="{% url 'telecharger_document' doc.id %}" class="inline-flex items-center gap-1 bg-slate-800 text-white font-semibold px-2.5 py-1.5 rounded-lg text-[11px] transition-all shadow-sm" title="Télécharger le fichier">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    <span>Télécharger</span>
+                                </a>
+
+                                {% if user.is_admin_archives or doc.auteur_id == user.id %}
+                                <form method="post" action="{% url 'supprimer_document' doc.id %}" onsubmit="return confirm('Confirmez-vous la suppression définitive du document {{ doc.titre|escapejs }} ?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="inline-flex items-center gap-1 bg-red-50 dark:bg-red-950/40 hover:bg-red-600 text-red-600 hover:text-white dark:text-red-400 font-semibold px-2 py-1.5 rounded-lg text-[11px] transition-all border border-red-200 dark:border-red-900" title="Supprimer le document" aria-label="Supprimer le document {{ doc.titre }}">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                    </button>
+                                </form>
+                                {% endif %}
+
+                                {% else %}
+                                <span class="text-slate-400 font-normal">--</span>
+                                {% endif %}
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center text-slate-400 text-xs">
+                            Aucune archive disponible ne correspond à vos critères de recherche.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between text-xs">
+            <p class="text-slate-500 dark:text-slate-400">
+                Affichage de <span class="font-bold text-slate-800 dark:text-white">{{ page_obj.start_index }}</span> à <span class="font-bold text-slate-800 dark:text-white">{{ page_obj.end_index }}</span> sur <span class="font-bold text-slate-800 dark:text-white">{{ total_count }}</span> documents
+            </p>
+
+            <div class="flex items-center gap-1">
+                {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if query_string %}&{{ query_string }}{% endif %}" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold text-slate-600 dark:text-slate-200 hover:bg-slate-100 transition-all">
+                    ‹ Précédent
+                </a>
+                {% endif %}
+
+                {% for p in page_obj.paginator.page_range %}
+                    {% if p == page_obj.number %}
+                    <span style="background-color: #38bdf8;" class="px-3 py-1.5 rounded-lg text-white font-bold shadow-sm">
+                        {{ p }}
+                    </span>
+                    {% elif p > page_obj.number|add:"-3" and p < page_obj.number|add:"3" %}
+                    <a href="?page={{ p }}{% if query_string %}&{{ query_string }}{% endif %}" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold text-slate-600 dark:text-slate-200 hover:bg-slate-100 transition-all">
+                        {{ p }}
+                    </a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if query_string %}&{{ query_string }}{% endif %}" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold text-slate-600 dark:text-slate-200 hover:bg-slate-100 transition-all">
+                    Suivant ›
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- MODALE VISIONNEUSE DOCUMENTAIRE -->
+<div id="previewModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-800 w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200 dark:border-slate-700">
+        
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-navy-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <svg class="w-5 h-5 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <h3 id="modalTitle" class="text-sm font-bold truncate">Aperçu du document</h3>
+            </div>
+            <button type="button" onclick="closePreviewModal()" class="text-slate-400 hover:text-white p-1 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div class="flex-1 bg-slate-100 dark:bg-slate-900 p-4 overflow-y-auto relative">
+            <iframe id="previewIframe" src="" class="w-full h-full rounded-xl border border-slate-300 dark:border-slate-700 hidden"></iframe>
+            <div id="previewTextContent" class="hidden w-full h-full bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap overflow-y-auto"></div>
+
+            <div id="previewFallback" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-500 dark:text-slate-400 hidden">
+                <svg class="w-12 h-12 mb-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <p class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Aperçu direct indisponible</p>
+                <p class="text-[11px] text-slate-400 mb-4">Veuillez télécharger le document pour le consulter.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    function openPreviewModal(url, title, textContent) {
+        document.getElementById('modalTitle').innerText = title;
+        const modal = document.getElementById('previewModal');
+        const iframe = document.getElementById('previewIframe');
+        const textDiv = document.getElementById('previewTextContent');
+        const fallback = document.getElementById('previewFallback');
+
+        iframe.classList.add('hidden');
+        textDiv.classList.add('hidden');
+        fallback.classList.add('hidden');
+
+        if (url) {
+            iframe.src = url;
+            iframe.classList.remove('hidden');
+        } else if (textContent) {
+            textDiv.innerText = textContent;
+            textDiv.classList.remove('hidden');
+        } else {
+            fallback.classList.remove('hidden');
+        }
+
+        modal.classList.remove('hidden');
+    }
+
+    function closePreviewModal() {
+        const modal = document.getElementById('previewModal');
+        const iframe = document.getElementById('previewIframe');
+        iframe.src = "";
+        modal.classList.add('hidden');
+    }
+</script>
+{% endblock %}
+{% block extra_head %}{% endblock %}
+{% endblock %}

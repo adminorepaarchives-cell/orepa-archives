@@ -1,0 +1,399 @@
+/* =========================================================
+   RAPPORT HEBDOMADAIRE CES — OREPA-OUEST
+   ========================================================= */
+
+:root {
+  --title-color: #1a3a6e;
+  --accent:       #1a3a6e;
+  --muted:        #555;
+  --border:       #c9c9c9;
+  --page-bg:      #ffffff;
+  --body-bg:      #e9eef3;
+  --font-serif:   "Cambria", "Georgia", "Times New Roman", serif;
+  --font-sans:    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: var(--font-serif);
+  color: #111;
+}
+
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+  font-family: var(--font-sans);
+}
+
+.tb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tb-title {
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+.tb-sep {
+  display: inline-block;
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin: 0 6px;
+}
+
+.toolbar button,
+.toolbar .btn-file {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.toolbar button:hover,
+.toolbar .btn-file:hover {
+  background: #eaf1fb;
+  border-color: #9bb4d6;
+}
+
+.toolbar .tb-print {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.toolbar .tb-print:hover { background: #102a52; }
+
+.toolbar .tb-danger {
+  background: #fdecec;
+  border-color: #e8b5b5;
+  color: #a01c1c;
+}
+.toolbar .tb-danger:hover { background: #f9d9d9; }
+
+.tb-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #333;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.tb-color input[type="color"] {
+  width: 26px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.btn-file {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+.btn-file input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tb-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* =========================================================
+   DOCUMENT — CONTENEUR PRINCIPAL
+   ========================================================= */
+#doc {
+  --title-color: #1a3a6e;
+  background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 22mm 18mm 20mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  font-size: 12pt;
+  line-height: 1.55;
+  outline: none;
+}
+
+#doc h1,
+#doc h2,
+#doc h3 {
+  color: var(--title-color);
+}
+
+/* =========================================================
+   PAGE DE GARDE
+   ========================================================= */
+.cover {
+  page-break-after: always;
+  break-after: page;
+  min-height: 253mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hdr-logos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+}
+.hdr-logos .logo {
+  max-height: 90px;
+  width: auto;
+  object-fit: contain;
+}
+.hdr-logos .logo-dinepa { max-height: 95px; }
+.hdr-logos .logo-orepa  { max-height: 85px; }
+
+.cover-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+  padding: 40px 10px;
+}
+
+.cover-project {
+  font-size: 14pt;
+  color: #222;
+  max-width: 90%;
+  line-height: 1.6;
+}
+
+.doc-title {
+  font-size: 26pt;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  margin: 30px 0;
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding: 24px 8px;
+  color: var(--title-color);
+}
+
+.cover-by,
+.cover-period {
+  font-size: 13pt;
+  color: #222;
+  margin: 4px 0;
+}
+.cover-period {
+  font-style: italic;
+  color: #333;
+}
+
+.meta-label { font-weight: 700; color: #111; }
+
+/* =========================================================
+   CORPS DU RAPPORT
+   ========================================================= */
+.content { padding-top: 4mm; }
+
+.doc-title-2 {
+  font-size: 20pt;
+  text-align: center;
+  margin: 0 0 8px;
+  letter-spacing: 0.5px;
+  color: var(--title-color);
+}
+
+.period-line {
+  text-align: center;
+  font-size: 12.5pt;
+  color: #333;
+  margin: 0 0 30px;
+}
+
+.content h2 {
+  font-size: 14pt;
+  margin: 26px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(26,58,110,0.25);
+  page-break-after: avoid;
+}
+
+.content h3 {
+  font-size: 12.5pt;
+  margin: 20px 0 8px;
+  page-break-after: avoid;
+}
+
+.content p {
+  margin: 0 0 10px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.content ul,
+.content ol {
+  margin: 8px 0 14px 22px;
+  padding-left: 12px;
+}
+.content li { margin-bottom: 6px; text-align: justify; }
+
+.nb {
+  background: #f4f6fa;
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  font-size: 11.5pt;
+  margin: 16px 0;
+}
+
+/* ---------- Images insérées dans le flux ---------- */
+#doc img.inline-img {
+  max-width: 90%;
+  height: auto;
+  display: block;
+  margin: 14px auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+/* ---------- Encadré photo inséré dans le flux ---------- */
+.photo-slot {
+  margin: 16px auto;
+  max-width: 92%;
+  text-align: center;
+  page-break-inside: avoid;
+}
+.photo-box {
+  position: relative;
+  border: 1px dashed #b8c4d4;
+  border-radius: 6px;
+  background: #fafbfd;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.photo-box img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+.photo-box img[hidden] { display: none; }
+
+.photo-pick {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #eef3fa;
+  border: 1px solid #b8c4d4;
+  border-radius: 6px;
+  color: #1a3a6e;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.photo-pick input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.photo-caption {
+  margin-top: 6px;
+  font-size: 11pt;
+  font-style: italic;
+  color: #333;
+  text-align: center;
+}
+
+/* ---------- Signature finale ---------- */
+.signature-footer {
+  text-align: right;
+  font-weight: 700;
+  font-size: 12.5pt;
+  margin-top: 40px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: #000;          /* signature en noir */
+}
+
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+}
+
+@media print {
+  body { background: #fff; }
+  .no-print,
+  .toolbar,
+  .photo-pick {
+    display: none !important;
+  }
+  #doc {
+    width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 11.5pt;
+  }
+  .cover { min-height: auto; page-break-after: always; }
+  .content h2,
+  .content h3 { page-break-after: avoid; }
+  .photo-slot,
+  .nb { page-break-inside: avoid; }
+  .photo-box { border: 1px solid #999; min-height: 180px; }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  #doc {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0 40px;
+    font-size: 11.5pt;
+  }
+  .doc-title { font-size: 20pt; }
+  .doc-title-2 { font-size: 16pt; }
+}

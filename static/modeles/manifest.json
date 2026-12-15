@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "assist_adm_certificat_de_reception_de_biens",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "Certificat de reception de biens",
+    "title": "Certificat de réception définitive des biens — OREPA Ouest",
+    "template_file": "modeles/assist_adm_certificat_de_reception_de_biens.html"
+  },
+  {
+    "slug": "assist_adm_certificat_de_travail",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "Certificat de travail",
+    "title": "Certificat de travail — OREPA Ouest",
+    "template_file": "modeles/assist_adm_certificat_de_travail.html"
+  },
+  {
+    "slug": "assist_adm_requete_de_paiement",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "REQUÊTE DE PAIEMENT",
+    "title": "Requête de paiement — OREPA Ouest",
+    "template_file": "modeles/assist_adm_requete_de_paiement.html"
+  },
+  {
+    "slug": "assist_adm_transmission_de_contrat",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "Transmission de contrat",
+    "title": "Transmission de contrat — OREPA Ouest",
+    "template_file": "modeles/assist_adm_transmission_de_contrat.html"
+  },
+  {
+    "slug": "assist_adm_attestation_de_service_fait",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "attestation de service fait",
+    "title": "Attestation de service fait — OREPA Ouest",
+    "template_file": "modeles/assist_adm_attestation_de_service_fait.html"
+  },
+  {
+    "slug": "assist_adm_attestation_de_travail",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "attestation de travail",
+    "title": "Attestation de travail — OREPA Ouest",
+    "template_file": "modeles/assist_adm_attestation_de_travail.html"
+  },
+  {
+    "slug": "assist_adm_lettre_de_blame",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "lettre de blame",
+    "title": "Lettre de blâme — OREPA Ouest",
+    "template_file": "modeles/assist_adm_lettre_de_blame.html"
+  },
+  {
+    "slug": "assist_adm_lettre_de_nomination",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "lettre de nomination",
+    "title": "Lettre de nomination — OREPA Ouest",
+    "template_file": "modeles/assist_adm_lettre_de_nomination.html"
+  },
+  {
+    "slug": "assist_adm_lettre_de_promotion",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "lettre de promotion",
+    "title": "Lettre de promotion — OREPA Ouest",
+    "template_file": "modeles/assist_adm_lettre_de_promotion.html"
+  },
+  {
+    "slug": "assist_adm_transmission_de_dossier",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "transmission de dossier",
+    "title": "Transmission de dossier — OREPA Ouest",
+    "template_file": "modeles/assist_adm_transmission_de_dossier.html"
+  },
+  {
+    "slug": "assist_adm_transmission_de_lettre",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "transmission de lettre",
+    "title": "Transmission de lettre — OREPA Ouest",
+    "template_file": "modeles/assist_adm_transmission_de_lettre.html"
+  },
+  {
+    "slug": "assist_adm_transmission_de_protocole",
+    "bureau_folder": "Assistance administrative",
+    "bureau_db_code": "ASSIST_ADM",
+    "bureau_name": "Assistante Administrative",
+    "folder_name": "transmission de protocole",
+    "title": "Transmission de Protocole — OREPA Ouest",
+    "template_file": "modeles/assist_adm_transmission_de_protocole.html"
+  },
+  {
+    "slug": "ces_mise_a_jour_tableau_de_suivi_des_plaintes_marche_j_k_m_projet_pap3",
+    "bureau_folder": "CES",
+    "bureau_db_code": "CELL_ENV_SOC",
+    "bureau_name": "Cellule Environnementale et Sociale (CES)",
+    "folder_name": "Mise a jour Tableau de suivi des plaintes Marche J_K & M-Projet PAP3",
+    "title": "Suivi de Plaintes - Projet PAP3",
+    "template_file": "modeles/ces_mise_a_jour_tableau_de_suivi_des_plaintes_marche_j_k_m_projet_pap3.html"
+  },
+  {
+    "slug": "ces_modele_bid_landscape",
+    "bureau_folder": "CES",
+    "bureau_db_code": "CELL_ENV_SOC",
+    "bureau_name": "Cellule Environnementale et Sociale (CES)",
+    "folder_name": "modele_BID_landscape",
+    "title": "Rapport semestriel de conformité Environnemental et Social — Modèle BID",
+    "template_file": "modeles/ces_modele_bid_landscape.html"
+  },
+  {
+    "slug": "ces_modele_rapport_bid_ees",
+    "bureau_folder": "CES",
+    "bureau_db_code": "CELL_ENV_SOC",
+    "bureau_name": "Cellule Environnementale et Sociale (CES)",
+    "folder_name": "modele_rapport_bid_EES",
+    "title": "Rapport semestriel de conformité Environnemental et Social — Modèle BID",
+    "template_file": "modeles/ces_modele_rapport_bid_ees.html"
+  },
+  {
+    "slug": "ces_modele_rapport_hebdomadaire",
+    "bureau_folder": "CES",
+    "bureau_db_code": "CELL_ENV_SOC",
+    "bureau_name": "Cellule Environnementale et Sociale (CES)",
+    "folder_name": "modele_rapport_hebdomadaire",
+    "title": "Rapport Hebdomadaire CES — OREPA-Ouest",
+    "template_file": "modeles/ces_modele_rapport_hebdomadaire.html"
+  },
+  {
+    "slug": "ces_rapport_visite_chantier",
+    "bureau_folder": "CES",
+    "bureau_db_code": "CELL_ENV_SOC",
+    "bureau_name": "Cellule Environnementale et Sociale (CES)",
+    "folder_name": "rapport_visite_chantier",
+    "title": "Rapport de visite de chantier — Coordination Cellule de Supervision PAPIII",
+    "template_file": "modeles/ces_rapport_visite_chantier.html"
+  },
+  {
+    "slug": "compta_lettre_bid_pmt_direct_requete",
+    "bureau_folder": "Comptabilité",
+    "bureau_db_code": "SVC_COMPTA",
+    "bureau_name": "Service de Comptabilité",
+    "folder_name": "Lettre BID  Pmt Direct Requete",
+    "title": "Lettre BID — Paiement direct requête",
+    "template_file": "modeles/compta_lettre_bid_pmt_direct_requete.html"
+  },
+  {
+    "slug": "compta_lettre_bid_requete_justification",
+    "bureau_folder": "Comptabilité",
+    "bureau_db_code": "SVC_COMPTA",
+    "bureau_name": "Service de Comptabilité",
+    "folder_name": "Lettre BID  Requete Justification",
+    "title": "Lettre BID — Requête Justification de fonds",
+    "template_file": "modeles/compta_lettre_bid_requete_justification.html"
+  },
+  {
+    "slug": "compta_lettre_virement_ctermpp",
+    "bureau_folder": "Comptabilité",
+    "bureau_db_code": "SVC_COMPTA",
+    "bureau_name": "Service de Comptabilité",
+    "folder_name": "Lettre Virement CTERMPP",
+    "title": "Lettre BRH — Virement CTERMPP",
+    "template_file": "modeles/compta_lettre_virement_ctermpp.html"
+  },
+  {
+    "slug": "compta_lettre_virmt_usd_vers_htg",
+    "bureau_folder": "Comptabilité",
+    "bureau_db_code": "SVC_COMPTA",
+    "bureau_name": "Service de Comptabilité",
+    "folder_name": "Lettre Virmt USD vers HTG",
+    "title": "Lettre OREPA-Ouest — Transfert HTG",
+    "template_file": "modeles/compta_lettre_virmt_usd_vers_htg.html"
+  },
+  {
+    "slug": "compta_transfert_de_fonds",
+    "bureau_folder": "Comptabilité",
+    "bureau_db_code": "SVC_COMPTA",
+    "bureau_name": "Service de Comptabilité",
+    "folder_name": "Transfert de fonds",
+    "title": "Lettre OREPA-Ouest — Transfert EUR — Décembre 2025",
+    "template_file": "modeles/compta_transfert_de_fonds.html"
+  },
+  {
+    "slug": "compta_lettre_brh_pr_certification_dgi",
+    "bureau_folder": "Comptabilité",
+    "bureau_db_code": "SVC_COMPTA",
+    "bureau_name": "Service de Comptabilité",
+    "folder_name": "lettre BRH  pr certification DGI",
+    "title": "Lettre BRH — Achat de chèques de direction DGI",
+    "template_file": "modeles/compta_lettre_brh_pr_certification_dgi.html"
+  },
+  {
+    "slug": "compta_lettre_dgi",
+    "bureau_folder": "Comptabilité",
+    "bureau_db_code": "SVC_COMPTA",
+    "bureau_name": "Service de Comptabilité",
+    "folder_name": "lettre DGI",
+    "title": "Lettre DGI — Transmission de 6 chèques de direction — Mars 2026",
+    "template_file": "modeles/compta_lettre_dgi.html"
+  },
+  {
+    "slug": "compta_lettre_virmt_dinepa_usd_vers_orepa_usd",
+    "bureau_folder": "Comptabilité",
+    "bureau_db_code": "SVC_COMPTA",
+    "bureau_name": "Service de Comptabilité",
+    "folder_name": "lettre Virmt DINEPA  USD vers Orepa USD",
+    "title": "Lettre DINEPA — Transfert USD vers OREPA-Ouest — Avril 2026",
+    "template_file": "modeles/compta_lettre_virmt_dinepa_usd_vers_orepa_usd.html"
+  },
+  {
+    "slug": "compta_lettre_simplifiee_brh_payroll",
+    "bureau_folder": "Comptabilité",
+    "bureau_db_code": "SVC_COMPTA",
+    "bureau_name": "Service de Comptabilité",
+    "folder_name": "lettre simplifiee brh payroll",
+    "title": "Lettre BRH — Transfert Payroll OREPA Ouest — Juillet 2026",
+    "template_file": "modeles/compta_lettre_simplifiee_brh_payroll.html"
+  },
+  {
+    "slug": "superv_prolong_travaux_marche_j",
+    "bureau_folder": "Supervision",
+    "bureau_db_code": "CELL_SUPERV",
+    "bureau_name": "Cellule de Supervision",
+    "folder_name": "Prolong_Travaux Marché J",
+    "title": "OS 010 — Prolongation délai d'achèvement des travaux",
+    "template_file": "modeles/superv_prolong_travaux_marche_j.html"
+  },
+  {
+    "slug": "superv_rapport_accessoires_branchement_h2o",
+    "bureau_folder": "Supervision",
+    "bureau_db_code": "CELL_SUPERV",
+    "bureau_name": "Cellule de Supervision",
+    "folder_name": "Rapport accessoires branchement H2O",
+    "title": "Rapport de visite — H2O – B METERS — OREPA Ouest",
+    "template_file": "modeles/superv_rapport_accessoires_branchement_h2o.html"
+  },
+  {
+    "slug": "superv_rapport_de_chantier_marche",
+    "bureau_folder": "Supervision",
+    "bureau_db_code": "CELL_SUPERV",
+    "bureau_name": "Cellule de Supervision",
+    "folder_name": "Rapport_de_chantier_marche",
+    "title": "Rapport de chantier — Marché J — OREPA Ouest",
+    "template_file": "modeles/superv_rapport_de_chantier_marche.html"
+  },
+  {
+    "slug": "superv_tableau_de_suivi_des_branchements",
+    "bureau_folder": "Supervision",
+    "bureau_db_code": "CELL_SUPERV",
+    "bureau_name": "Cellule de Supervision",
+    "folder_name": "TABLEAU DE SUIVI DES BRANCHEMENTS",
+    "title": "Tableau de suivi des branchements — PAP3",
+    "template_file": "modeles/superv_tableau_de_suivi_des_branchements.html"
+  },
+  {
+    "slug": "superv_tableau_de_pose_des_branchements",
+    "bureau_folder": "Supervision",
+    "bureau_db_code": "CELL_SUPERV",
+    "bureau_name": "Cellule de Supervision",
+    "folder_name": "Tableau de pose des branchements",
+    "title": "Tableau de pose des branchements — Marché L",
+    "template_file": "modeles/superv_tableau_de_pose_des_branchements.html"
+  },
+  {
+    "slug": "superv_tableausuivifranchises",
+    "bureau_folder": "Supervision",
+    "bureau_db_code": "CELL_SUPERV",
+    "bureau_name": "Cellule de Supervision",
+    "folder_name": "TableauSuiviFranchises",
+    "title": "Tableau de suivi des franchises — H2O-B",
+    "template_file": "modeles/superv_tableausuivifranchises.html"
+  }
+]

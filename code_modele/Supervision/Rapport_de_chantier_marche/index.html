@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport de chantier — Marché J — OREPA Ouest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS (non imprimée) ============ -->
+<div class="toolbar no-print">
+
+  <div class="tb-row">
+    <span class="tb-title">Rapport de chantier — Marché J</span>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-color" title="Couleur des grands titres">
+      Couleur titres
+      <input type="color" id="titleColor" value="#1a3a6e">
+    </label>
+
+    <label class="tb-color" title="Couleur du texte sélectionné">
+      Couleur texte
+      <input type="color" id="textColor" value="#000000">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+    <label class="tb-inline">
+      Lignes
+      <input type="number" id="tblRows" min="1" max="40" value="3">
+    </label>
+    <label class="tb-inline">
+      Colonnes
+      <input type="number" id="tblCols" min="1" max="15" value="3">
+    </label>
+    <button type="button" id="btnCreateTable" class="tb-primary">+ Créer au curseur</button>
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne</button>
+    <button type="button" id="btnDelRow" class="tb-secondary">− Ligne</button>
+    <button type="button" id="btnDelCol" class="tb-secondary">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeRight" class="tb-merge" title="Fusionner avec la cellule de droite">⇄ Fusionner droite</button>
+    <button type="button" id="btnMergeDown"  class="tb-merge" title="Fusionner avec la cellule du dessous">⇅ Fusionner bas</button>
+    <button type="button" id="btnMergeSelection" class="tb-merge" title="Fusionner toutes les cellules sélectionnées">▣ Fusionner sélection</button>
+    <button type="button" id="btnSplitCell" class="tb-merge" title="Fractionner la cellule fusionnée">▢ Fractionner</button>
+  </div>
+
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Image :</span>
+
+    <label class="btn-file">
+      + Image simple
+      <input type="file" accept="image/*" id="inlineImgInput">
+    </label>
+
+    <button type="button" id="btnInsertFigBlock" class="tb-primary">
+      + Insérer bloc image + légende
+    </button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteImg" class="tb-danger">− Supprimer l'image sélectionnée</button>
+
+    <span class="tb-sep"></span>
+    <span class="tb-hint-inline">
+      Astuce : cliquez sur une image → contour bleu, puis « Supprimer l'image sélectionnée ».
+      La légende d'un bloc image se modifie en cliquant dessus. La croix rouge d'un bloc supprime tout le bloc.
+    </span>
+  </div>
+
+  <div class="tb-hint">
+    <b>Tableaux :</b> placez le curseur dans une cellule, puis utilisez les boutons de fusion/fractionnement.
+    <br>
+    <b>Bloc image :</b> placez le curseur dans le texte à l'endroit voulu, puis cliquez
+    <b>+ Insérer bloc image + légende</b> : un bloc apparaît avec un bouton « Choisir une photo » et une légende modifiable.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT (tout est éditable) ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===================================================== -->
+  <!-- =============== PAGE DE GARDE ======================= -->
+  <!-- ===================================================== -->
+  <section class="cover">
+    <div class="cover-body">
+
+      <p class="cover-field"><span class="meta-label">Intitulé de l'affaire :</span></p>
+      <p class="cover-title">
+        RENFORCEMENT / EXTENSION COMPLEMENTAIRES DE LA DESSERTE EN EAU POTABLE
+        DE LA REGION METROPOLITAINE DE PORT-AU-PRINCE
+      </p>
+
+      <p class="cover-field"><span class="meta-label">Maîtrise d'œuvre Supervision travaux :</span>
+        OREPA OUEST</p>
+
+      <table class="cover-info">
+        <tbody>
+          <tr><td class="ci-lbl">LOT 1 :</td><td class="ci-val"></td></tr>
+          <tr><td class="ci-lbl">LOT 2 :</td><td class="ci-val"></td></tr>
+          <tr><td class="ci-lbl">N° DE PROGRAMME :</td>
+              <td class="ci-val">EAU ET ASSAINISSEMENT A PORT-AU-PRINCE III, DON 4353/GR-HA</td></tr>
+          <tr><td class="ci-lbl">N° DE MARCHÉ DE TRAVAUX :</td>
+              <td class="ci-val">T-AOI-NO.11-03/20</td></tr>
+        </tbody>
+      </table>
+
+      <h1 class="doc-title">RAPPORT DE CHANTIER</h1>
+
+      <!-- ============ Bandeau : date à gauche + petit tableau jaune à droite ============ -->
+      <table class="cover-dates">
+        <tbody>
+          <tr>
+            <td class="cd-lbl">
+              Du 27 Mai au 27 Juin 2024
+            </td>
+            <td class="cd-ref-cell">
+              Référence du document
+              <!-- Petit tableau jaune : 4 colonnes / 1 ligne, chaque case éditable -->
+              <table class="ref-mini">
+                <tbody>
+                  <tr>
+                    <td class="ref-mini-cell">R D V</td>
+                    <td class="ref-mini-cell">00</td>
+                    <td class="ref-mini-cell">19</td>
+                    <td class="ref-mini-cell">A</td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="cover-ouvrage">
+        <tbody>
+          <tr>
+            <td class="co-lbl">DESIGNATION DE L'OUVRAGE :</td>
+            <td class="co-val">Pose de conduites d'eau potable</td>
+          </tr>
+          <tr>
+            <td class="co-lbl">SOUS DETAIL DE L'OUVRAGE :</td>
+            <td class="co-val">Pose de conduites, Réfection de la chaussée et Sciage béton bituminé ou hydraulique des routes</td>
+          </tr>
+          <tr>
+            <td class="co-lbl">LIEU DE CHANTIER :</td>
+            <td class="co-val">Siloe — Puits Blain — Vivy-Mit</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- =============== CORPS DU RAPPORT ==================== -->
+  <!-- ===================================================== -->
+  <section class="content">
+
+    <h2>Introduction</h2>
+    <p>Le rapport suivant présente un état d'avancement des travaux réalisés pour la période du
+       27 Mai au 27 Juin 2024 par le groupement TEMPO CONSTRUCTION – STP ACUSTER –
+       CANTERAS DE EJEA dans le cadre des travaux de Renforcement/Extension complémentaires de
+       la desserte en Eau Potable de la Région Métropolitaine de Port-au-Prince :
+       Bellevue/Chardonnière (Marché J : Réseau structurant).</p>
+
+    <p>Les travaux effectués durant cette période se résument principalement à la mise en place des
+       colliers pour installations des compteurs et test de pression comme principales activités de
+       ce marché.</p>
+
+    <h2>1) État d'avancement des travaux de 27 Mai jusqu'au 27 Juin 2024</h2>
+
+    <ul class="avancement">
+      <li><strong>État d'avancement des Travaux :</strong> 66 %</li>
+      <li><strong>Pose de conduites :</strong> Pas de conduites posées pour cette période.</li>
+    </ul>
+
+    <p>Les quantités totales de ml de conduites DN63, DN110, DN160 et DN225 posées sont présentées
+       dans le tableau suivant :</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>DN (mm)</th>
+          <th>Total Projet</th>
+          <th>Qtité avant cette période (ml)</th>
+          <th>Quantité pour la période (ml)</th>
+          <th>Quantité cumulée (ml)</th>
+          <th>Pourcentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>63</td><td>13800</td><td>10862.70</td><td>0</td><td>10862.70</td><td>78.72 %</td></tr>
+        <tr><td>110</td><td>3998</td><td>3811.12</td><td>0</td><td>3811.12</td><td>95.33 %</td></tr>
+        <tr><td>160</td><td>1027</td><td>1013.70</td><td>0</td><td>1013.70</td><td>98.70 %</td></tr>
+        <tr><td>225</td><td>2156</td><td>2127.30</td><td>0</td><td>2127.30</td><td>98.67 %</td></tr>
+        <tr><td>250</td><td>259</td><td>259</td><td>0</td><td>259</td><td>100 %</td></tr>
+      </tbody>
+    </table>
+
+    <p class="total-line">Le pourcentage global des poses de conduites pour tous les diamètres est :
+       <strong>85.09 %</strong> (18073.82 ml sur 21240 ml).</p>
+
+    <h3>Réfection provisoire de la chaussée en une couche mince de béton</h3>
+    <p>Pas de réfection provisoire.</p>
+    <p>La quantité totale de m³ de béton réalisée est présentée dans le tableau suivant :</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Quantité avant cette période (m³)</th>
+          <th>Quantité pour la période (m³)</th>
+          <th>Quantité cumulée (m³)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>295.54</td><td>0</td><td>295.54</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Essai de pression</h3>
+    <p>Pas d'essai de pression réalisé pour cette période.</p>
+    <p>La quantité totale de ml réalisée pour cette période est présentée dans le tableau suivant :</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Quantité avant cette période (ml)</th>
+          <th>Quantité pour la période (ml)</th>
+          <th>Quantité cumulée (ml)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>5484.43</td><td>993</td><td>6477.43</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Branchement</h3>
+    <p>Le groupement a entamé des travaux de poses de colliers et de conduites pour l'installation
+       des compteurs.</p>
+    <p>La quantité totale de branchement domiciliaire réalisée pour cette période est présentée dans
+       le tableau suivant :</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Quantité avant cette période (U)</th>
+          <th>Quantité pour la période (U)</th>
+          <th>Quantité cumulée (U)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>417</td><td>146</td><td>563</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Autres travaux</h3>
+    <p>Les autres travaux réalisés sont présentés dans le tableau suivant :</p>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Autres</th>
+          <th>Quantité avant cette période</th>
+          <th>Quantité pour la période</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Constructions Regards</td>
+          <td>1</td>
+          <td>10</td>
+        </tr>
+        <tr>
+          <td>Constructions Kiosques</td>
+          <td>—</td>
+          <td>2 — Deux autres en cours de construction.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2) La situation des décomptes</h2>
+    <p>Les décomptes #20 pour les travaux de marché J et #4 pour les branchements validés et signés
+       par la supervision sont en souffrance au niveau de la comptabilité pour manque de fond.</p>
+
+    <p><strong>Avenant #6 :</strong> En perspective pour les surplus de conduites posées et de plusieurs
+       autres impasses de plus de 50 ml pour faciliter l'installation des branchements domiciliaires.</p>
+
+    <h2>3) Illustrations</h2>
+
+    <div class="fig-block" contenteditable="false">
+      <div class="fig-box">
+        <label class="fig-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-fig-input>
+        </label>
+        <img alt="" hidden>
+        <button type="button" class="fig-delete no-print" title="Supprimer ce bloc image" aria-label="Supprimer le bloc image">×</button>
+      </div>
+      <p class="fig-caption" contenteditable="true">Branchement</p>
+    </div>
+
+    <div class="fig-block" contenteditable="false">
+      <div class="fig-box">
+        <label class="fig-pick no-print">
+          Choisir une photo
+          <input type="file" accept="image/*" data-fig-input>
+        </label>
+        <img alt="" hidden>
+        <button type="button" class="fig-delete no-print" title="Supprimer ce bloc image" aria-label="Supprimer le bloc image">×</button>
+      </div>
+      <p class="fig-caption" contenteditable="true">Test Pression — Formulaire d'essai canalisations Eau Potable en PE — Secteur 3-A</p>
+    </div>
+
+    <h3 class="cte-title">Centre Technique d'Exploitation (CTE) — Région Métropolitaine de Port-au-Prince</h3>
+
+    <table class="tbl sign-tbl">
+      <thead>
+        <tr>
+          <th>OREPA Ouest</th>
+          <th>NOM</th>
+          <th>VISA</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sign-role">Supervision</td>
+          <td>Christina SYLVESTRE, Ing.</td>
+          <td></td>
+          <td>27/06/2024</td>
+        </tr>
+        <tr>
+          <td class="sign-role">Supervision</td>
+          <td>Karl Eddy THELUSMA, Ing.</td>
+          <td></td>
+          <td>27/06/2024</td>
+        </tr>
+        <tr>
+          <td class="sign-role">Supervision</td>
+          <td>Love Valery CIVIL, Ing.</td>
+          <td></td>
+          <td>27/06/2024</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les boutons d'édition, de création de tableaux et d'insertion d'images.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

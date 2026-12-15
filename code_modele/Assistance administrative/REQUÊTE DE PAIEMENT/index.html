@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requête de paiement — OREPA Ouest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BARRE D'OUTILS ============ -->
+<div class="toolbar no-print">
+  <div class="tb-row">
+    <span class="tb-title">Requête de paiement</span>
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="insertUnorderedList">• Liste</button>
+    <button type="button" data-cmd="insertOrderedList">1. Liste</button>
+
+    <span class="tb-sep"></span>
+
+    <label class="tb-inline">Police
+      <select id="fontFamily">
+        <option value="">—</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Calibri, sans-serif">Calibri</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+
+    <label class="tb-inline">Taille
+      <input type="number" id="fontSize" min="6" max="48" value="11">
+    </label>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-cmd="justifyLeft">Gauche</button>
+    <button type="button" data-cmd="justifyCenter">Centre</button>
+    <button type="button" data-cmd="justifyRight">Droite</button>
+    <button type="button" data-cmd="justifyFull">Justifier</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" data-act="reset" class="tb-danger">Réinitialiser</button>
+    <button type="button" data-act="print" class="tb-print">Imprimer / PDF</button>
+  </div>
+
+  <!-- Ligne 2 : outils tableau -->
+  <div class="tb-row tb-row-2">
+    <span class="tb-label">Tableau :</span>
+
+    <button type="button" id="btnAddRowAbove" class="tb-secondary">+ Ligne au-dessus</button>
+    <button type="button" id="btnAddRowBelow" class="tb-secondary">+ Ligne en dessous</button>
+    <button type="button" id="btnDelRow"      class="tb-danger">− Ligne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnAddColLeft"  class="tb-secondary">+ Colonne à gauche</button>
+    <button type="button" id="btnAddColRight" class="tb-secondary">+ Colonne à droite</button>
+    <button type="button" id="btnDelCol"      class="tb-danger">− Colonne</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnMergeSelection" class="tb-merge">▣ Fusionner</button>
+    <button type="button" id="btnSplitCell"      class="tb-merge">▢ Fractionner</button>
+
+    <span class="tb-sep"></span>
+
+    <button type="button" id="btnDeleteTable" class="tb-danger">− Supprimer le tableau</button>
+  </div>
+
+  <div class="tb-hint">
+    Cliquez dans une cellule pour utiliser les outils du tableau. Tout le texte est modifiable.
+  </div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div id="doc" class="page" contenteditable="true" spellcheck="false">
+
+  <!-- ===== En-tête : logos + bandeau OREPA + ligne ===== -->
+  <header class="doc-header">
+
+    <div class="hdr-logos">
+      <img src="logo OREPA.png" alt="OREPA Ouest" class="logo logo-orepa">
+      <img src="logo-haiti.jpg" alt="Armoiries d'Haïti" class="logo logo-haiti">
+      <img src="logo DINEPA.jpg" alt="DINEPA" class="logo logo-dinepa">
+    </div>
+
+    <p class="org-line">OFFICE REGIONAL D'EAU POTABLE ET D'ASSAINISSEMENT DE L'OUEST</p>
+    <p class="org-line org-line-2">OREPA OUEST</p>
+
+    <hr class="header-rule">
+  </header>
+
+  <!-- ===== Titre ===== -->
+  <h1 class="doc-title">REQUÊTE DE PAIEMENT</h1>
+
+  <!-- ===== Tableau ===== -->
+  <table id="mainTable" class="tbl">
+    <colgroup>
+      <col style="width:22%">
+      <col style="width:78%">
+    </colgroup>
+    <tbody>
+
+      <tr>
+        <th class="lbl">No de la requête</th>
+        <td><strong>2308..........</strong> / <strong>OREPA OUEST</strong> ................</td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Compte à débiter</th>
+        <td><strong>OREPA OUEST</strong></td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Code &amp; Programme</th>
+        <td>.............................................</td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Beneficiaire</th>
+        <td><strong>FORCE AUTO PARTS</strong></td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Prélèvements</th>
+        <td>Avance..... Garantie...... Penalité ...... Acompte.....</td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Objet de la facture</th>
+        <td>Achat de pièces pour la réparation de la motocyclette
+            immatriculée <strong>SE- 00577</strong>.</td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Montant net à payer</th>
+        <td>
+          <strong>SOIXANTE NEUF MILLE CINQ CENT ET 00/100 (HTG
+          69,500.00)</strong>
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Justification</th>
+        <td>.............................................</td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Source Financement</th>
+        <td><strong>OREPA OUEST</strong></td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Mode de paiement</th>
+        <td>
+          Chèque
+          <span class="checkbox-empty">☐</span>
+          &nbsp; Transfert direct
+          <span class="checkbox-empty">☐</span>
+          &nbsp; Virement bancaire
+          <span class="checkbox-empty">☐</span>
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">PRÉPARÉ PAR</th>
+        <td>
+          Assistante Administrative
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          Le 2 Février 2025
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">JUSTIFIÉ PAR</th>
+        <td class="sig-cell">
+          <div class="sig-mini">
+            <span class="sig-placeholder no-print">(signature)</span>
+          </div>
+          <p class="sig-name">COMPTABILITE OREPA OUEST</p>
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">APPROUVÉ PAR</th>
+        <td class="sig-cell">
+          <div class="sig-mini">
+            <span class="sig-placeholder no-print">(signature)</span>
+          </div>
+          <p class="sig-name">JOSEPH PIERRE LOUIS, DAF OREPA OUEST</p>
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">VALIDÉ PAR</th>
+        <td class="sig-cell">
+          <div class="sig-mini">
+            <span class="sig-placeholder no-print">(signature)</span>
+          </div>
+          <p class="sig-name">KARL-EDDY THELUSMA, DIRECTEUR OREPA OUEST</p>
+        </td>
+      </tr>
+
+      <tr>
+        <th class="lbl">Documents annexés</th>
+        <td>Réquisition externe, pro forma, comparaison des prix, voucher</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <!-- ===== Pied de page (collé en bas de la feuille A4) ===== -->
+  <footer class="doc-footer">
+    #9, Delmas 65, Haïti.
+  </footer>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;color:#b00020;">
+    Activez JavaScript pour utiliser les outils d'édition.
+  </p>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>

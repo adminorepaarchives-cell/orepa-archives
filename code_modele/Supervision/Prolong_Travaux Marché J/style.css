@@ -1,0 +1,312 @@
+/* =========================================================
+   ORDRE DE SERVICE 010 — PROLONGATION DÉLAI
+   ========================================================= */
+
+:root {
+  --border:       #000;
+  --gray-bar:     #d0d0d0;
+  --gray-bar-2:   #c8c8c8;
+  --muted:        #555;
+  --page-bg:      #ffffff;
+  --body-bg:      #e9eef3;
+  --font-serif:   "Cambria", "Georgia", "Times New Roman", serif;
+  --font-sans:    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--body-bg);
+  font-family: var(--font-serif);
+  color: #111;
+}
+
+/* =========================================================
+   BARRE D'OUTILS
+   ========================================================= */
+.toolbar {
+  position: sticky; top: 0; z-index: 1000;
+  background: #fff;
+  border-bottom: 1px solid #c9c9c9;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 10px 16px 8px;
+  font-family: var(--font-sans);
+}
+.tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tb-row-2 { margin-top: 8px; }
+
+.tb-title { font-weight: 700; color: #1a3a6e; margin-right: 6px; font-size: 14px; }
+.tb-label { font-size: 12.5px; color: #333; font-weight: 600; }
+.tb-sep {
+  display: inline-block; width: 1px; height: 22px;
+  background: #c9c9c9; margin: 0 6px;
+}
+
+.toolbar button {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #222;
+  transition: background 0.15s, border-color 0.15s;
+}
+.toolbar button:hover { background: #eaf1fb; border-color: #9bb4d6; }
+
+.toolbar .tb-print   { background: #1a3a6e; color: #fff; border-color: #1a3a6e; }
+.toolbar .tb-print:hover { background: #102a52; }
+.toolbar .tb-primary { background: #1a3a6e; color: #fff; border-color: #1a3a6e; }
+.toolbar .tb-primary:hover { background: #102a52; }
+.toolbar .tb-secondary { background: #eef3fa; border-color: #9bb4d6; color: #1a3a6e; }
+.toolbar .tb-merge   { background: #e9f5ec; border-color: #7fb98a; color: #1f5c2c; }
+.toolbar .tb-merge:hover { background: #d8ecdd; }
+.toolbar .tb-danger  { background: #fdecec; border-color: #e8b5b5; color: #a01c1c; }
+.toolbar .tb-danger:hover { background: #f9d9d9; }
+
+.tb-inline {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: #333;
+  background: #f7f9fc; border: 1px solid #c9c9c9;
+  border-radius: 6px; padding: 4px 8px;
+}
+.tb-inline select,
+.tb-inline input[type="number"] {
+  padding: 3px 5px; font-size: 12.5px; font-family: inherit;
+  border: 1px solid #c9c9c9; border-radius: 4px; background: #fff;
+}
+.tb-inline input[type="number"] { width: 50px; }
+
+/* =========================================================
+   DOCUMENT
+   ========================================================= */
+#doc {
+  width: 210mm;
+  margin: 24px auto 60px;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #111;
+  outline: none;
+}
+
+.sheet {
+  background: var(--page-bg);
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm 20mm 18mm;
+  margin: 0 auto 20px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  page-break-after: always;
+  break-after: page;
+}
+.sheet:last-child { page-break-after: auto; }
+
+/* ---------- Titre principal (bandeau gris) ---------- */
+.doc-title {
+  font-size: 12.5pt;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 22px;
+  letter-spacing: 0.4px;
+  line-height: 1.4;
+  color: #111;
+  background: var(--gray-bar);
+  padding: 6px 10px;
+}
+
+/* =========================================================
+   TABLEAUX ADMINISTRATIFS
+   ========================================================= */
+table.os-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 14px;
+  font-size: 10.5pt;
+  table-layout: fixed;
+  border: 1px solid var(--border);
+}
+
+/* En-tête de section (bandeau gris) */
+table.os-tbl tr.header-row th {
+  background: var(--gray-bar-2);
+  color: #111;
+  font-weight: 700;
+  text-align: left;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  font-size: 10.5pt;
+}
+
+/* Cellules de contenu */
+table.os-tbl td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  vertical-align: top;
+  color: #111;
+  text-align: center;
+  line-height: 1.45;
+  font-size: 10.5pt;
+}
+
+table.os-tbl td.centered { text-align: center; }
+table.os-tbl td.half {
+  width: 50%;
+  text-align: center;
+  padding: 10px 12px;
+}
+
+/* =========================================================
+   SECTIONS (A, B, C, ACCUSE DE RECEPTION) — bandeau gris
+   ========================================================= */
+.section-title {
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 18px 0 12px;
+  color: #111;
+  background: var(--gray-bar);
+  padding: 5px 10px;
+}
+
+/* =========================================================
+   PARAGRAPHES ET LISTES
+   ========================================================= */
+p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
+
+.os-list { margin: 6px 0 10px 22px; padding-left: 10px; }
+.os-list li { margin-bottom: 4px; }
+
+.os-checks { list-style: none; margin: 8px 0 12px 0; padding-left: 0; }
+.os-checks li {
+  margin-bottom: 6px; padding-left: 4px; text-align: justify;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.os-checks .checkbox {
+  flex-shrink: 0;
+  font-size: 13pt;
+  line-height: 1;
+  color: #111;
+}
+
+.os-bullets { margin: 8px 0 14px 22px; padding-left: 10px; }
+.os-bullets li { margin-bottom: 8px; text-align: justify; }
+
+.emphasis {
+  font-weight: 600;
+  text-align: left;
+  margin: 10px 0;
+}
+
+.italic { font-style: italic; }
+
+/* Petite boîte pour "M. Jean Gérard JEANTY..." sur la page 3 */
+table.name-box {
+  border: 1px solid var(--border);
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0 14px;
+}
+table.name-box td.name-box-cell {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  font-size: 10.5pt;
+  text-align: left;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   PAGE 4 : boîte "Le :"
+   ========================================================= */
+table.le-tbl {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-collapse: collapse;
+  margin: 0 0 22px;
+}
+table.le-tbl td {
+  border: 1px dashed #999;
+  padding: 6px 10px;
+  font-size: 11pt;
+  vertical-align: top;
+}
+table.le-tbl .le-lbl { width: 12%; font-weight: 700; }
+table.le-tbl .le-val { height: 60px; }
+table.le-tbl td.le-caption {
+  text-align: center;
+  font-style: italic;
+  padding: 14px 10px;
+  color: #333;
+  border: 1px solid var(--border);
+  border-top: 1px dashed #999;
+}
+
+/* =========================================================
+   BAS DE PAGE
+   ========================================================= */
+.os-ref { margin: 2px 0; }
+
+.page-number {
+  margin-top: 40px;
+  text-align: right;
+  font-size: 10.5pt;
+  color: #333;
+}
+
+.closing {
+  margin-top: 30px;
+  text-align: right;
+  font-weight: 600;
+}
+
+/* =========================================================
+   SÉLECTION DE CELLULE
+   ========================================================= */
+#doc table td.cell-selected,
+#doc table th.cell-selected {
+  outline: 2px solid #1a7ee0;
+  outline-offset: -2px;
+  background-image: linear-gradient(rgba(26,126,224,0.10), rgba(26,126,224,0.10));
+}
+
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+@page { size: A4 portrait; margin: 18mm 16mm 18mm 16mm; }
+
+@media print {
+  body { background: #fff; }
+  .no-print, .toolbar { display: none !important; }
+
+  #doc { width: auto; margin: 0; padding: 0; font-size: 11pt; }
+  .sheet {
+    width: auto; min-height: auto; margin: 0; padding: 0;
+    box-shadow: none; page-break-after: always;
+  }
+  .sheet:last-child { page-break-after: auto; }
+
+  /* Forcer l'impression des fonds gris */
+  .doc-title,
+  .section-title,
+  table.os-tbl tr.header-row th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #doc table td.cell-selected,
+  #doc table th.cell-selected {
+    outline: none; background-image: none;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  #doc { width: 100%; }
+  .sheet { width: 100%; min-height: auto; padding: 14px; margin: 12px 0; }
+  .doc-title { font-size: 11pt; }
+}
